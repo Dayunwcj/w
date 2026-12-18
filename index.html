@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090d'/%3E%3Cpath d='M9 10l7 6-7 6M17 22h6' stroke='%2335e0a1' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="大运工作室：起飞大战、大运游戏厅、万界天穹、大运人生模拟器、大运宇宙、2077末日危机。免安装，插上 U 盘就能玩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大运工作室 | DAYUN STUDIO">
+<meta property="og:description" content="一行 bat，一个宇宙。免安装的随身游戏厅。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大运工作室 | DAYUN STUDIO</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#07090d;
+  --bg2:#0b0e14;
+  --panel:#0e131b;
+  --line:rgba(255,255,255,.08);
+  --neon:#35e0a1;
+  --neon-dim:rgba(53,224,161,.16);
+  --amber:#ff8a3d;
+  --text:#e6e9ee;
+  --muted:#8b94a3;
+  --sans:"Noto Sans SC",PingFang SC,Microsoft YaHei,system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;
+  line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--neon);color:#04070a}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;
+  background:linear-gradient(90deg,rgba(53,224,161,0),var(--neon));box-shadow:0 0 12px rgba(53,224,161,.6)}
+
+/* ===== 导航 ===== */
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);
+  background:rgba(7,9,13,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:0 auto;padding:0 28px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand .mark{width:30px;height:30px;flex:none}
+.brand .txt{display:flex;flex-direction:column;line-height:1.15}
+.brand .txt b{font-size:16px;font-weight:700;letter-spacing:.1em}
+.brand .txt i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--neon);opacity:.9}
+.menu{display:flex;gap:30px}
+.menu a{font-size:13.5px;color:#b7bfcc;letter-spacing:.06em;position:relative;padding:5px 0;transition:color .3s}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--neon);transition:width .32s}
+.menu a:hover{color:var(--neon)}
+.menu a:hover::after{width:100%}
+.cta{font-family:var(--mono);font-size:12px;letter-spacing:.08em;padding:9px 16px;
+  color:var(--neon);border:1px solid rgba(53,224,161,.35);background:rgba(53,224,161,.06);
+  transition:background .3s,color .3s,box-shadow .3s}
+.cta:hover{background:var(--neon);color:#04070a;box-shadow:0 0 24px rgba(53,224,161,.35)}
+.burger{display:none;flex-direction:column;justify-content:space-between;width:24px;height:15px;cursor:pointer}
+.burger span{display:block;height:1px;background:var(--text)}
+
+/* ===== 首屏 ===== */
+.hero{position:relative;min-height:calc(100svh - 68px);display:flex;align-items:center;
+  padding:80px 28px 60px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-bg .glow{position:absolute;inset:0;
+  background:radial-gradient(620px 460px at 78% 22%,rgba(53,224,161,.14),transparent 64%),
+             radial-gradient(700px 500px at 10% 92%,rgba(255,138,61,.10),transparent 66%)}
+.hero-bg .grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at 50% 40%,#000,transparent 74%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 74%)}
+.hero-bg .scan{position:absolute;inset:0;opacity:.25;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px)}
+.hero-in{position:relative;max-width:1200px;margin:0 auto;width:100%}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.2em;color:var(--neon);margin-bottom:26px}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--neon);
+  box-shadow:0 0 0 4px var(--neon-dim);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.45}}
+h1{font-size:clamp(44px,8.4vw,104px);line-height:1.02;font-weight:900;letter-spacing:-.01em}
+h1 .cn{display:block;background:linear-gradient(170deg,#ffffff 10%,#c9d3e0 60%,#7d8a9c 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .en{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(11px,1.5vw,16px);
+  letter-spacing:.42em;color:var(--neon);margin-top:20px;-webkit-text-fill-color:var(--neon)}
+.hero .lead{max-width:540px;margin-top:28px;font-size:16px;line-height:2;color:#a9b2c0}
+.hero .lead b{color:#fff;font-weight:500}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;font-size:13.5px;letter-spacing:.06em;
+  transition:transform .3s,box-shadow .3s,background .3s,border-color .3s}
+.btn-main{background:var(--neon);color:#04070a;font-weight:500}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(53,224,161,.28)}
+.btn-line{border:1px solid rgba(255,255,255,.16);color:#d6dce5}
+.btn-line:hover{border-color:var(--neon);color:var(--neon);background:rgba(53,224,161,.05)}
+.facts{display:flex;gap:52px;flex-wrap:wrap;margin-top:64px;padding-top:26px;border-top:1px solid var(--line)}
+.facts div{display:flex;flex-direction:column;gap:4px}
+.facts b{font-family:var(--mono);font-size:24px;font-weight:500;color:#fff}
+.facts span{font-size:11px;letter-spacing:.2em;color:#737d8c}
+
+/* ===== 通用 ===== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.sec{padding:104px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--neon);display:block;margin-bottom:14px}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.35;letter-spacing:.01em}
+.sec-head p{max-width:380px;font-size:14px;color:var(--muted);line-height:1.95}
+
+/* ===== 作品 ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{font-family:var(--mono);font-size:12px;letter-spacing:.08em;cursor:pointer;
+  padding:7px 16px;color:#9aa4b3;background:transparent;border:1px solid var(--line);
+  transition:color .25s,border-color .25s,background .25s}
+.filters button:hover{color:#fff;border-color:rgba(255,255,255,.24)}
+.filters button.on{color:#04070a;background:var(--neon);border-color:var(--neon);font-weight:500}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game{
+  position:relative;background:var(--panel);border:1px solid var(--line);
+  padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .35s,border-color .35s,background .35s;overflow:hidden;
+}
+.game::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--neon),transparent);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.game:hover{transform:translateY(-4px);border-color:rgba(53,224,161,.34);background:#0f151d}
+.game:hover::before{transform:scaleX(1)}
+.game.hide{display:none}
+.game .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.game .idx{font-family:var(--mono);font-size:11px;color:#5b6573;letter-spacing:.1em}
+.game .state{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 9px;border:1px solid;white-space:nowrap}
+.state.live{color:var(--neon);border-color:rgba(53,224,161,.4)}
+.state.ok{color:#9aa4b3;border-color:rgba(255,255,255,.16)}
+.state.beta{color:var(--amber);border-color:rgba(255,138,61,.4)}
+.game h3{font-size:19px;font-weight:700;letter-spacing:.02em}
+.game .kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--neon);opacity:.78;text-transform:uppercase}
+.game p{font-size:13px;line-height:1.9;color:#939dab;flex:1}
+.game .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.game .tags span{font-size:10.5px;color:#8d97a5;border:1px solid rgba(255,255,255,.1);padding:3px 8px;letter-spacing:.04em}
+
+/* ===== 开始 ===== */
+.start{background:linear-gradient(180deg,rgba(53,224,161,.045),transparent 58%)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border:1px solid var(--line);background:rgba(255,255,255,.015);padding:28px 24px;position:relative}
+.step .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--neon);display:block;margin-bottom:18px}
+.step h4{font-size:16px;font-weight:500;margin-bottom:10px;letter-spacing:.02em}
+.step p{font-size:13px;color:#8d97a5;line-height:1.95}
+.step code{font-family:var(--mono);font-size:12px;color:#d6dce5;background:rgba(255,255,255,.06);padding:2px 6px;border:1px solid rgba(255,255,255,.08)}
+.net{margin-top:16px;border:1px solid var(--line);padding:24px 26px;background:rgba(255,255,255,.015);
+  display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.net .t{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.net .t b{font-size:14.5px;font-weight:500}
+.net .t span{font-size:13px;color:#8d97a5;line-height:1.9}
+.net .addr{font-family:var(--mono);font-size:13px;color:var(--neon);border:1px dashed rgba(53,224,161,.38);padding:10px 14px}
+
+/* ===== 日志 ===== */
+.logs{border-top:1px solid var(--line)}
+.log{display:grid;grid-template-columns:120px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid var(--line)}
+.log .d{font-family:var(--mono);font-size:12px;color:#6f7987;letter-spacing:.06em;padding-top:3px}
+.log .c b{display:block;font-size:14.5px;font-weight:500;margin-bottom:5px}
+.log .c span{font-size:13px;color:#8d97a5;line-height:1.9}
+
+/* ===== 关于 ===== */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about-txt p{font-size:15px;line-height:2.1;color:#a6afbd;margin-bottom:20px}
+.about-txt p b{color:#fff;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--bg2);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--neon)}
+.stat span{font-size:11.5px;letter-spacing:.14em;color:#79838f}
+
+/* ===== 合作 ===== */
+.partner{margin-top:20px;border:1px solid rgba(201,162,83,.28);background:linear-gradient(120deg,rgba(201,162,83,.07),transparent 60%);
+  padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  transition:border-color .35s,background .35s}
+.partner:hover{border-color:rgba(201,162,83,.5);background:linear-gradient(120deg,rgba(201,162,83,.12),transparent 60%)}
+.partner .l{display:flex;flex-direction:column;gap:6px}
+.partner .l em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#c9a253}
+.partner .l b{font-size:16px;font-weight:500;color:#f2ece0}
+.partner .l span{font-size:12.5px;color:#8f8a7d}
+.partner .go{font-family:var(--mono);font-size:12px;color:#c9a253;border:1px solid rgba(201,162,83,.4);padding:9px 16px;white-space:nowrap}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);padding:48px 0 38px;background:var(--bg)}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.fb{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.fb b{font-size:15px;letter-spacing:.12em}
+.fb span{font-size:12px;color:#6e7885;line-height:1.9}
+.fl{display:flex;gap:26px;flex-wrap:wrap}
+.fl a{font-size:12.5px;color:#8b94a3;transition:color .3s}
+.fl a:hover{color:var(--neon)}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;color:#5c6673;letter-spacing:.04em}
+
+#top{position:fixed;right:24px;bottom:24px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;background:rgba(14,19,27,.92);border:1px solid rgba(53,224,161,.3);color:var(--neon);
+  opacity:0;pointer-events:none;transition:opacity .4s,transform .3s,background .3s;z-index:90;backdrop-filter:blur(8px);font-size:15px}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--neon);color:#04070a;transform:translateY(-2px)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .games,.steps{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:700px){
+  .nav{height:62px;padding:0 18px}
+  .menu,.cta{display:none}
+  .burger{display:flex}
+  .menu.open{display:flex;flex-direction:column;gap:0;position:absolute;top:62px;left:0;right:0;
+    background:rgba(7,9,13,.98);border-bottom:1px solid var(--line);padding:10px 20px 18px}
+  .menu.open a{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .hero{padding:56px 18px 52px;min-height:auto}
+  .wrap{padding:0 18px}
+  .sec{padding:74px 0}
+  .games,.steps{grid-template-columns:1fr}
+  .log{grid-template-columns:1fr;gap:6px}
+  .facts{gap:26px;margin-top:44px}
+  .facts b{font-size:19px}
+  .net{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<header>
+  <nav class="nav">
+    <a class="brand" href="#hero" aria-label="大运工作室首页">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x=".7" y=".7" width="30.6" height="30.6" stroke="#35e0a1" stroke-opacity=".5"/>
+        <path d="M9 10l7 6-7 6" stroke="#35e0a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17.5 22h5.5" stroke="#ff8a3d" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span class="txt">
+        <b>大运工作室</b>
+        <i>DAYUN&nbsp;STUDIO</i>
+      </span>
+    </a>
+    <div class="menu" id="menu">
+      <a href="#games">作品</a>
+      <a href="#start">怎么玩</a>
+      <a href="#log">更新</a>
+      <a href="#about">关于</a>
+    </div>
+    <a class="cta" href="#start">进入游戏厅 →</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="glow"></div>
+    <div class="grid"></div>
+    <div class="scan"></div>
+  </div>
+  <div class="hero-in">
+    <span class="tag reveal"><i class="dot"></i>免安装 · 便携版 · 离线可跑</span>
+    <h1 class="reveal"><span class="cn">大运工作室</span><span class="en">ONE&nbsp;BAT&nbsp;·&nbsp;ONE&nbsp;UNIVERSE</span></h1>
+    <p class="lead reveal">一行 bat，一个宇宙。<br>我们把小游戏做成一个能装进 U 盘的大厅：插上双击就能玩，<b>不装环境、不连网也能跑</b>。</p>
+    <div class="acts reveal">
+      <a class="btn btn-main" href="#games"><span>看看作品</span><span>→</span></a>
+      <a class="btn btn-line" href="#start"><span>怎么开始玩</span></a>
+    </div>
+    <div class="facts reveal">
+      <div><b>6</b><span>自研作品</span></div>
+      <div><b>17</b><span>大厅卡片</span></div>
+      <div><b>2P</b><span>局域网双人</span></div>
+      <div><b>0</b><span>需要安装的东西</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作品 ===== -->
+<section class="sec" id="games">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">// WORKS</span>
+        <h2>六个作品，<br>一个大厅装得下</h2>
+      </div>
+      <p>全部用原生 HTML / JS 手写，没有引擎、没有构建链。想改哪行就改哪行。</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="on" data-f="all"><span>全部</span></button>
+      <button data-f="hall"><span>大厅</span></button>
+      <button data-f="shoot"><span>射击对战</span></button>
+      <button data-f="sim"><span>模拟</span></button>
+      <button data-f="lab"><span>实验</span></button>
+    </div>
+
+    <div class="games" id="gameGrid">
+      <article class="game reveal" data-kind="shoot">
+        <div class="top"><span class="idx">01</span><span class="state live">在更</span></div>
+        <span class="kind">Shooter · 1–2P</span>
+        <h3>起飞大战 V10</h3>
+        <p><span>工作室的门面作品。自带双人对战层：联机服务一开，主菜单就会浮出「竞争」与「双人」按钮；纯单机时自动隐藏。玩家数据、存档导出都备好了。</span></p>
+        <div class="tags"><span>双人联机</span><span>玩家地图</span><span>存档导出</span><span>安卓版</span></div>
+      </article>
+
+      <article class="game reveal" data-kind="hall">
+        <div class="top"><span class="idx">02</span><span class="state ok">稳定</span></div>
+        <span class="kind">Launcher · All in one</span>
+        <h3>大运游戏厅</h3>
+        <p><span>十七张卡的随身大厅，exe / 网页 / 安卓三个入口。带 Service Worker 离线缓存，断网也能进；内置局域网联机底座，端口被占会自动顺延。</span></p>
+        <div class="tags"><span>免安装 exe</span><span>安卓 apk</span><span>离线缓存</span></div>
+      </article>
+
+      <article class="game reveal" data-kind="sim">
+        <div class="top"><span class="idx">03</span><span class="state live">更新中</span></div>
+        <span class="kind">Web · New</span>
+        <h3>万界天穹</h3>
+        <p><span>网页版新作，账号存在本机浏览器里。按「每日内容计划」持续加料，既是第 17 张大厅卡，也能单独双击打开。</span></p>
+        <div class="tags"><span>每日更新</span><span>本地账号</span><span>独立可跑</span></div>
+      </article>
+
+      <article class="game reveal" data-kind="sim">
+        <div class="top"><span class="idx">04</span><span class="state ok">稳定</span></div>
+        <span class="kind">Simulation · Web + exe</span>
+        <h3>大运人生模拟器</h3>
+        <p><span>把一辈子压缩进浏览器。网页版与 exe 版各有存档：前者在浏览器本地，后者是同目录的 <code>dayun_save.json</code>，两套互不相通。</span></p>
+        <div class="tags"><span>双版本</span><span>本地存档</span><span>窄屏适配</span></div>
+      </article>
+
+      <article class="game reveal" data-kind="lab">
+        <div class="top"><span class="idx">05</span><span class="state beta">实验</span></div>
+        <span class="kind">Sandbox · v0.1</span>
+        <h3>大运宇宙</h3>
+        <p><span>工作室的自留地。v0.1 加上「大世界」两套入口，规则还在试，随时可能推翻重做——这也是它的乐趣。</span></p>
+        <div class="tags"><span>大世界</span><span>原型</span></div>
+      </article>
+
+      <article class="game reveal" data-kind="shoot">
+        <div class="top"><span class="idx">06</span><span class="state ok">稳定</span></div>
+        <span class="kind">Indie · Single page</span>
+        <h3>2077 末日危机</h3>
+        <p><span>三件套的独立小游戏：一个 <code>index.html</code>、一个 <code>game.js</code>、一个 <code>style.css</code>，扔进任何目录双击就开打。手机手感一般，建议横屏加键鼠。</span></p>
+        <div class="tags"><span>单页三件套</span><span>随时能开</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 怎么玩 ===== -->
+<section class="sec start" id="start">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">// GET STARTED</span>
+        <h2>插上 U 盘，<br>三步开局</h2>
+      </div>
+      <p>不需要装 Python、不需要装运行库。启动器找不到环境时会自己退回单机模式，不会给你一堆报错。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <span class="n">STEP 01</span>
+        <h4>最省事：双击大厅</h4>
+        <p><span>双击 <code>大运游戏厅.exe</code>，免安装、自带浏览器窗口，十七张卡直接开玩。</span></p>
+      </div>
+      <div class="step reveal">
+        <span class="n">STEP 02</span>
+        <h4>不想装：走浏览器</h4>
+        <p><span>双击 <code>大运游戏厅\启动大厅.bat</code>，用浏览器打开大厅页；所有小游戏在 <code>file://</code> 下都会自动当离线处理，不刷报错。</span></p>
+      </div>
+      <div class="step reveal">
+        <span class="n">STEP 03</span>
+        <h4>想对战：一台当主机</h4>
+        <p><span>A 机双击 <code>启动联机.bat</code>，记住窗口里的地址；B 机浏览器访问同一个 IP 即可。大厅、V10、人生模拟器都做过窄屏和刘海适配。</span></p>
+      </div>
+    </div>
+
+    <div class="net reveal">
+      <div class="t">
+        <b>局域网双人</b>
+        <span>同一台路由器下就能开打，端口被占用会自动顺延，以启动窗口提示的地址为准。联机时会禁用部分道具，断线不自动重连——这是刻意的，省得糊里糊涂赢了。</span>
+      </div>
+      <span class="addr">http://&lt;主机IP&gt;:8790</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 更新 ===== -->
+<section class="sec" id="log">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">// CHANGELOG</span>
+        <h2>最近改了什么</h2>
+      </div>
+      <p>小步快跑，改完就打进 U 盘。历史版本都留在「备份」里，不删不改名。</p>
+    </div>
+    <div class="logs">
+      <div class="log reveal">
+        <span class="d">2026.12.17</span>
+        <div class="c"><b>补入万界天穹入口与文档索引</b><span>总导航重排，把三部作品的说明文档都挂上了路径，换盘符、换电脑都能用。</span></div>
+      </div>
+      <div class="log reveal">
+        <span class="d">2026.12.06</span>
+        <div class="c"><b>单机兜底与编码修正</b><span>各小游戏的联机底座在 <code>file://</code> 下自动当离线处理；大厅卡片调整，控制台不再刷 Failed to fetch。</span></div>
+      </div>
+      <div class="log reveal">
+        <span class="d">2026.12.05</span>
+        <div class="c"><b>安卓包跟进</b><span>大运游戏厅安卓版连续几个小版本迭代，起飞大战 V10 的双人对战层同步上机。</span></div>
+      </div>
+      <div class="log reveal">
+        <span class="d">2026.11</span>
+        <div class="c"><b>V10 便携版与玩家地图</b><span>运行时 Python 打进 U 盘，双人层补齐，玩家地图与存档查看脚本上线。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 关于 ===== -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="kicker">// ABOUT</span>
+        <h2>一个 U 盘，<br>装下整个工作室</h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="about-txt reveal">
+        <p>大运工作室是个人的小作坊，做的东西很杂：<b>射击对战、模拟经营、大厅启动器、一些说不清是游戏还是玩具的实验</b>。</p>
+        <p>原则只有三条：能双击就不装东西，能离线就不依赖网络，能自己写就不引框架。</p>
+        <p>所以整个工作室塞在一个 U 盘里——换台电脑插上照样跑，删掉缓存照样进，连说明文档都是纯文本的。</p>
+        <div class="partner reveal" style="margin-top:32px">
+          <a class="partner-link" href="https://dayunwcj.github.io/q/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:24px;width:100%;flex-wrap:wrap">
+            <span class="l">
+              <em>STRATEGIC PARTNER</em>
+              <b>易氏集团 · YI HOLDINGS</b>
+              <span>一家只有七个人的跨国集团　本站技术合作伙伴</span>
+            </span>
+            <span class="go">去看看 →</span>
+          </a>
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b>6</b><span>自研作品</span></div>
+        <div class="stat"><b>17</b><span>大厅卡片</span></div>
+        <div class="stat"><b>0</b><span>前端框架</span></div>
+        <div class="stat"><b>1</b><span>个 U 盘</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="fb">
+        <b>大运工作室</b>
+        <span>DAYUN STUDIO<br>一行 bat，一个宇宙。</span>
+        <span style="color:#4f5a68">本站为个人作品展示页，作品均为自研小游戏，不提供任何付费服务。</span>
+      </div>
+      <div class="fl">
+        <a href="#games">作品</a>
+        <a href="#start">怎么玩</a>
+        <a href="#log">更新</a>
+        <a href="#about">关于</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 大运工作室 · 自己写、自己传</span>
+      <span>POWERED BY ONE USB STICK</span>
+    </div>
+  </div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+
+<!-- 大运工作室：一个 U 盘，一个宇宙。 -->
+<script>
+(function(){
+  var bar=document.getElementById('progress'), topBtn=document.getElementById('top');
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(h>0?window.scrollY/h*100:0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>560);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){menu.classList.toggle('open');});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open');});
+
+  /* 作品筛选 */
+  var filters=document.getElementById('filters');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#gameGrid .game'));
+  filters.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(filters.querySelectorAll('button'),function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    var f=b.getAttribute('data-f');
+    cards.forEach(function(c){
+      var show=(f==='all'||c.getAttribute('data-kind')===f);
+      c.classList.toggle('hide',!show);
+    });
+  });
+
+  /* 渐显 */
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} });
+    },{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el,i){ el.style.transitionDelay=Math.min(i%6*55,280)+'ms'; io.observe(el); });
+  } else {
+    els.forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>
