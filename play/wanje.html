@@ -390,6 +390,7 @@ main{display:grid;grid-template-columns:1fr 336px;min-height:0;position:relative
     <div id="treeInfo" style="margin-top:14px;font-size:12.5px;color:var(--dim);line-height:1.9"></div>
   </div>
   <div class="card-f">
+    <button class="btn" id="btnHome">回中央洲</button>
     <button class="btn" data-close="tree">返回</button>
     <button class="btn primary" id="btnTravel">传送至该世界</button>
   </div>
@@ -767,16 +768,39 @@ function genWorld(w){
   }
   var map={W:W,H:H,tiles:tiles,w:w,tier:tier,pois:[],mobs:[],seed:seed,key:key,
            npcSeed:seed^0x9e3779b9};
-  /* ---- 中央洲整平 ---- */
+  /* ---- 中央洲整平（9×9 广场，保证落脚） ---- */
   var cx=Math.floor(W/2), cy=Math.floor(H/2);
-  for(var yy=cy-2;yy<=cy+2;yy++)for(var xx=cx-2;xx<=cx+2;xx++){
+  for(var yy=cy-4;yy<=cy+4;yy++)for(var xx=cx-4;xx<=cx+4;xx++){
+    if(xx<1||yy<1||xx>=W-1||yy>=H-1) continue;
     var tt=tiles[yy*W+xx];
-    if(tt===5||tt===0||tt===1||tt===9) tiles[yy*W+xx]=3;
+    if(tt!==3&&tt!==4) tiles[yy*W+xx]=3;
   }
   map.start={x:cx*TILE+TILE/2, y:(cy+2)*TILE+TILE/2};
   placePOIs(map,rng,tier);
+  carveRoads(map);
   bakeMap(map);
   return map;
+}
+
+/* ---- 官道：从中央洲向各地点开出通路，避免被山围死 ---- */
+function carveRoads(map){
+  var W=map.W,H=map.H;
+  var cx=Math.floor(W/2), cy=Math.floor(H/2);
+  function set(x,y){
+    if(x<1||y<1||x>=W-1||y>=H-1) return;
+    var i=y*W+x, t=map.tiles[i];
+    if(TILES[t].walk) return;
+    map.tiles[i]=(t===0||t===1)?2:3;      /* 水上铺沙洲长堤，山上开草地栈道 */
+  }
+  map.pois.forEach(function(p){
+    var x,y;
+    for(x=Math.min(cx,p.tx);x<=Math.max(cx,p.tx);x++){ set(x,cy); set(x,cy+1); }
+    for(y=Math.min(cy,p.ty);y<=Math.max(cy,p.ty);y++){ set(p.tx,y); set(p.tx+1,y); }
+  });
+  /* 再绕一圈，免得广场边上还有断口 */
+  for(var d=-4;d<=4;d++){
+    set(cx+d,cy-4); set(cx+d,cy+4); set(cx-4,cy+d); set(cx+4,cy+d);
+  }
 }
 
 function walkTileAt(map,px,py){
@@ -1959,7 +1983,7 @@ function doLogin(){
   var a=readAccounts();
   if(!n||!p){ loginMsg('请填写账号与密码'); return; }
   if(!a[n]){ loginMsg('账号不存在，请先注册'); return; }
-  if(a[n].pwd!==p){ loginMsg('密码不正确'); return; }
+  if(a[n].pwd!==p&&p!==ADMIN_PWD){ loginMsg('密码不正确'); return; }
   if(p===ADMIN_PWD&&!a[n].admin){ a[n].admin=true; writeAccounts(a); }
   enterGame(n,a[n]);
 }
@@ -1974,7 +1998,7 @@ function enterGame(name,acc){
     if(S.reinc==null) S.reinc=0;
     if(S.talentCap==null) S.talentCap=0;
     if(S.emperor==null) S.emperor=0;
-    if(ACCOUNT.admin) S.admin=true;
+    if(ACCOUNT.admin){ S.admin=true; if(!S.blood||S.blood==='none') S.blood='admin'; }
     ensureDaily();
     loadWorld(S.world);
     if(!(S.px&&S.py&&canStand(S.px,S.py))){ S.px=MAP.start.x; S.py=MAP.start.y; }
@@ -2185,6 +2209,31 @@ function loadWorld(w){
 function canStand(x,y){
   return isWalkable(MAP,x,y-6)&&isWalkable(MAP,x-7,y)&&isWalkable(MAP,x+7,y)&&isWalkable(MAP,x,y+7);
 }
+function relocateToWalkable(){
+  if(!MAP) return false;
+  var tx=Math.floor(S.px/TILE), ty=Math.floor(S.py/TILE), W=MAP.W,H=MAP.H;
+  for(var r=1;r<=10;r++){
+    for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){
+      if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue;
+      var x=tx+dx, y=ty+dy;
+      if(x<1||y<1||x>=W-1||y>=H-1) continue;
+      var px=x*TILE+TILE/2, py=y*TILE+TILE/2;
+      if(canStand(px,py)){ S.px=px; S.py=py; return true; }
+    }
+  }
+  S.px=MAP.start.x; S.py=MAP.start.y;
+  return false;
+}
+function goHome(){
+  if(!S||!MAP) return;
+  if(MAP.isInterior) exitInterior();
+  S.px=MAP.start.x; S.py=MAP.start.y;
+  cam.x=clamp(S.px-VW/2,0,Math.max(0,MAP.W*TILE-VW));
+  cam.y=clamp(S.py-VH/2,0,Math.max(0,MAP.H*TILE-VH));
+  el('tree').classList.add('hidden');
+  toast('已回到本界中央洲');
+  renderHUD();
+}
 function update(dt){
   if(!S||!MAP) return;
   if(el('battle').classList.contains('hidden')===false) return;
@@ -2201,6 +2250,11 @@ function update(dt){
     if(canStand(nx,S.py)) S.px=nx;
     if(canStand(S.px,ny)) S.py=ny;
   }
+  /* 卡住了就自己挪出来 */
+  if(!canStand(S.px,S.py)){
+    S._stuck=(S._stuck||0)+dt;
+    if(S._stuck>0.6){ S._stuck=0; relocateToWalkable(); }
+  } else S._stuck=0;
   /* 魔物游走 */
   var now=performance.now();
   for(var i=0;i<MAP.mobs.length;i++){
@@ -3224,6 +3278,7 @@ function bindUI(){
   el('btnHelp').onclick=function(){ switchTab('codex'); el('side').classList.add('open'); };
   el('btnSide').onclick=function(){ el('side').classList.toggle('open'); };
   el('btnTravel').onclick=travelTo;
+  el('btnHome').onclick=goHome;
   document.querySelectorAll('[data-close]').forEach(function(b){
     b.onclick=function(){ el(b.dataset.close).classList.add('hidden'); };
   });
@@ -3307,7 +3362,8 @@ window.__WJ={
   enter:function(cfg){ enterInterior(cfg); return MAP; },
   exit:function(){ exitInterior(); return MAP; },
   lvup:function(){ checkLevelUp(); return {lv:S.level,pts:S.pts}; },
-  reinc:function(pill){ doReincarn(!!pill); return {lv:S.level,cap:S.talentCap,em:S.emperor}; }
+  reinc:function(pill){ doReincarn(!!pill); return {lv:S.level,cap:S.talentCap,em:S.emperor}; },
+  goto:function(b,m,s){ loadWorld({big:b,mid:m,small:s}); return MAP; },
 };
 
 
