@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>打砖块（完美操作版）</title>
+    <style>
+        body { margin: 0; background: #1a1a2e; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        canvas { background: #0f3460; border: 2px solid #fff; cursor: none; }
+        #ui { position: absolute; top: 10px; left: 10px; color: white; font-size: 20px; font-family: Arial; }
+    </style>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+    <div id="ui">生命: ❤❤❤❤❤ | 得分: 0</div>
+    <canvas id="c" width="800" height="600"></canvas>
+
+    <script>
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        
+        let lives = 5;
+        let score = 0;
+        let paddle = { x: 350, y: 560, w: 100, h: 15 };
+        let ball = { x: 400, y: 300, r: 10, dx: 5, dy: -5 };
+        let bricks = [];
+        let keys = {};
+
+        // 初始化
+        function init() {
+            bricks = [];
+            for (let i = 0; i < 5; i++) {
+                for (let j = 0; j < 8; j++) {
+                    bricks.push({ x: j * 95 + 30, y: i * 30 + 30, w: 80, h: 20 });
+                }
+            }
+            update();
+        }
+
+        // 游戏循环
+        function update() {
+            ctx.clearRect(0, 0, 800, 600);
+
+            // ===== 操作逻辑 =====
+            // 1. 键盘控制（左箭头 <-  右箭头 ->）
+            if (keys['ArrowLeft'] && paddle.x > 0) paddle.x -= 10;
+            if (keys['ArrowRight'] && paddle.x < 800 - paddle.w) paddle.x += 10;
+            
+            // 2. 鼠标控制（直接移动鼠标即可控制挡板）
+            canvas.onmousemove = (e) => {
+                let rect = canvas.getBoundingClientRect();
+                let mouseX = e.clientX - rect.left;
+                paddle.x = mouseX - (paddle.w / 2); // 鼠标在挡板中间
+                // 限制挡板不出界
+                if (paddle.x < 0) paddle.x = 0;
+                if (paddle.x > 800 - paddle.w) paddle.x = 800 - paddle.w;
+            };
+
+            // 移动球
+            ball.x += ball.dx;
+            ball.y += ball.dy;
+
+            // 墙壁反弹
+            if (ball.x < ball.r || ball.x > 800 - ball.r) ball.dx *= -1;
+            if (ball.y < ball.r) ball.dy *= -1;
+
+            // 掉出底部
+            if (ball.y > 600) {
+                lives--;
+                document.getElementById('ui').innerText = `生命: ${'❤'.repeat(lives)} | 得分: ${score}`;
+                if (lives <= 0) { alert('游戏结束！'); return; }
+                ball.x = 400; ball.y = 300;
+            }
+
+            // 挡板反弹
+            if (ball.y + ball.r > paddle.y && 
+                ball.x > paddle.x && 
+                ball.x < paddle.x + paddle.w) {
+                ball.dy *= -1;
+            }
+
+            // 砖块反弹
+            for (let i = bricks.length - 1; i >= 0; i--) {
+                let b = bricks[i];
+                if (ball.x > b.x && ball.x < b.x + b.w && ball.y > b.y && ball.y < b.y + b.h) {
+                    ball.dy *= -1;
+                    bricks.splice(i, 1);
+                    score += 10;
+                    document.getElementById('ui').innerText = `生命: ${'❤'.repeat(lives)} | 得分: ${score}`;
+                    break;
+                }
+            }
+
+            // 绘制
+            ctx.fillStyle = '#ff9f43';
+            ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+            
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#e94560';
+            bricks.forEach(b => ctx.fillRect(b.x, b.y, b.w, b.h));
+
+            requestAnimationFrame(update);
+        }
+
+        // 监听键盘事件
+        document.addEventListener('keydown', (e) => { keys[e.key] = true; });
+        document.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+        init();
+    </script>
+</body>
+</html>

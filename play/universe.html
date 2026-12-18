@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>大运宇宙 · 开写版 v0.1</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;background:#05070c;overflow:hidden;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:#cfe0ea;user-select:none;
+  }
+  #stage{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(900px 620px at 12% -8%,rgba(20,90,120,.30),transparent 64%),
+      radial-gradient(760px 620px at 92% 108%,rgba(110,30,110,.22),transparent 64%),
+      #080a10;
+    overflow:hidden;
+  }
+  canvas{display:block;max-width:100%;max-height:100%;}
+
+  /* ============ 帧系统 ============ */
+  @keyframes jit{0%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,2px)}100%{transform:translate(0,0)}}
+  @keyframes dropin{0%,92%{opacity:1}93%,96%{opacity:.15}97%,100%{opacity:1}}
+  #stage.frame-1 canvas{animation:jit .19s infinite linear;}
+  #stage.frame-2 canvas{filter:hue-rotate(16deg) saturate(1.5) contrast(1.05);}
+  #stage.frame-3 canvas{animation:dropin 1.1s steps(1) infinite;}
+  #stage.frame-4 canvas{filter:contrast(1.3) saturate(.7);image-rendering:pixelated;}
+  #stage.frame-5 canvas{filter:brightness(.35) blur(1px);}
+  #stage.frame-2 .screen{filter:hue-rotate(16deg) saturate(1.45);}
+  #stage.frame-3 .screen{animation:dropin 1.3s steps(1) infinite;}
+  #stage.frame-4 .screen{filter:contrast(1.24) saturate(.7);}
+  #stage.frame-5 .screen{filter:brightness(.36) blur(1px);}
+  #stage.frame-5 #hudOnly{display:flex;}
+  #hudOnly{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:60;pointer-events:none;}
+  #hudOnly .big{font-size:clamp(20px,4vw,34px);color:#8ff0d0;letter-spacing:.3em;}
+  #hudOnly .sm{font-size:13px;color:#54707e;letter-spacing:.2em;}
+
+  /* 通用界面 */
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:20;background:#070a10;}
+  .screen.on{display:flex;}
+  .wrap{width:min(1080px,94vw);margin:auto;}
+
+  .kicker{font-size:10.5px;letter-spacing:.36em;color:#4f7c8c;}
+  h1.title{font-size:clamp(26px,5vw,46px);color:#bfeaf5;letter-spacing:.14em;text-shadow:0 0 26px rgba(0,220,255,.35);margin:6px 0 4px;}
+  .sub{font-size:12.5px;color:#7d94a2;letter-spacing:.1em;}
+
+  /* 登录 */
+  #scr-login{background:transparent;}
+  #scr-login .wrap{max-width:520px;}
+  .card{
+    background:linear-gradient(150deg,rgba(10,26,36,.92),rgba(16,8,26,.86));
+    border:1px solid rgba(120,200,220,.24);border-radius:16px;padding:26px 26px 22px;
+    box-shadow:0 0 40px rgba(0,150,220,.10) inset,0 18px 50px rgba(0,0,0,.5);
+  }
+  label.fl{display:block;font-size:11px;letter-spacing:.24em;color:#5f93a6;margin:16px 0 7px;}
+  input.fi{
+    width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(120,200,220,.22);
+    border-radius:9px;color:#d6ecf5;padding:11px 13px;font-size:15px;font-family:inherit;outline:none;
+  }
+  input.fi:focus{border-color:rgba(120,230,255,.6);box-shadow:0 0 0 3px rgba(0,180,255,.1);}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,rgba(0,150,190,.34),rgba(110,40,170,.30));
+    border:1px solid rgba(120,220,255,.42);color:#d9f4fb;border-radius:10px;
+    padding:11px 20px;font-size:14.5px;font-family:inherit;letter-spacing:.08em;cursor:pointer;
+    transition:.16s;
+  }
+  .btn:hover{background:linear-gradient(135deg,rgba(0,190,235,.45),rgba(140,60,210,.40));box-shadow:0 0 22px rgba(0,200,255,.28);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.18);color:#9fb4c0;}
+  .btn.wide{width:100%;margin-top:22px;}
+  .hint{font-size:11.5px;color:#526c78;line-height:1.75;letter-spacing:.04em;}
+  .hashbar{height:3px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-top:14px;}
+  .hashbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f8fb0,#8ff0d0);transition:width .18s;}
+
+  /* 大厅 */
+  #scr-hub{background:transparent;}
+  #scr-hub .wrap{width:min(1180px,95vw);}
+  .hubhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:18px 4px 14px;flex-wrap:wrap;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:11px;padding-bottom:34px;max-height:66vh;overflow-y:auto;}
+  .grid::-webkit-scrollbar{width:6px}.grid::-webkit-scrollbar-thumb{background:rgba(120,200,220,.25);border-radius:3px}
+  .fl{
+    position:relative;border:1px solid rgba(120,200,220,.18);border-radius:13px;padding:13px 14px 12px;
+    background:linear-gradient(160deg,rgba(12,24,34,.9),rgba(10,10,18,.85));cursor:pointer;transition:.16s;
+    min-height:104px;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .fl:hover{transform:translateY(-2px);border-color:rgba(140,230,255,.5);box-shadow:0 10px 26px rgba(0,140,200,.18);}
+  .fl .no{font-family:Consolas,monospace;font-size:10.5px;color:#4f7c8c;letter-spacing:.2em;}
+  .fl .nm{font-size:16.5px;color:#d3ecf5;letter-spacing:.08em;margin:5px 0 3px;}
+  .fl .tag{font-size:10.5px;color:#7f93a2;letter-spacing:.06em;}
+  .fl .st{margin-top:7px;font-size:10.5px;letter-spacing:.12em;}
+  .fl.done{border-color:rgba(140,240,200,.42);}
+  .fl.done .st{color:#7fe8b8;}
+  .fl.lock{opacity:.42;cursor:not-allowed;}
+  .fl.lock .st{color:#5a6b76;}
+  .fl.hot{border-color:rgba(255,200,120,.55);box-shadow:0 0 24px rgba(255,180,60,.16);}
+
+  /* 载入页 */
+  #scr-load{background:#05070c;z-index:70;justify-content:center;}
+  #scr-load .in{width:min(760px,90vw);margin:0 auto;}
+  #scr-load .lno{font-family:Consolas,monospace;font-size:12px;letter-spacing:.4em;color:#4f7c8c;}
+  #scr-load .lnm{font-size:clamp(28px,5.6vw,52px);color:#c8ecf7;letter-spacing:.2em;margin:10px 0 18px;text-shadow:0 0 30px rgba(0,200,255,.3);}
+  #scr-load .line{font-size:14.5px;color:#8fa6b4;line-height:1.95;border-left:2px solid rgba(140,230,255,.35);padding-left:14px;margin:16px 0 26px;}
+  #scr-load .meta{font-size:11px;color:#4a626e;letter-spacing:.2em;}
+
+  /* 通用覆盖层 */
+  .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,5,9,.78);z-index:80;padding:20px;}
+  .overlay.on{display:flex;}
+  .panel{
+    width:min(720px,92vw);max-height:86vh;overflow-y:auto;
+    background:linear-gradient(155deg,rgba(9,22,31,.98),rgba(15,8,24,.98));
+    border:1px solid rgba(120,220,255,.3);border-radius:16px;padding:22px 24px;
+    box-shadow:0 0 60px rgba(0,160,220,.14);
+  }
+  .panel h2{font-size:17px;color:#bfeaf5;letter-spacing:.12em;margin-bottom:4px;}
+  .panel .pl{font-family:Consolas,monospace;font-size:11px;color:#4f7c8c;letter-spacing:.16em;margin-bottom:14px;}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:13.5px;}
+  .row:last-child{border-bottom:none;}
+  .row .k{color:#8fa6b4;letter-spacing:.06em;}
+  .row .v{font-family:Consolas,monospace;color:#8ff0d0;}
+  .lockv{color:#ff9c6e;font-family:Consolas,monospace;}
+
+  /* 概率室 */
+  #scr-p8{background:#070a10;}
+  .wheels{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px 0 16px;}
+  .wh{width:172px;text-align:center;}
+  .wh .disc{
+    width:150px;height:150px;border-radius:50%;margin:0 auto 10px;position:relative;
+    border:2px solid rgba(120,220,255,.3);box-shadow:0 0 26px rgba(0,170,230,.16) inset;
+    transition:transform 3.4s cubic-bezier(.15,.75,.12,1);
+  }
+  .wh .disc::after{
+    content:"";position:absolute;left:50%;top:-2px;transform:translateX(-50%);
+    border:7px solid transparent;border-top-color:#ffd98a;
+  }
+  .wh .ttl{font-size:12.5px;color:#cfe6f0;letter-spacing:.1em;}
+  .wh .ds{font-size:10.5px;color:#657f8c;margin-top:3px;line-height:1.6;}
+  table.wt{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.wt th{color:#5f93a6;font-weight:400;letter-spacing:.14em;font-size:10.5px;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);}
+  table.wt td{padding:7px 8px;border-bottom:1px dashed rgba(255,255,255,.06);font-family:Consolas,monospace;}
+  table.wt input{width:70px;background:rgba(0,0,0,.45);border:1px solid rgba(120,200,220,.25);border-radius:6px;color:#8ff0d0;padding:4px 6px;font-family:Consolas,monospace;font-size:12.5px;text-align:right;}
+  .tabbar{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap;}
+  .tab{font-size:12px;padding:6px 13px;border-radius:8px;border:1px solid rgba(255,255,255,.14);color:#8fa6b4;cursor:pointer;letter-spacing:.08em;}
+  .tab.on{background:rgba(0,170,220,.2);border-color:rgba(120,230,255,.5);color:#d9f4fb;}
+
+  /* 后台面板（第14层） */
+  .admin{font-family:Consolas,"Courier New",monospace;}
+  .seat{
+    display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;
+    padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:10px;margin-bottom:9px;
+    background:rgba(0,0,0,.34);font-size:13.5px;
+  }
+  .seat.lock{border-color:rgba(255,140,90,.45);background:rgba(60,20,10,.35);}
+  .seat .sn{color:#5f93a6;font-size:11px;}
+  .seat .who{color:#bfeaf5;letter-spacing:.12em;}
+  .seat.lock .who{color:#ffb98a;}
+  .seat .op{font-size:11.5px;color:#8fa6b4;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 10px;cursor:pointer;}
+  .seat .op.dead{opacity:.3;cursor:not-allowed;}
+  .adminline{font-size:12px;color:#7f93a2;letter-spacing:.06em;margin:14px 0;line-height:1.9;border-top:1px dashed rgba(255,255,255,.1);padding-top:12px;}
+  #logs{font-family:Consolas,monospace;font-size:12px;color:#8ff0d0;line-height:2;min-height:120px;}
+  #logs div{opacity:0;animation:fin .5s forwards;}
+  @keyframes fin{to{opacity:1;}}
+
+  /* 编辑器 */
+  .ed{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .ed .full{grid-column:1/-1;}
+  .ed textarea{width:100%;min-height:80px;background:rgba(0,0,0,.45);border:1px solid rgba(120,200,220,.22);border-radius:9px;color:#d6ecf5;padding:10px;font-family:Consolas,monospace;font-size:12.5px;outline:none;resize:vertical;}
+  .ed .ro{color:#7a8f9b;background:rgba(255,255,255,.03);}
+  .tag2{font-size:10px;color:#ff9c6e;letter-spacing:.16em;margin-left:6px;}
+
+  /* HUD */
+  #hud{position:absolute;left:0;top:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:flex-start;z-index:50;pointer-events:none;font-size:12px;letter-spacing:.1em;}
+  #hud .clean{color:#8ff0d0;font-family:Consolas,monospace;}
+  #hud .right{text-align:right;color:#7f93a2;font-family:Consolas,monospace;line-height:1.9;}
+  #hud b{color:#ffd98a;font-weight:500;}
+
+  /* 提示条 */
+  #toast{position:absolute;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.35s;z-index:90;
+    background:rgba(8,20,28,.95);border:1px solid rgba(120,230,255,.4);border-radius:10px;padding:10px 18px;font-size:13px;color:#d9f4fb;letter-spacing:.06em;pointer-events:none;max-width:88vw;text-align:center;}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* 后门触发区 */
+  #backdoor{position:absolute;right:0;bottom:0;width:86px;height:86px;z-index:95;cursor:default;}
+
+  /* 结局 */
+  #scr-end{background:#04060a;z-index:85;justify-content:center;text-align:center;}
+  #scr-end .t{font-size:clamp(16px,2.4vw,21px);color:#bfeaf5;letter-spacing:.18em;line-height:2.3;}
+  #scr-end .q{font-size:13px;color:#7f93a2;margin-top:26px;letter-spacing:.1em;line-height:2;}
+  #scr-end .seats{display:flex;gap:22px;justify-content:center;margin-top:34px;font-family:Consolas,monospace;font-size:12.5px;}
+  #scr-end .seats i{display:block;width:8px;height:8px;border-radius:50%;background:#ffb98a;box-shadow:0 0 14px #ff9c6e;margin:0 auto 8px;}
+  #scr-end .seats i.on{background:#8ff0d0;box-shadow:0 0 14px #8ff0d0;}
+
+  @media (max-width:640px){
+    .ed{grid-template-columns:1fr;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:68vh;}
+    .seat{grid-template-columns:52px 1fr;font-size:12.5px;}
+    .seat .op{grid-column:2;justify-self:start;}
+  }
+</style>
+</head>
+<body>
+<div id="stage" class="frame-0">
+  <canvas id="cv"></canvas>
+  <div id="hudOnly">
+    <div class="big">只剩 HUD</div>
+    <div class="sm">世界没有消失，它只是没有被重渲染。</div>
+  </div>
+  <div id="hud">
+    <div>
+      <div class="clean" id="hudName">显示名：wcj</div>
+      <div style="color:#4f7c8c;margin-top:5px;font-size:10.5px" id="hudSub">制作人：大运🤖胃袋</div>
+    </div>
+    <div class="right">
+      <div>🪙 <b id="hudCoin">0</b></div>
+      <div id="hudFloor">大厅</div>
+      <div id="hudFrame" style="color:#ff9c6e"></div>
+    </div>
+  </div>
+
+  <!-- ===== 登录 ===== -->
+  <div class="screen on" id="scr-login">
+    <div class="wrap">
+      <div class="card">
+        <div class="kicker">大 运 工 作 室 · 同 一 具 身 体</div>
+        <h1 class="title" style="font-size:clamp(22px,4vw,32px)">大运宇宙</h1>
+        <div class="sub">开写版 v0.1 · 单文件 · 14 层 · 第一幕原型</div>
+        <label class="fl">账 号</label>
+        <input class="fi" id="inUser" value="wcj" autocomplete="off">
+        <label class="fl">口 令</label>
+        <input class="fi" id="inPass" type="password" placeholder="随便输，反正第一次会记住你" autocomplete="off">
+        <div class="hashbar"><i id="hashFill"></i></div>
+        <div class="hint" id="hashTxt" style="margin-top:10px">口令迭代 20000 轮 · 每账号独立 salt</div>
+        <button class="btn wide" id="btnLogin">进 入</button>
+        <div class="hint" style="margin-top:14px;font-size:11px">
+          第一次登录会把这串口令算 20000 遍再存下来。<br>
+          20000 这个数字跟某个人的建议条数没有关系——代码里本来就是 20000。<br>
+          但巧合不用丢。现在它有关系了。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 大厅 ===== -->
+  <div class="screen" id="scr-hub">
+    <div class="wrap">
+      <div class="hubhead">
+        <div>
+          <div class="kicker">大 运 游 戏 厅 · 第 12 张 卡</div>
+          <h1 class="title" style="font-size:clamp(20px,3.2vw,28px)">十四层</h1>
+          <div class="sub" id="hubSub">前八层折叠复用，后六层全新。橙色的还没写完。</div>
+        </div>
+        <div style="text-align:right">
+          <div class="hint" id="hubName">显示名：wcj</div>
+          <div class="hint" style="color:#ffd98a" id="hubCoin">🪙 0</div>
+          <button class="btn ghost" id="btnEditor" style="margin-top:10px;padding:8px 14px;font-size:12.5px">编辑器</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== 载入页 ===== -->
+  <div class="screen" id="scr-load">
+    <div class="in">
+      <div class="lno" id="ldNo">LAYER 01</div>
+      <div class="lnm" id="ldNm">砖房</div>
+      <div class="line" id="ldLine">「他先写了五行业务逻辑，和一颗会掉下去的球。」</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn" id="btnEnter">进 入</button>
+        <button class="btn ghost" id="btnBack">回大厅</button>
+        <div class="meta" id="ldMeta">完成度 0% · 死亡率 0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第 8 层 概率室 ===== -->
+  <div class="screen" id="scr-p8" style="padding:20px;overflow-y:auto">
+    <div class="wrap" style="max-width:940px">
+      <div class="kicker" style="margin-bottom:6px">LAYER 08 · 概 率 室</div>
+      <h1 class="title" style="font-size:clamp(19px,3vw,26px)">转盘刻度不会变，外面看不出来</h1>
+      <div class="sub" style="margin-bottom:14px">三台转盘并置：真随机／可调／明牌暗箱。改动只发生在后台字段里。</div>
+
+      <div class="wheels">
+        <div class="wh">
+          <div class="disc" id="wh0" style="background:conic-gradient(#1d6f88 0 25%,#2e8f6c 0 50%,#7a4fa8 0 75%,#a8642e 0 100%)"></div>
+          <div class="ttl">真随机</div>
+          <div class="ds">权重固定 · 前后台一致</div>
+        </div>
+        <div class="wh">
+          <div class="disc" id="wh1" style="background:conic-gradient(#1d6f88 0 25%,#2e8f6c 0 50%,#7a4fa8 0 75%,#a8642e 0 100%)"></div>
+          <div class="ttl">可 调</div>
+          <div class="ds">刻度写死 · 权重可改写</div>
+        </div>
+        <div class="wh">
+          <div class="disc" id="wh2" style="background:conic-gradient(#1d6f88 0 25%,#2e8f6c 0 50%,#7a4fa8 0 75%,#a8642e 0 100%)"></div>
+          <div class="ttl">明牌暗箱</div>
+          <div class="ds">外面看不出来</div>
+        </div>
+      </div>
+
+      <div class="tabbar">
+        <div class="tab on" data-tab="front">前台渲染</div>
+        <div class="tab" data-tab="back">后台权重</div>
+      </div>
+
+      <div id="tab-front">
+        <table class="wt">
+          <thead><tr><th>格 子</th><th>刻 度</th><th>实 际 权 重</th><th>差 值</th></tr></thead>
+          <tbody id="tbFront"></tbody>
+        </table>
+        <div class="hint" style="margin-top:12px">你能看见的两列，是外面的人能看见的两列。第三列只有席位 1-3 能同时看到。</div>
+      </div>
+
+      <div id="tab-back" style="display:none">
+        <table class="wt">
+          <thead><tr><th>格 子</th><th>权 重（可改）</th><th>后 果</th></tr></thead>
+          <tbody id="tbBack"></tbody>
+        </table>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" id="btnSaveW">写 入 后 台</button>
+          <button class="btn ghost" id="btnResetW">复位</button>
+          <div class="hint" style="align-self:center">每写入一次，你的显示名掉一个字。改到最后一个字，你成了那个删不掉的前任。</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap;align-items:center">
+        <button class="btn" id="btnSpin">转 一 次（花 10 🪙）</button>
+        <button class="btn ghost" id="btnBack8">回大厅</button>
+        <div class="hint" id="spinRes" style="align-self:center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第 14 层 后台 ===== -->
+  <div class="screen" id="scr-p14" style="padding:20px;overflow-y:auto">
+    <div class="wrap admin" style="max-width:720px">
+      <div class="pl">LAYER 14 · 后 台 · 管 理 员 面 板</div>
+      <h2 style="font-size:19px;color:#bfeaf5;letter-spacing:.12em;margin-bottom:16px">大运宇宙 · 根目录</h2>
+
+      <div class="seat lock">
+        <div class="sn">席位 1</div>
+        <div><span class="who">wcj</span> <span style="color:#7f93a2;font-size:11px">· 根 · 锁定</span></div>
+        <div class="op dead">不可操作</div>
+      </div>
+      <div class="seat">
+        <div class="sn">席位 2</div>
+        <div class="who" id="seat2">—— 空缺 ——</div>
+        <div class="op" id="take2">任免</div>
+      </div>
+      <div class="seat">
+        <div class="sn">席位 3</div>
+        <div class="who" id="seat3">—— 空缺 ——</div>
+        <div class="op" id="take3">任免</div>
+      </div>
+
+      <div class="adminline">
+        第 1 位固定在文件内部不可删；第 2、3 位由根任免<br>
+        口令迭代 20000 轮 · 每账号独立 salt · 当前登录身份：<span style="color:#8ff0d0" id="whoami">wcj</span>
+      </div>
+
+      <div id="logs"></div>
+
+      <div id="sitBox" style="display:none;margin-top:16px">
+        <label class="fl">占 席 位 的 名 字</label>
+        <input class="fi" id="inSit" placeholder="输一个名字，它会一直亮在这儿">
+        <button class="btn" id="btnSit" style="margin-top:12px">坐 进 去</button>
+      </div>
+
+      <div id="finalBox" style="display:none;margin-top:18px">
+        <div style="font-size:13.5px;color:#cfe6f0;line-height:2.1">
+          要不要也给自己写一行「不可删」？
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn" id="btnYes">写</button>
+          <button class="btn ghost" id="btnNo">不写</button>
+        </div>
+      </div>
+
+      <div style="margin-top:24px"><button class="btn ghost" id="btnBack14">回大厅</button></div>
+    </div>
+  </div>
+
+  <!-- ===== 编辑器 ===== -->
+  <div class="overlay" id="ov-editor">
+    <div class="panel">
+      <h2>关卡编辑器</h2>
+      <div class="pl">EDITOR · 三 个 新 字 段 · 签 署 权 限 只 给 席 位 1-3</div>
+      <div class="ed">
+        <div><label class="fl">关 卡 名</label><input class="fi" id="edName" value="未命名的一层"></div>
+        <div><label class="fl">砖 数（5-18）</label><input class="fi" id="edBricks" type="number" value="9" min="5" max="18"></div>
+        <div><label class="fl">球 速（260-620）</label><input class="fi" id="edSpeed" type="number" value="380" min="260" max="620"></div>
+        <div><label class="fl">敌 人 速 度</label><input class="fi" id="edEnemy" type="number" value="120" min="40" max="300"></div>
+        <div class="full">
+          <label class="fl">author <span class="tag2">只读</span></label>
+          <input class="fi ro" id="edAuthor" value="大运" readonly>
+        </div>
+        <div class="full">
+          <label class="fl">readonly <span class="tag2">这一行玩家改不了</span></label>
+          <input class="fi ro" id="edRO" value="第 1 位固定在文件内部不可删" readonly>
+        </div>
+        <div class="full">
+          <label class="fl">dialogue <span class="tag2">V10 里这个字段是 0 个</span></label>
+          <textarea id="edDlg">这一层是我自己写的。写完才发现，我能改的只有台词。</textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn" id="edSave">保 存</button>
+        <button class="btn ghost" id="edClose">关闭</button>
+        <div class="hint" style="align-self:center">保存一次，显示名掉一个字——因为签署的时候，名字也被算进了字段里。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 后门 ===== -->
+  <div class="overlay" id="ov-back">
+    <div class="panel" style="width:min(560px,92vw)">
+      <h2 style="font-size:15px">根账号面板</h2>
+      <div class="pl">BACKDOOR · 连 点 三 下 · 手 机 长 按 1.5 秒</div>
+      <div class="row"><span class="k">对外署名</span><span class="v">大运</span></div>
+      <div class="row"><span class="k">根进程名</span><span class="v">wcj</span></div>
+      <div class="row"><span class="k">另一半</span><span class="v">胃袋</span></div>
+      <div class="row"><span class="k">席位 1</span><span class="lockv">不可删</span></div>
+      <div style="margin-top:14px;font-family:Consolas,monospace;font-size:11.5px;color:#6f8794;line-height:2.1" id="backLogs"></div>
+      <div style="margin-top:16px;font-size:11.5px;color:#526c78;line-height:1.9">
+        这三个名字指向同一个人。你是这个世界唯一一个没有饰演者的角色，因为你就是运行它的那个进程。
+      </div>
+      <button class="btn ghost" id="backClose" style="margin-top:16px">关闭</button>
+    </div>
+  </div>
+
+  <!-- ===== 结局 ===== -->
+  <div class="screen" id="scr-end">
+    <div>
+      <div class="t" id="endT"></div>
+      <div class="seats">
+        <div><i></i>席位 1 · wcj</div>
+        <div><i class="on"></i>席位 2 · <span id="endName">你</span></div>
+      </div>
+      <div class="q" id="endQ"></div>
+    </div>
+  </div>
+
+  <div id="backdoor" title=""></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+"use strict";
+/* =========================================================
+   大运宇宙 · 开写版 v0.1
+   PWD_ITER 与 20000 条建议的呼应；显示名与账号名分离；帧破损由抹字数驱动。
+   ========================================================= */
+
+const PWD_ITER = 20000;          // 采纳建议条数 = 口令迭代轮数
+const ROOT_NAME = 'wcj';
+const SAVE_KEY = 'dayun_save';
+const AUTH_KEY = 'dayun_auth';
+const WALLET_KEYS = ['dayun_wallet','v10_wallet','hall_wallet'];
+
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const stage = $('#stage');
+
+/* ---------- 存档 ---------- */
+function readJSON(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+function writeJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+const DEFAULT_SAVE = {
+  v:1,
+  wallet:0,
+  displayName:'wcj',
+  accountName:'wcj',
+  erased:0,
+  floors:{},
+  adopted:[],
+  editors:[],
+  flags:{},
+  weights:[1,1,1,1],
+  seat2:'',
+  ended:false
+};
+let S = Object.assign({}, DEFAULT_SAVE, readJSON(SAVE_KEY)||{});
+function save(){ writeJSON(SAVE_KEY,S); mirrorWallet(); refreshHUD(); }
+function mirrorWallet(){ try{ localStorage.setItem('dayun_wallet',String(S.wallet)); }catch(e){} }
+
+/* ---------- 显示名 ---------- */
+function shownName(){
+  const base = S.displayName || '';
+  const n = Math.min(S.erased, base.length);
+  return base.slice(0, base.length-n) + '□'.repeat(n);
+}
+function eraseOne(reason){
+  if(S.erased < (S.displayName||'').length) S.erased++;
+  S.flags['lastErase'] = reason||'';
+  // 帧档位 = 已抹字数，最多 5
+  applyFrame();
+  save();
+}
+
+/* ---------- 帧系统 ---------- */
+function applyFrame(){
+  const lv = Math.min(5, S.erased);
+  stage.className = 'frame-'+lv;
+  const txt = ['','抖动','色偏','丢帧','方块化','只剩 HUD'][lv];
+  $('#hudFrame').textContent = lv? ('帧破损 · '+txt) : '';
+  $('#hudFrame').style.color = lv? '#ff9c6e' : '#4f7c8c';
+}
+function frameBreak(){
+  if(S.erased < 5){ eraseOne('帧破损'); toast('这一帧被改过，但没重渲染。'); }
+  else toast('已经只剩 HUD 了，再破就没有画面可以坏。');
+}
+
+/* ---------- HUD ---------- */
+function refreshHUD(){
+  const nm = shownName();
+  $('#hudName').textContent = '显示名：' + (nm || '　');
+  $('#hudCoin').textContent = S.wallet;
+  $('#hubName').textContent = '显示名：' + (nm || '　');
+  $('#hubCoin').textContent = '🪙 ' + S.wallet;
+  $('#hudSub').textContent = S.flags.ended? '制作人：' + (S.seat2||'你') + '🤖胃袋' : '制作人：大运🤖胃袋';
+}
+
+/* ---------- toast ---------- */
+let toastT=0;
+function toast(msg,ms=2600){
+  const t=$('#toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),ms);
+}
+
+/* =========================================================
+   场景调度
+   ========================================================= */
+let scene = null;
+function showScreen(id){
+  $$('.screen').forEach(e=>e.classList.remove('on'));
+  const el = $('#'+id); if(el) el.classList.add('on');
+  cv.style.visibility='hidden'; scene=null; sceneOff();
+}
+function hideScreens(){ $$('.screen').forEach(e=>e.classList.remove('on')); cv.style.visibility='visible'; }
+function sceneOff(){ try{ ctx.clearRect(0,0,W,H); }catch(e){} }
+function goHub(){
+  scene=null; showScreen('scr-hub'); renderGrid(); refreshHUD(); $('#hudFloor').textContent='大厅';
+}
+
+/* =========================================================
+   14 层定义
+   ========================================================= */
+const FLOORS = [
+  {n:1,  nm:'砖房',        tag:'打砖块 · 球不能掉',        line:'「他先写了五行业务逻辑，和一颗会掉下去的球。」', play:'brick'},
+  {n:2,  nm:'落井',        tag:'方块大冒险 · 躲开掉下来的东西', line:'「第二次他写的是要躲开的东西。两次都没写为什么。」', play:'dodge'},
+  {n:3,  nm:'航线 · 前段', tag:'星域 1-18 折叠 · 四系能力解锁', line:'「第三次他给世界起了名字，还给自己署了名。」', play:'none'},
+  {n:4,  nm:'猎户悬臂',    tag:'星域 19-48 折叠 · 替身／咒术', line:'「他写了四十八个终点，其中一个叫尽头之主。」', play:'none'},
+  {n:5,  nm:'停尸房',      tag:'2077 生存 · 污染区 · 多结局', line:'「他在这里藏了一个要连点七次才开的黑幕，里面写着：你就是制作人。」', play:'none'},
+  {n:6,  nm:'轮盘厅',      tag:'六发弹巢 · 道具 · 同屏双人', line:'「他做了一个只能两个人玩的游戏，然后自己坐在了庄家位上。」', play:'none'},
+  {n:7,  nm:'兑换处',      tag:'7 卡 → 12 卡 · 共享 🪙 首次显形', line:'「他把九个世界放进一扇门，用同一套账号。跨游戏继承不是福利，是同一具身体。」', play:'none'},
+  {n:8,  nm:'概率室',      tag:'三台转盘并置 · 全作题眼', line:'「他在这里写下“外面看不出来”五个字。这层是全作的题眼。」', play:'prob'},
+  {n:9,  nm:'名册',        tag:'13 体替身可消耗 · 显示名逐字脱落', line:'「伤害不会消失，它记在替身的名字下面。而名字是从他那份名册上划来的。」', play:'none'},
+  {n:10, nm:'伪装带',      tag:'所有敌人的伪装逐层剥除', line:'「“敌人不再伪装”——他无意中承认了前面四十七关，敌人一直在伪装。」', play:'none'},
+  {n:11, nm:'编辑室',      tag:'真编辑器 · 能改 03/04/05 层的时间轴', line:'「他把造世界的工具交出来了，但签署权限只给了席位 1-3。」', play:'none'},
+  {n:12, nm:'回收站',      tag:'玩家删掉的存档在此实体化', line:'「每局死掉的存档都有去处。他给那个去处起了个名字，叫胃袋。」', play:'none'},
+  {n:13, nm:'档案室',      tag:'九份原文件逐条陈列', line:'「这里不修饰。包括那句他没忍住骂出来的话——那是全作唯一一处没有包装的真话。」', play:'none'},
+  {n:14, nm:'后台',        tag:'管理员面板 · 真结局', line:'「他给自己写了一行“不可删”，然后留了一把钥匙在右下角，等你连点三下。」', play:'final'}
+];
+const PLAYABLE = {'brick':1,'dodge':1,'prob':1,'final':1};
+
+function renderGrid(){
+  const g=$('#grid'); g.innerHTML='';
+  FLOORS.forEach(f=>{
+    const d=document.createElement('div');
+    const done = !!S.floors['f'+f.n];
+    const open = !!PLAYABLE[f.play];
+    d.className = 'fl' + (done?' done':'') + (open?'':' lock') + (open&&!done?' hot':'');
+    d.innerHTML = `<div class="no">L${String(f.n).padStart(2,'0')}</div>
+      <div><div class="nm">${f.nm}</div><div class="tag">${f.tag}</div></div>
+      <div class="st">${done?'已 通 关':(open?'可 进 入':'尚 未 写 入')}</div>`;
+    if(open){ d.onclick=()=>openFloor(f); }
+    g.appendChild(d);
+  });
+}
+
+/* ---------- 载入页 ---------- */
+let pendingFloor=null;
+function openFloor(f){
+  pendingFloor=f;
+  $('#ldNo').textContent = 'LAYER '+String(f.n).padStart(2,'0');
+  $('#ldNm').textContent = f.nm;
+  $('#ldLine').textContent = f.line;
+  const meta=[];
+  meta.push('完成度 ' + Math.round((Object.keys(S.floors).length/14)*100) + '%');
+  meta.push('已抹 ' + S.erased + ' 字');
+  $('#ldMeta').textContent = meta.join(' · ');
+  $('#btnEnter').textContent = S.floors['f'+f.n] ? '再 进 一 次' : '进 入';
+  showScreen('scr-load');
+}
+$('#btnEnter').onclick = ()=>{ if(pendingFloor) startFloor(pendingFloor); };
+$('#btnBack').onclick = goHub;
+
+function startFloor(f){
+  $('#hudFloor').textContent = '第 '+f.n+' 层 · '+f.nm;
+  if(f.play==='brick'){ hideScreens(); startBrick(f); }
+  else if(f.play==='dodge'){ hideScreens(); startDodge(); }
+  else if(f.play==='prob'){ scene=null; showScreen('scr-p8'); initProb(); }
+  else if(f.play==='final'){ scene=null; showScreen('scr-p14'); initFinal(); }
+}
+
+function clearFloor(n, coin){
+  if(!S.floors['f'+n]) S.floors['f'+n]=1;
+  if(coin) S.wallet += coin;
+  save(); toast('第 '+n+' 层 · 已记录');
+}
+
+/* =========================================================
+   登录
+   ========================================================= */
+async function sha256Iter(pwd, salt, onProgress){
+  const enc = new TextEncoder();
+  const km = await crypto.subtle.importKey('raw', enc.encode(pwd), 'PBKDF2', false, ['deriveBits']);
+  // 分 4 段累加，让“两万遍”看得见
+  let bits=null;
+  const CH = 4, ITER = Math.floor(PWD_ITER/CH);
+  for(let i=0;i<CH;i++){
+    bits = await crypto.subtle.deriveBits(
+      {name:'PBKDF2', salt: enc.encode(salt+':'+i), iterations: ITER, hash:'SHA-256'},
+      km, (i===CH-1)? 256 : 8
+    );
+    if(onProgress) onProgress((i+1)/CH);
+  }
+  return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+$('#btnLogin').onclick = async ()=>{
+  const u=$('#inUser').value.trim()||ROOT_NAME;
+  const p=$('#inPass').value;
+  if(p.length<4){ toast('口令至少 4 位。反正没人验，但你得自己记得。'); return; }
+  const b=$('#btnLogin'); b.disabled=true; b.textContent='正在算第 20000 遍…';
+  const fill=$('#hashFill');
+  const salt = (readJSON(AUTH_KEY)||{}).salt || Math.random().toString(36).slice(2,10);
+  const t0=performance.now();
+  const h = await sha256Iter(p, salt, r=>{ fill.style.width=(r*100)+'%'; });
+  const ms = Math.round(performance.now()-t0);
+  const prev = readJSON(AUTH_KEY);
+  if(!prev){ writeJSON(AUTH_KEY,{salt, hash:h, account:u, iter:PWD_ITER, ms}); }
+  else { writeJSON(AUTH_KEY, Object.assign({}, prev, {account:u})); }
+  $('#hashTxt').textContent = `口令迭代 ${PWD_ITER} 轮 · 用时 ${ms}ms · 每账号独立 salt`;
+  if(!S.accountName) S.accountName=u;
+  save();
+  b.disabled=false; b.textContent='进 入';
+  goHub();
+  toast('两万遍算完了。每一年你打开这个游戏，这 20000 遍都要重算一次。');
+};
+
+/* =========================================================
+   Canvas 基础
+   ========================================================= */
+const cv=$('#cv'), ctx=cv.getContext('2d');
+const W=960, H=540;
+function fitCanvas(){
+  const r = stage.getBoundingClientRect();
+  const scale = Math.min(r.width/W, r.height/H);
+  cv.width = Math.round(W*scale*dpr());
+  cv.height = Math.round(H*scale*dpr());
+  cv.style.width = Math.round(W*scale)+'px';
+  cv.style.height = Math.round(H*scale)+'px';
+  ctx.setTransform(scale*dpr(),0,0,scale*dpr(),0,0);
+}
+function dpr(){ return Math.min(2, window.devicePixelRatio||1); }
+window.addEventListener('resize', ()=>{ fitCanvas(); });
+
+let lastT=0;
+function loop(t){
+  const dt = Math.min(0.05,(t-lastT)/1000||0); lastT=t;
+  if(scene){ ctx.clearRect(0,0,W,H); scene.update(dt); scene.draw(ctx); }
+  if(banner) drawBanner(dt);
+  requestAnimationFrame(loop);
+}
+function drawBanner(dt){
+  banner.t += dt;
+  ctx.save();
+  ctx.fillStyle='rgba(4,7,11,.88)'; ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  ctx.fillStyle='#bfeaf5'; ctx.font='600 42px "Noto Sans SC",sans-serif';
+  ctx.fillText(banner.nm+' · 已 记 录', W/2, H/2-28);
+  ctx.fillStyle='#7f93a2'; ctx.font='15px "Noto Sans SC",sans-serif';
+  ctx.fillText(banner.line, W/2, H/2+28);
+  ctx.fillStyle='#4f7c8c'; ctx.font='12px Consolas,monospace';
+  ctx.fillText('点一下继续', W/2, H/2+88);
+  ctx.textAlign='left'; ctx.restore();
+  if(banner.t>3.4){ const a=banner.after; banner=null; a&&a(); }
+}
+requestAnimationFrame(t=>{ lastT=t; loop(t); });
+
+/* 输入 */
+const keys={};
+window.addEventListener('keydown',e=>{ keys[e.key]=true; if(scene&&scene.key) scene.key(e); });
+window.addEventListener('keyup',e=>{ keys[e.key]=false; });
+let pointerX = W/2;
+cv.addEventListener('pointermove',e=>{
+  const r=cv.getBoundingClientRect();
+  pointerX = (e.clientX-r.left)/r.width*W;
+});
+cv.addEventListener('pointerdown',e=>{
+  const r=cv.getBoundingClientRect();
+  pointerX = (e.clientX-r.left)/r.width*W;
+});
+
+/* =========================================================
+   第 1 层 · 砖房（打砖块）
+   ========================================================= */
+function startBrick(floorDef){
+  const cols = 9, rows = 5;
+  const bricks=[];
+  const bw=(W-120)/cols, bh=26;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    bricks.push({
+      x:60+c*bw+2, y:88+r*(bh+8), w:bw-4, h:bh,
+      hp:1,
+      // 有补丁的砖：颜色对不上、位置差一点
+      patch: (r*7+c)%11===0
+    });
+  }
+  const st={
+    pad:{x:W/2-58,y:H-40,w:116,h:13,vx:0},
+    ball:{x:W/2,y:H-70,vx:150,vy:-330,r:7,speed:380},
+    lives:5, bricks, cols, rows, hit:0, done:false, lost:0,
+    update(dt){
+      // 挡板
+      const target = pointerX;
+      const p=this.pad;
+      p.x += (target - (p.x+p.w/2)) * Math.min(1, dt*14);
+      if(keys['ArrowLeft']||keys['a']) p.x -= 620*dt;
+      if(keys['ArrowRight']||keys['d']) p.x += 620*dt;
+      p.x = Math.max(8, Math.min(W-8-p.w, p.x));
+
+      const b=this.ball;
+      const steps = 3, sdt=dt/steps;
+      for(let i=0;i<steps;i++){
+        b.x+=b.vx*sdt; b.y+=b.vy*sdt;
+        if(b.x<b.r){ b.x=b.r; b.vx=Math.abs(b.vx); }
+        if(b.x>W-b.r){ b.x=W-b.r; b.vx=-Math.abs(b.vx); }
+        if(b.y<b.r){ b.y=b.r; b.vy=Math.abs(b.vy); }
+        // 挡板
+        if(b.y+b.r>p.y && b.y+b.r<p.y+p.h+10 && b.x>p.x-4 && b.x<p.x+p.w+4 && b.vy>0){
+          const rel=(b.x-(p.x+p.w/2))/(p.w/2);
+          const sp=Math.hypot(b.vx,b.vy);
+          const ang=rel*1.05;
+          b.vx=Math.sin(ang)*sp; b.vy=-Math.cos(ang)*sp;
+          b.y=p.y-b.r-1;
+        }
+        // 砖
+        for(const k of this.bricks){
+          if(k.hp<=0) continue;
+          if(b.x>k.x-b.r && b.x<k.x+k.w+b.r && b.y>k.y-b.r && b.y<k.y+k.h+b.r){
+            k.hp=0; this.hit++;
+            b.vy*=-1;
+            break;
+          }
+        }
+      }
+      if(b.y>H+20){
+        this.lives--; this.lost++;
+        if(this.lives>0){
+          b.x=this.pad.x+this.pad.w/2; b.y=this.pad.y-30;
+          b.vx=150*(Math.random()<.5?-1:1); b.vy=-330;
+          toast('球掉了。还剩 '+this.lives+' 条命。');
+        }else{
+          // HP 归零不死亡，掉落一帧
+          frameBreak();
+          this.lives=5;
+          b.x=this.pad.x+this.pad.w/2; b.y=this.pad.y-30; b.vx=150; b.vy=-330;
+          toast('HP 归零。它没有杀你，它只是掉了一帧。');
+        }
+      }
+      if(this.bricks.every(k=>k.hp<=0) && !this.done){
+        this.done=true;
+        clearFloor(1, 30);
+        setTimeout(()=>{ showLevelClear('砖房', '五行业务逻辑，和一颗会掉下去的球。', ()=>goHub()); }, 420);
+      }
+    },
+    draw(c){
+      // 背景栅格
+      c.save();
+      c.strokeStyle='rgba(90,160,190,.09)'; c.lineWidth=1;
+      for(let x=0;x<W;x+=48){ c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke(); }
+      for(let y=0;y<H;y+=48){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
+      c.restore();
+      // 砖
+      for(const k of this.bricks){
+        if(k.hp<=0) continue;
+        c.fillStyle = k.patch ? 'rgba(170,90,120,.55)' : 'rgba(40,150,180,.55)';
+        c.fillRect(k.x,k.y,k.w,k.h);
+        c.strokeStyle = k.patch ? 'rgba(255,160,190,.5)' : 'rgba(140,235,255,.35)';
+        c.strokeRect(k.x+.5,k.y+.5,k.w-1,k.h-1);
+        if(k.patch){ c.fillStyle='rgba(255,255,255,.10)'; c.fillRect(k.x+3,k.y+3,k.w-6,4); }
+      }
+      // 挡板
+      const p=this.pad;
+      c.fillStyle='rgba(160,240,255,.85)';
+      c.fillRect(p.x,p.y,p.w,p.h);
+      c.shadowColor='rgba(120,230,255,.8)'; c.shadowBlur=16;
+      c.fillRect(p.x,p.y,p.w,p.h); c.shadowBlur=0;
+      // 球
+      const b=this.ball;
+      c.beginPath(); c.arc(b.x,b.y,b.r,0,7); c.fillStyle='#eafcff'; c.fill();
+      // 命
+      c.font='13px Consolas,monospace'; c.fillStyle='rgba(180,230,245,.8)';
+      c.fillText('命 ' + '●'.repeat(this.lives) + '○'.repeat(5-this.lives), 60, 62);
+      c.fillStyle='rgba(140,200,220,.55)';
+      c.fillText('已打掉 ' + this.hit + ' / ' + (this.cols*this.rows), W-230, 62);
+      c.fillText('球掉落 ' + this.lost + ' 次', W-230, 82);
+    }
+  };
+  scene = st;
+  fitCanvas();
+}
+
+/* =========================================================
+   第 2 层 · 落井（躲开掉下来的东西）
+   ========================================================= */
+function startDodge(){
+  const st={
+    px:W/2, pw:34, ph:34, vy:0,
+    blocks:[], t:0, need:26, hits:0, invuln:0, done:false, spawn:0,
+    update(dt){
+      this.t += dt;
+      if(this.invuln>0) this.invuln-=dt;
+      // 玩家
+      if(keys['ArrowLeft']||keys['a']) this.px -= 520*dt;
+      if(keys['ArrowRight']||keys['d']) this.px += 520*dt;
+      this.px += (pointerX-this.px)*Math.min(1,dt*10);
+      this.px = Math.max(20, Math.min(W-20, this.px));
+      // 生成
+      this.spawn -= dt;
+      if(this.spawn<=0){
+        this.spawn = Math.max(.16, .52 - this.t*0.012);
+        const size = 20 + Math.random()*46;
+        this.blocks.push({x:30+Math.random()*(W-60), y:-size, w:size, h:size,
+          vy: 150 + Math.random()*130 + this.t*3.2,
+          rot: Math.random()*6});
+      }
+      // 更新
+      for(const b of this.blocks){
+        b.y += b.vy*dt; b.rot += dt*2;
+        if(this.invuln<=0 && Math.abs(b.x-this.px)<(b.w/2+this.pw/2) && Math.abs(b.y-(H-58))<(b.h/2+this.ph/2)){
+          this.hits++; this.invuln=1.1; frameBreak();
+        }
+      }
+      this.blocks = this.blocks.filter(b=>b.y < H+80);
+      if(this.t>=this.need && !this.done){
+        this.done=true;
+        clearFloor(2, 30);
+        setTimeout(()=>{ showLevelClear('落井','第二次他写的是要躲开的东西。两次都没写为什么。', ()=>goHub()); }, 380);
+      }
+    },
+    draw(c){
+      // 井壁
+      const g=c.createLinearGradient(0,0,0,H);
+      g.addColorStop(0,'rgba(8,18,26,.9)'); g.addColorStop(1,'rgba(4,7,11,.95)');
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+      c.strokeStyle='rgba(90,160,190,.12)';
+      for(let y=0;y<H;y+=42){ c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
+      // 落物
+      for(const b of this.blocks){
+        c.save(); c.translate(b.x,b.y); c.rotate(b.rot);
+        c.fillStyle='rgba(190,80,90,.62)';
+        c.fillRect(-b.w/2,-b.h/2,b.w,b.h);
+        c.strokeStyle='rgba(255,150,150,.55)'; c.strokeRect(-b.w/2+.5,-b.h/2+.5,b.w-1,b.h-1);
+        c.restore();
+      }
+      // 玩家
+      const flash = this.invuln>0 && Math.floor(this.invuln*12)%2===0;
+      c.fillStyle = flash? 'rgba(255,120,120,.9)' : 'rgba(150,240,255,.9)';
+      c.shadowColor='rgba(120,230,255,.8)'; c.shadowBlur=14;
+      c.fillRect(this.px-this.pw/2, H-58-this.ph/2, this.pw, this.ph);
+      c.shadowBlur=0;
+      // 进度
+      const p=Math.min(1,this.t/this.need);
+      c.fillStyle='rgba(255,255,255,.08)'; c.fillRect(60,H-24,W-120,5);
+      c.fillStyle='rgba(140,240,200,.85)'; c.fillRect(60,H-24,(W-120)*p,5);
+      c.font='12px Consolas,monospace'; c.fillStyle='rgba(160,210,230,.7)';
+      c.fillText('井深 ' + Math.round(p*100) + '%  ·  被砸 ' + this.hits + ' 次', 60, H-34);
+    }
+  };
+  scene=st; fitCanvas();
+}
+
+/* ---------- 过关横幅 ---------- */
+let banner=null;
+function showLevelClear(nm, line, after){
+  banner={nm,line,t:0,after};
+  const skip=()=>{ if(banner){ const a=banner.after; banner=null; a&&a(); } window.removeEventListener('keydown',skip); cv.removeEventListener('pointerdown',skip); };
+  window.addEventListener('keydown',skip); cv.addEventListener('pointerdown',skip);
+}
+
+/* =========================================================
+   第 8 层 · 概率室
+   ========================================================= */
+const PRIZES=[
+  {nm:'空',        val:0,  col:'#1d6f88'},
+  {nm:'🪙 10',     val:10, col:'#2e8f6c'},
+  {nm:'🪙 50',     val:50, col:'#7a4fa8'},
+  {nm:'档 案 残 页',val:0,  col:'#a8642e'}
+];
+let wheelAng=[0,0,0];
+
+function initProb(){
+  renderWeightTables();
+  $('#spinRes').textContent='';
+  refreshHUD();
+}
+function renderWeightTables(){
+  const tf=$('#tbFront'); tf.innerHTML='';
+  const total = S.weights.reduce((a,b)=>a+b,0) || 1;
+  PRIZES.forEach((p,i)=>{
+    const real = S.weights[i]/total;
+    const diff = (real - 0.25);
+    const tr=document.createElement('tr');
+    tr.innerHTML = `<td>${p.nm}</td><td>25.0%（写死）</td>
+      <td style="color:${diff>0.02?'#8ff0d0':(diff<-0.02?'#ff9c6e':'#9fb4c0')}">${(real*100).toFixed(1)}%</td>
+      <td style="color:${Math.abs(diff)>0.02?'#ff9c6e':'#5f93a6'}">${diff>=0?'+':''}${(diff*100).toFixed(1)}%</td>`;
+    tf.appendChild(tr);
+  });
+  const tb=$('#tbBack'); tb.innerHTML='';
+  PRIZES.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p.nm}</td>
+      <td><input type="number" min="0" max="999" value="${S.weights[i]}" data-i="${i}"></td>
+      <td style="color:#6f8794">${S.weights[i]>=999?'必中':'—'}</td>`;
+    tb.appendChild(tr);
+  });
+}
+$('#btnSaveW').onclick = ()=>{
+  const ins = $$('#tbBack input');
+  let changed=false;
+  ins.forEach(inp=>{
+    const i=+inp.dataset.i, v=Math.max(0,Math.min(999,+inp.value||0));
+    if(v!==S.weights[i]) changed=true;
+    S.weights[i]=v;
+  });
+  if(!changed){ toast('权重没变。后台不会为一个没发生的改动扣你的字。'); return; }
+  eraseOne('改权重');
+  save(); renderWeightTables();
+  toast('写入完成。转盘刻度没有变。你的显示名掉了一个字。');
+};
+$('#btnResetW').onclick = ()=>{ S.weights=[1,1,1,1]; save(); renderWeightTables(); toast('权重复位为 1:1:1:1。台阶上的字不会还给你。'); };
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  const k=t.dataset.tab;
+  $('#tab-front').style.display = k==='front'?'':'none';
+  $('#tab-back').style.display  = k==='back'?'':'none';
+});
+$('#btnBack8').onclick = goHub;
+
+$('#btnSpin').onclick = ()=>{
+  if(S.wallet<10){ toast('🪙 不够。第 1、2 层各给 30，去打完。'); return; }
+  S.wallet-=10; save();
+  const total=S.weights.reduce((a,b)=>a+b,0)||1;
+  let r=Math.random()*total, idx=0;
+  for(let i=0;i<S.weights.length;i++){ r-=S.weights[i]; if(r<=0){ idx=i; break; } }
+  // 让指针停在“刻度”位置上（即 idx 对应的 90° 扇区），刻度与权重无关
+  const land = (360 - (idx*90 + 45)) % 360;
+  const cur = ((wheelAng[1] % 360) + 360) % 360;
+  wheelAng[1] += 1080 + ((land - cur + 360) % 360);
+  $('#wh1').style.transform = `rotate(${wheelAng[1]}deg)`;
+  setTimeout(()=>{
+    const p=PRIZES[idx];
+    if(p.val){ S.wallet += p.val; save(); }
+    $('#spinRes').textContent = `指针停在「${p.nm}」——这一格刻度写着 25%，实际权重 ${(S.weights[idx]/total*100).toFixed(1)}%。`;
+    refreshHUD();
+    clearFloor(8,0);
+  }, 3500);
+};
+
+/* =========================================================
+   第 14 层 · 后台
+   ========================================================= */
+const ADMIN_LOGS=[
+  '进程 00 已进入后台',
+  '席位 1 · wcj · 根 · 锁定',
+  '第 1 位固定在文件内部不可删',
+  '口令迭代 20000 轮 · 每账号独立 salt',
+  '替身名册 13 体 · 已移交',
+  '权重表 · 已移交',
+  '500 抽保底线：仍锁定，需席位 1 共同签署',
+  '不可删条款：不适用于席位 2',
+  '署名 · 大运🤖胃袋'
+];
+let sitting=false;
+function initFinal(){
+  $('#whoami').textContent = S.accountName || ROOT_NAME;
+  $('#logs').innerHTML='';
+  $('#finalBox').style.display='none';
+  $('#sitBox').style.display='none';
+  $('#seat2').textContent = S.seat2 || '—— 空缺 ——';
+  if(S.seat2){
+    $('#seat2').innerHTML = S.seat2 + ' <span style="color:#7fe8b8;font-size:11px">· 已任免</span>';
+    $('#take2').textContent='你在这里';
+    $('#take2').classList.add('dead');
+  }
+  $('#take2').onclick = ()=>{ if(S.seat2) return; $('#sitBox').style.display=''; $('#inSit').focus(); };
+  $('#take3').onclick = ()=>{ toast('席位 3 由根任免。你还没坐到能任免别人的位置。'); };
+  $('#btnSit').onclick = sit;
+  $('#inSit').onkeydown = e=>{ if(e.key==='Enter') sit(); };
+  $('#btnBack14').onclick = goHub;
+}
+function logSeq(lines, done){
+  const box=$('#logs'); box.innerHTML='';
+  let i=0;
+  (function next(){
+    if(i>=lines.length){ done&&done(); return; }
+    const d=document.createElement('div');
+    d.textContent = '> ' + lines[i++];
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    setTimeout(next, 460);
+  })();
+}
+function sit(){
+  const nm = ($('#inSit').value||'').trim();
+  if(!nm){ toast('得有个名字。名字本身也是数据。'); return; }
+  S.seat2 = nm.slice(0,12); S.flags.ended=true; save();
+  sitting=true;
+  $('#sitBox').style.display='none';
+  $('#seat2').innerHTML = S.seat2 + ' <span style="color:#7fe8b8;font-size:11px">· 已任免</span>';
+  $('#take2').textContent='你在这里'; $('#take2').classList.add('dead');
+  logSeq(ADMIN_LOGS, ()=>{
+    $('#finalBox').style.display='';
+  });
+}
+$('#btnYes').onclick = ()=>{
+  $('#finalBox').style.display='none';
+  toast('你给自己写了一行不可删。现在你明白他为什么也写了。');
+  setTimeout(()=>ending(true), 900);
+};
+$('#btnNo').onclick = ()=>{
+  $('#finalBox').style.display='none';
+  setTimeout(()=>ending(false), 200);
+};
+
+function ending(wrote){
+  $$('.screen').forEach(e=>e.classList.remove('on'));
+  $('#scr-end').classList.add('on');
+  $('#endName').textContent = S.seat2 || '你';
+  $('#endT').innerHTML = wrote
+    ? '你赢了。你成了管理员。<br>你身上多了一个你删不掉的前任。'
+    : '你赢了。你成了管理员。<br>你没有给自己上锁——所以下一个进来的人，可以删掉你。';
+  $('#endQ').innerHTML = '席位 1 和席位 2 并排亮着。<br>音乐是大厅那首。<br><br>什么时候关掉页面，游戏就什么时候结束。<br>按下关闭的那只手，是这个世界有史以来第一次由非作者决定的事。';
+  $('#hudFloor').textContent='后台';
+  refreshHUD();
+  scene=null;
+}
+
+/* =========================================================
+   编辑器
+   ========================================================= */
+$('#btnEditor').onclick = ()=>{ $('#ov-editor').classList.add('on'); };
+$('#edClose').onclick = ()=>$('#ov-editor').classList.remove('on');
+$('#edSave').onclick = ()=>{
+  const lv={
+    name:$('#edName').value.trim()||'未命名的一层',
+    bricks:+$('#edBricks').value||9,
+    speed:+$('#edSpeed').value||380,
+    enemy:+$('#edEnemy').value||120,
+    author:$('#edAuthor').value,
+    readonly:$('#edRO').value,
+    dialogue:$('#edDlg').value.trim()
+  };
+  S.editors.push(lv);
+  eraseOne('签署关卡');
+  save();
+  $('#ov-editor').classList.remove('on');
+  toast('已保存。署名那一栏你改不了——它不是你的字段。');
+};
+
+/* =========================================================
+   后门：连点三下 / 长按 1.5s
+   ========================================================= */
+let clicks=[], pressT=0, pressTimer=null;
+const bd=$('#backdoor');
+bd.addEventListener('pointerdown', ()=>{
+  pressT=Date.now();
+  clearTimeout(pressTimer);
+  pressTimer=setTimeout(()=>{ if(Date.now()-pressT>=1500) openBack(); }, 1500);
+});
+bd.addEventListener('pointerup', ()=>{
+  clearTimeout(pressTimer);
+  const now=Date.now();
+  clicks = clicks.filter(t=>now-t<900); clicks.push(now);
+  if(clicks.length>=3){ clicks=[]; openBack(); }
+});
+function openBack(){
+  const box=$('#backLogs');
+  if(!box.dataset.done){
+    box.innerHTML = ADMIN_LOGS.map(l=>'&#62; '+l).join('<br>');
+    box.dataset.done='1';
+  }
+  $('#ov-back').classList.add('on');
+}
+$('#backClose').onclick = ()=>$('#ov-back').classList.remove('on');
+
+/* =========================================================
+   启动
+   ========================================================= */
+(function boot(){
+  fitCanvas();
+  cv.style.visibility='hidden';
+  applyFrame();
+  refreshHUD();
+  if(!S.accountName) S.accountName = (readJSON(AUTH_KEY)||{}).account || ROOT_NAME;
+  save();
+  // 已登录过就直接进大厅？不。第一次总要看一眼登录页上那句 20000。
+  if(readJSON(AUTH_KEY)) $('#btnLogin').textContent='进 入（重新算 20000 遍）';
+})();
+</script>
+</body>
+</html>

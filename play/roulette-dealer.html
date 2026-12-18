@@ -1,0 +1,3660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0909">
+<title>俄罗斯轮盘 · 双人庄家版</title>
+<style>
+  *{box-sizing:border-box;}
+  /* 手机：禁掉双击缩放 / 长按选中 / 回弹，误触少一半 */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  button,.tool,.act,.item,.betbtn,.shop button,.hpb,.aib,.evb,#rrNetBtn{touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+  html,body{height:100%;}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:clamp(10px,2.4vmin,30px);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:#ece5df;
+    background:
+      radial-gradient(900px 600px at 10% -12%,rgba(140,26,26,.5),transparent 62%),
+      radial-gradient(800px 620px at 95% 112%,rgba(120,70,18,.35),transparent 62%),
+      #0b0909;
+    overflow-x:hidden;
+  }
+  body.flash::after{
+    content:"";position:fixed;inset:0;z-index:30;pointer-events:none;
+    background:radial-gradient(circle at 50% 42%,rgba(255,60,40,.26),rgba(120,0,0,.5));
+    animation:flashOut .45s ease-out forwards;
+  }
+  @keyframes flashOut{from{opacity:1;}to{opacity:0;}}
+
+  .wrap{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:clamp(8px,1.8vmin,14px);}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .brand h1{margin:0;font-size:clamp(16px,2.6vmin,22px);letter-spacing:.12em;color:#f0d9a6;}
+  .brand p{margin:3px 0 0;font-size:11px;letter-spacing:.14em;color:#8b7f74;}
+  .tools{display:flex;gap:7px;flex-wrap:wrap;}
+  .tool{
+    padding:7px 12px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#c9bfb6;
+    transition:background .18s,color .18s;
+  }
+  .tool:hover{background:rgba(255,255,255,.11);color:#fff;}
+
+  .banner{
+    text-align:center;font-weight:800;letter-spacing:.05em;font-size:clamp(14px,2.4vmin,19px);
+    padding:9px 14px;border-radius:13px;
+    background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(224,179,76,.1),rgba(255,255,255,.03));
+    border:1px solid rgba(224,179,76,.22);color:#f6e3ba;
+  }
+  .banner small{display:block;margin-top:3px;font-size:11px;font-weight:500;letter-spacing:.03em;color:#9c9188;}
+
+  .arena{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(8px,1.8vw,20px);align-items:stretch;}
+
+  .pcard{
+    display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:18px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);
+    transition:border-color .25s,box-shadow .25s,background .25s;
+  }
+  .pcard.active{border-color:rgba(224,179,76,.5);background:rgba(224,179,76,.07);box-shadow:0 0 0 1px rgba(224,179,76,.18),0 12px 30px rgba(0,0,0,.4);}
+  .pcard.dead{opacity:.45;filter:grayscale(.6);}
+
+  .phead{display:flex;align-items:center;gap:10px;}
+  .pavatar{
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  }
+  .pmeta{min-width:0;flex:1;}
+  .pname{font-size:clamp(13px,2vmin,16px);font-weight:800;letter-spacing:.04em;color:#f2e7d3;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .chips{font-size:12px;color:#e0b34c;margin-top:2px;letter-spacing:.03em;}
+
+  .hearts{display:flex;gap:5px;flex-wrap:wrap;}
+  .heart{
+    width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;
+    background:rgba(200,40,40,.16);border:1px solid rgba(200,60,60,.35);color:#ff6b5e;transition:all .25s;
+  }
+  .heart.lost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#5e5550;}
+
+  .badges{display:flex;gap:5px;flex-wrap:wrap;min-height:0;}
+  .badge{font-size:10.5px;padding:2px 8px;border-radius:999px;background:rgba(255,140,60,.14);border:1px solid rgba(255,140,60,.3);color:#ffbb85;}
+
+  .items{display:flex;flex-direction:column;gap:5px;}
+  .items .empty{font-size:11px;color:#6f655f;}
+  .item{
+    display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:9px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    color:#ded4cb;font-size:12px;cursor:pointer;font-family:inherit;text-align:left;width:100%;
+    transition:background .16s,transform .12s,border-color .16s;
+  }
+  .item .ic{font-size:14px;}
+  .item .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .item:hover:not(:disabled){background:rgba(224,179,76,.14);border-color:rgba(224,179,76,.4);}
+  .item:active:not(:disabled){transform:scale(.98);}
+  .item:disabled{opacity:.4;cursor:not-allowed;}
+  .item.r-rare{border-color:rgba(90,160,230,.35);}
+  .item.r-epic{border-color:rgba(180,120,240,.45);background:rgba(140,80,220,.1);}
+
+  .shop{display:flex;gap:5px;margin-top:auto;}
+  .shop button{
+    flex:1;padding:6px 0;border-radius:8px;cursor:pointer;font-family:inherit;font-size:11px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);color:#bdb3ab;
+    transition:background .16s,color .16s;
+  }
+  .shop button:hover:not(:disabled){background:rgba(224,179,76,.15);color:#f0d9a6;}
+  .shop button:disabled{opacity:.35;cursor:not-allowed;}
+
+  .center{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vmin,12px);justify-content:center;min-width:250px;}
+  .shellbar{
+    display:flex;gap:10px;font-size:12px;color:#b7aaa0;padding:6px 13px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);white-space:nowrap;
+  }
+  .shellbar span{display:flex;align-items:center;gap:5px;}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .dot.live{background:#e04a3c;box-shadow:0 0 8px rgba(224,74,60,.6);}
+  .dot.blank{background:#5a7fa8;box-shadow:0 0 8px rgba(90,127,168,.5);}
+
+  .gun{position:relative;width:clamp(150px,22vmin,200px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
+  .cylinder{
+    width:100%;height:100%;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 50% 50%,#1a1512 0 30%,#2b2422 31% 45%,#1c1815 46% 100%);
+    border:3px solid rgba(224,179,76,.35);
+    box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.8);
+    transition:transform .45s cubic-bezier(.3,1,.4,1);
+  }
+  .chamber{position:absolute;width:22px;height:22px;border-radius:50%;margin:-11px 0 0 -11px;
+    background:radial-gradient(circle,#0a0807 0 60%,#161213 61% 100%);
+    border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 2px 4px rgba(0,0,0,.8);}
+  .gun.recoil{animation:recoil .34s ease-out;}
+  @keyframes recoil{0%{transform:translate(0,0) rotate(0);}25%{transform:translate(-13px,-6px) rotate(-4deg);}55%{transform:translate(6px,3px) rotate(2deg);}100%{transform:translate(0,0) rotate(0);}}
+
+  /* 弹巢转动 & 击发过的弹槽 */
+  .cylinder.spinning{animation:cylSpin .95s cubic-bezier(.25,.7,.3,1);}
+  @keyframes cylSpin{0%{transform:rotate(0)}55%{transform:rotate(540deg)}100%{transform:rotate(720deg)}}
+  .chamber{transition:background .25s,box-shadow .25s,border-color .25s;}
+  .chamber.fired{background:radial-gradient(circle,#332a24 0 55%,#171312 56% 100%);opacity:.55;}
+  .chamber.fired::after{content:"";position:absolute;inset:36%;border-radius:50%;background:rgba(255,140,60,.5);}
+  .chamber.hot{box-shadow:0 0 12px rgba(255,150,70,.8),inset 0 2px 4px rgba(0,0,0,.8);
+    border-color:rgba(255,160,80,.85);}
+  .gun .hammerdot{position:absolute;left:50%;top:-9px;width:8px;height:8px;margin-left:-4px;border-radius:50%;
+    background:rgba(255,170,90,.85);box-shadow:0 0 10px rgba(255,150,70,.8);z-index:6;pointer-events:none;}
+
+  .shellbar.fogged{opacity:.55;}
+  .shellbar.fogged b{color:#8d88a8;}
+
+  /* 枪口特效 */
+  .muzzle{position:absolute;left:50%;top:50%;width:26px;height:26px;border-radius:50%;z-index:3;pointer-events:none;
+    transform:translate(-50%,-50%) scale(0);
+    background:radial-gradient(circle,#fff 0 18%,#ffd76a 38%,rgba(255,120,40,.7) 62%,transparent 74%);}
+  .gun.boom .muzzle{animation:muzzleFlash .42s ease-out;}
+  @keyframes muzzleFlash{0%{transform:translate(-50%,-50%) scale(.2);opacity:1}
+    40%{transform:translate(-50%,-50%) scale(2.7);opacity:.95}100%{transform:translate(-50%,-50%) scale(3.8);opacity:0}}
+  .smokepuff{position:absolute;left:50%;top:50%;width:72px;height:72px;border-radius:50%;z-index:2;pointer-events:none;opacity:0;
+    transform:translate(-50%,-50%) scale(.3);
+    background:radial-gradient(circle,rgba(255,255,255,.5),rgba(190,190,190,.14) 58%,transparent 70%);}
+  .gun.boom .smokepuff{animation:puffUp 1s ease-out;}
+  @keyframes puffUp{0%{opacity:.85;transform:translate(-50%,-50%) scale(.4)}
+    100%{opacity:0;transform:translate(-34%,-96%) scale(2)}}
+  .casing{position:absolute;left:50%;top:50%;width:6px;height:12px;border-radius:2px;z-index:4;opacity:0;
+    background:linear-gradient(#e8c96a,#9c7a22);}
+  .gun.boom .casing{animation:eject .72s ease-out;}
+  @keyframes eject{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}
+    70%{opacity:1}100%{opacity:0;transform:translate(26px,-78px) rotate(240deg)}}
+
+  body.shake{animation:shakeSoft .36s ease-out;}
+  @keyframes shakeSoft{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,3px)}
+    40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,2px)}}
+  body.shake-hard{animation:shakeHard .5s ease-out;}
+  @keyframes shakeHard{0%,100%{transform:translate(0,0)}
+    15%{transform:translate(-10px,6px) rotate(-.4deg)}35%{transform:translate(9px,-7px) rotate(.4deg)}
+    55%{transform:translate(-7px,4px)}75%{transform:translate(5px,-3px)}}
+
+  .fxtext{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);z-index:44;pointer-events:none;opacity:0;
+    font-size:clamp(30px,6.5vmin,52px);font-weight:900;letter-spacing:.06em;
+    color:#ffd76a;text-shadow:0 6px 24px rgba(255,80,40,.7);}
+  .fxtext.on{animation:fxpop .9s ease-out;}
+  @keyframes fxpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+    25%{opacity:1;transform:translate(-50%,-62%) scale(1.18)}100%{opacity:0;transform:translate(-50%,-98%) scale(1)}}
+  .fxtext.blank{color:#9fc9ff;text-shadow:0 6px 20px rgba(80,160,255,.55);}
+
+  /* 事件演出 */
+  .evflash{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55) 0%,rgba(0,0,0,.78) 70%,rgba(0,0,0,.88) 100%);}
+  .evflash[data-lv="3"]{
+    background:radial-gradient(circle at 50% 50%,rgba(150,12,0,.5) 0%,rgba(60,4,0,.74) 46%,rgba(0,0,0,.9) 100%);
+  }
+  .evflash[data-lv="3"] .evcard{animation:evPunch .5s cubic-bezier(.2,1.5,.4,1) both;}
+  @keyframes evPunch{0%{transform:scale(.82);}60%{transform:scale(1.04);}100%{transform:scale(1);}}
+  .evflash.on{animation:evIn 2s ease-out forwards;}
+  .evcard{max-width:min(460px,84vw);padding:22px 30px;border-radius:18px;text-align:center;
+    background:linear-gradient(160deg,rgba(44,28,12,.97),rgba(18,10,6,.97));
+    border:1px solid rgba(224,179,76,.55);box-shadow:0 26px 70px rgba(0,0,0,.75);}
+  .evcard .evemoji{font-size:38px;line-height:1;}
+  .evcard h3{margin:8px 0 6px;font-size:20px;letter-spacing:.1em;color:#ffd489;}
+  .evcard p{margin:0;font-size:12.5px;line-height:1.75;color:#c9bdb3;}
+  /* 三级事件：换血红色，气势压人 */
+  .evflash[data-lv="3"] .evcard{
+    background:linear-gradient(160deg,rgba(62,10,8,.97),rgba(18,4,4,.98));
+    border-color:rgba(255,96,74,.7);
+    box-shadow:0 26px 80px rgba(120,0,0,.72),0 0 0 1px rgba(255,96,74,.22),0 0 60px rgba(255,60,40,.3);
+  }
+  .evflash[data-lv="3"] .evcard h3{color:#ff9d8a;letter-spacing:.16em;}
+  .evflash[data-lv="3"] .evcard h3::after{content:" · 三级";font-size:12px;color:#ff6a55;letter-spacing:.1em;}
+  .evflash[data-lv="2"] .evcard{border-color:rgba(224,179,76,.8);}
+  @keyframes evIn{0%{opacity:0;transform:scale(.86)}10%{opacity:1;transform:scale(1)}
+    82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+
+  .evchip{padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.05em;
+    background:rgba(120,200,255,.12);border:1px solid rgba(120,200,255,.35);color:#a8d8ff;}
+  .evchip.hot{background:rgba(255,140,60,.2);border-color:rgba(255,150,70,.6);color:#ffc48a;}
+
+  .peek{min-height:18px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#f6d78f;opacity:0;transition:opacity .2s;text-align:center;}
+  .peek.on{opacity:1;}
+
+  .actions{display:flex;flex-direction:column;gap:7px;width:100%;}
+  .act{width:100%;padding:11px 0;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:clamp(12.5px,2vmin,14.5px);font-weight:800;letter-spacing:.04em;border:none;transition:transform .14s,filter .18s,background .18s;}
+  .act:active:not(:disabled){transform:scale(.97);}
+  .act:disabled{opacity:.45;cursor:not-allowed;}
+  .act-self{background:rgba(90,127,168,.18);border:1px solid rgba(90,127,168,.45);color:#b6d2ee;}
+  .act-self:hover:not(:disabled){background:rgba(90,127,168,.3);}
+  .act-opp{background:linear-gradient(135deg,#d43c2e,#8c1a12);color:#ffe6e0;box-shadow:0 10px 24px rgba(180,40,30,.3);}
+  .act-opp:hover:not(:disabled){filter:brightness(1.08);}
+
+  .betrow{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#9c9188;flex-wrap:wrap;justify-content:center;}
+  .betbtn{
+    padding:6px 10px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:11.5px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);color:#c0b6ad;transition:all .16s;
+  }
+  .betbtn:hover:not(:disabled){background:rgba(255,255,255,.11);color:#fff;}
+  .betbtn:disabled{opacity:.35;cursor:not-allowed;}
+  .betbtn.on{background:rgba(224,179,76,.22);border-color:rgba(224,179,76,.6);color:#ffe2a8;}
+  .betstate{font-size:11.5px;color:#e0b34c;}
+  .betamt{
+    width:66px;padding:5px 6px;background:#1a1410;border:1px solid #4a3c30;border-radius:7px;
+    color:#ffe2a8;text-align:center;font-family:inherit;font-size:12px;outline:none;
+  }
+  .betamt:focus{border-color:#e0b34c;box-shadow:0 0 10px rgba(224,179,76,.25);}
+  .betamt:disabled{opacity:.45;}
+  .hpinput{
+    width:74px;padding:6px 6px;background:#1a1410;border:1px solid #4a3c30;border-radius:8px;
+    color:#ffe2a8;text-align:center;font-family:inherit;font-size:13px;outline:none;
+  }
+  .hpinput:focus{border-color:#e0b34c;box-shadow:0 0 10px rgba(224,179,76,.25);}
+  .hpnum{font-size:15px;font-weight:700;color:#ff6b6b;letter-spacing:.08em;text-shadow:0 0 12px rgba(255,80,80,.35);}
+  .candybox{font-size:11.5px;color:#ff9ecb;margin-top:1px;letter-spacing:.03em;}
+  .candybox b{color:#ffd0e6;}
+  /* 烟雾：把对方信息糊掉 */
+  .pcard{position:relative;}
+  .pcard.fogged .hearts,.pcard.fogged .items,.pcard.fogged .badges,.pcard.fogged .chips,.pcard.fogged .candybox,.pcard.fogged .pname{
+    filter:blur(11px);opacity:.3;transition:filter .3s,opacity .3s;}
+  .pcard.fogged::after{
+    content:"💨 烟雾中";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:13px;letter-spacing:.12em;color:#e6ecf5;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(circle at 50% 40%,rgba(210,220,235,.26),rgba(120,132,155,.16) 60%,transparent 80%);
+    animation:fogIn .45s ease-out;
+  }
+  @keyframes fogIn{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+  .shellbar.fogged span{filter:blur(6px);opacity:.4;}
+  /* 提问权 / 药丸选择 */
+  .qbtns{display:flex;flex-direction:column;gap:8px;margin:14px 0 10px;}
+  .qbtns button{
+    padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+    color:#f0e7dd;font-family:inherit;font-size:13px;cursor:pointer;
+  }
+  .qbtns button:hover{background:rgba(224,179,76,.18);border-color:rgba(224,179,76,.5);color:#ffe2a8;}
+  .qans{min-height:46px;padding:10px;border-radius:10px;background:rgba(0,0,0,.35);
+    font-size:13px;color:#9fd7b3;line-height:1.7;text-align:center;}
+  .qans .no{color:#ff8f8f;}
+
+  /* 借寿转盘 */
+  .wheelwrap{display:flex;justify-content:center;margin:6px 0 4px;}
+  .wheel{width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:34px;background:conic-gradient(#c9a227 0 25%,#7a3b3b 0 50%,#3b5a7a 0 75%,#3b7a55 0 100%);
+    border:3px solid rgba(255,255,255,.28);box-shadow:0 0 22px rgba(224,179,76,.28);transition:transform .2s;}
+  .wheel.spin{animation:wspin .16s linear infinite;}
+  @keyframes wspin{to{transform:rotate(360deg);}}
+
+  /* 葡萄糖倒计时 */
+  .cdbar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0 10px;}
+  .cdbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd489,#ff7a7a);}
+
+  .log{height:clamp(84px,14vh,120px);overflow-y:auto;padding:9px 13px;border-radius:13px;
+    background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.7;color:#a99f96;}
+  .log::-webkit-scrollbar{width:5px;}
+  .log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:9px;}
+  .log .live{color:#ff8b7b;}
+  .log .blank{color:#9dc3e6;}
+  .log .item{color:#e0b34c;}
+  .log .sys{color:#7d746d;}
+  .log .bet{color:#8fd48f;}
+
+  .modal{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;
+    background:rgba(6,4,4,.8);backdrop-filter:blur(8px);padding:18px;overflow-y:auto;}
+  .modal.on{display:flex;}
+  .mcard{width:min(94vw,470px);padding:22px;border-radius:22px;
+    background:linear-gradient(160deg,#241c19,#120f0e 65%);
+    border:1px solid rgba(224,179,76,.3);box-shadow:0 30px 70px rgba(0,0,0,.7);
+    animation:pop .28s cubic-bezier(.2,1.35,.4,1);}
+  @keyframes pop{from{transform:scale(.92);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .mcard h2{margin:0 0 6px;font-size:18px;color:#f3ddb2;letter-spacing:.08em;text-align:center;}
+  .mcard .sub{margin:0 0 16px;font-size:12px;color:#a29288;text-align:center;line-height:1.6;}
+
+  .setup-players{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .scol{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .scol .tag{font-size:11px;letter-spacing:.12em;color:#9c9188;}
+  .avatar-show{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;
+    background:rgba(224,179,76,.1);border:1px solid rgba(224,179,76,.3);}
+  .avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;}
+  .avatar-grid button{
+    padding:4px 0;border-radius:8px;cursor:pointer;font-size:16px;line-height:1.2;
+    background:rgba(255,255,255,.05);border:1px solid transparent;transition:all .15s;
+  }
+  .avatar-grid button:hover{background:rgba(255,255,255,.13);}
+  .avatar-grid button.on{border-color:rgba(224,179,76,.6);background:rgba(224,179,76,.16);}
+  .scol input{
+    width:100%;text-align:center;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);
+    border-radius:9px;color:#f4ead8;padding:7px;font-size:13px;font-family:inherit;outline:none;
+  }
+  .scol input:focus{border-color:rgba(224,179,76,.6);}
+
+  .hprow{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 16px;font-size:12.5px;color:#b8aa9f;}
+  .hpb{width:38px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:#cfc3b8;cursor:pointer;font-family:inherit;font-size:13px;transition:all .15s;}
+  .hpb.on{background:rgba(224,179,76,.22);border-color:rgba(224,179,76,.6);color:#ffe2a8;font-weight:800;}
+  .hprow{flex-wrap:wrap;justify-content:center;row-gap:6px;}
+  .evb{height:30px;padding:0 9px;font-size:12.5px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:#cfc3b8;cursor:pointer;font-family:inherit;font-size:12.5px;transition:all .15s;}
+  .evb.on{background:rgba(120,200,255,.18);border-color:rgba(120,200,255,.55);color:#bfe6ff;font-weight:800;}
+  .aib{height:30px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:#cfc3b8;cursor:pointer;font-family:inherit;font-size:12.5px;transition:all .15s;}
+  .aib.on{background:rgba(224,179,76,.22);border-color:rgba(224,179,76,.6);color:#ffe2a8;font-weight:800;}
+  .agreerow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-6px 0 14px;font-size:12px;color:#a99f96;}
+  .agreerow label{display:flex;align-items:center;gap:5px;cursor:pointer;}
+  .agreerow .agsub{color:#7d746d;font-size:11px;}
+  .carrybar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:12px;color:#b8aa9f;}
+  .carrybar b{color:#ffd489;}
+  .carrybar button{padding:5px 12px;border-radius:999px;border:1px solid rgba(224,179,76,.45);background:rgba(224,179,76,.12);
+    color:#ffe2a8;font-family:inherit;font-size:12px;cursor:pointer;}
+  .mallpt{text-align:center;font-size:12.5px;color:#b8aa9f;margin-bottom:10px;}
+  .mallpt b{color:#ffd489;font-size:15px;}
+  .mallgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;}
+  .mallitem{padding:9px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:#e8dfd6;font-family:inherit;font-size:12px;cursor:pointer;text-align:left;line-height:1.5;}
+  .mallitem:hover{background:rgba(224,179,76,.16);}
+  .mallitem.owned{border-color:rgba(120,200,255,.6);background:rgba(120,200,255,.16);color:#cfeaff;}
+  .mallitem b{display:block;color:#ffd489;font-size:11px;margin-top:3px;}
+
+  .go{width:100%;padding:13px 0;border-radius:12px;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#e0b34c,#b57a1e);color:#2a1a05;font-weight:900;font-size:14.5px;letter-spacing:.06em;}
+  .go:hover{filter:brightness(1.07);}
+
+  .over-card{text-align:center;}
+  .over-card .em{font-size:44px;line-height:1;display:block;margin-bottom:8px;}
+  .over-card h2{margin:0 0 8px;font-size:21px;color:#ffe6c2;letter-spacing:.04em;}
+  .over-card p{margin:0 0 18px;font-size:12.5px;color:#b0a49a;line-height:1.75;white-space:pre-line;}
+  .over-card button{width:100%;padding:11px 0;border-radius:11px;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#e0b34c,#b57a1e);color:#2a1a05;font-weight:900;font-size:13.5px;}
+
+  .rules-card ul{margin:0 0 16px;padding-left:17px;font-size:12.5px;line-height:1.85;color:#c6bab0;}
+  .rules-card li{margin-bottom:5px;}
+  .rules-card .close{width:100%;padding:11px 0;border-radius:11px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);color:#d8cec5;cursor:pointer;font-family:inherit;font-size:13px;}
+
+  /* ---------- 手机端：两名玩家并排压缩，开枪/下注贴底常驻 ---------- */
+  @media (max-width:900px){
+    /* 内容比屏幕高时，flex 居中会把顶部挤出屏幕且滚不回去 → 手机端改为顶端对齐 */
+    body{align-items:flex-start;justify-content:flex-start;padding:8px 8px 0;}
+    .wrap{gap:7px;}
+    .arena{grid-template-columns:1fr 1fr;grid-template-areas:"p0 p1" "center center";gap:7px;align-items:start;}
+    .arena > :nth-child(1){grid-area:p0;}
+    .arena > :nth-child(2){grid-area:center;min-width:0;}
+    .arena > :nth-child(3){grid-area:p1;}
+
+    .topbar{gap:6px;}
+    .brand h1{font-size:15px;letter-spacing:.06em;}
+    .brand p{display:none;}
+    .tool{padding:5px 9px;font-size:11px;}
+    .banner{padding:6px 10px;font-size:13px;}
+    .banner small{font-size:10px;margin-top:1px;}
+
+    .pcard{padding:8px 9px;gap:5px;border-radius:13px;}
+    .phead{gap:7px;}
+    .pavatar{width:32px;height:32px;flex:0 0 32px;border-radius:10px;font-size:17px;}
+    .pname{font-size:12.5px;}
+    .chips,.candybox{font-size:10.5px;}
+    .hearts{gap:3px;margin-top:2px;}
+    .heart{width:16px;height:16px;font-size:9px;}
+    .items{max-height:78px;overflow-y:auto;gap:4px;}
+    .item{padding:4px 6px;font-size:11px;}
+    .shop{gap:4px;flex-wrap:wrap;}
+    .shop button{padding:5px 4px;font-size:10.5px;flex:1 1 auto;}
+
+    .center{gap:5px;}
+    .shellbar{font-size:11px;padding:4px 8px;gap:8px;}
+    .gun{width:clamp(84px,20vmin,118px);}
+
+    /* 操作区：固定钉在屏幕底部，手机横屏也点得到 */
+    .wrap{padding-bottom:112px;}
+    .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;gap:6px;
+      padding:8px 70px calc(9px + env(safe-area-inset-bottom)) 12px;   /* 右侧留出联机/双人悬浮钮的位置 */
+      background:linear-gradient(to top,rgba(10,9,14,.98) 72%,rgba(10,9,14,.9));
+      border-top:1px solid rgba(255,255,255,.09);box-shadow:0 -8px 22px rgba(0,0,0,.45);}
+    .act{max-width:560px;margin:0 auto;width:100%;padding:9px 0;border-radius:10px;font-size:12.5px;}
+    .betrow{gap:5px;font-size:10.5px;}
+    .betamt{width:56px;padding:4px 6px;font-size:11px;}
+    .betbtn{padding:5px 9px;font-size:10.5px;}
+    .betstate{font-size:10.5px;}
+
+    .log{height:58px;font-size:10.5px;padding:6px 9px;border-radius:10px;}
+    .setup-players{grid-template-columns:1fr;}
+  }
+  /* 矮屏（手机横屏）再收紧一层：两颗开枪钮并排，底栏压到一半高 */
+  @media (max-height:520px) and (max-width:1000px){
+    .brand{display:none;}
+    .log{height:46px;}
+    .gun{width:clamp(72px,17vh,100px);}
+    .items{max-height:58px;}
+    .wrap{padding-bottom:96px;}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-top:6px;}
+    .actions .act{max-width:none;margin:0;font-size:12px;padding:8px 0;}
+    .actions .betrow{grid-column:1 / -1;}
+  }
+/* ================= 登录门 & 入场动画 ================= */
+  #entry{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 26%,#1c1309 0%,#070505 68%);padding:20px;}
+  #entry.on{display:flex;}
+  .entrybox{width:min(780px,96vw);}
+  .entrybox h2{margin:0 0 4px;text-align:center;font-size:clamp(17px,3vmin,23px);letter-spacing:.16em;color:#f0d9a6;}
+  .entrybox .esub{text-align:center;font-size:11.5px;letter-spacing:.1em;color:#8b7f74;margin:0 0 18px;}
+  .entrygrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .lpanel{position:relative;padding:16px 15px 13px;border-radius:16px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);transition:all .2s;}
+  .lpanel h3{margin:0 0 10px;font-size:12.5px;letter-spacing:.1em;color:#cfc3b8;font-weight:700;}
+  .lpanel input{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;margin-bottom:8px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#f0e7dd;
+    font-family:inherit;font-size:13px;outline:none;}
+  .lpanel input:focus{border-color:rgba(224,179,76,.6);}
+  .lpanel .st{min-height:17px;font-size:11.5px;color:#8d88a8;}
+  .lpanel.ok{border-color:rgba(120,220,160,.55);box-shadow:inset 0 0 0 1px rgba(120,220,160,.2);}
+  .lpanel.ok .st{color:#8fe0b0;}
+  .entryrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+  .entrybtn{padding:11px 24px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;
+    font-weight:800;font-size:13px;letter-spacing:.05em;
+    background:linear-gradient(135deg,#e0b34c,#b57a1e);color:#2a1a05;}
+  .entrybtn:disabled{opacity:.4;cursor:not-allowed;}
+  .entrybtn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#dcd1c7;}
+  .entrytip{text-align:center;margin-top:11px;font-size:11.5px;line-height:1.8;color:#8e8479;}
+
+  /* 入场演出 */
+  #intro{position:fixed;inset:0;z-index:70;display:none;background:#000;overflow:hidden;}
+  #intro.on{display:block;}
+  .introWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(30px,7vw,110px);flex-wrap:wrap;}
+  .introSlot{text-align:center;opacity:0;}
+  .introSlot.left{animation:introInL .85s cubic-bezier(.2,.9,.2,1) .12s forwards;}
+  .introSlot.right{animation:introInR .85s cubic-bezier(.2,.9,.2,1) .3s forwards;}
+  @keyframes introInL{0%{opacity:0;transform:translateX(-90px) scale(.9);filter:blur(8px)}
+    100%{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+  @keyframes introInR{0%{opacity:0;transform:translateX(90px) scale(.9);filter:blur(8px)}
+    100%{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+  .introAv{font-size:clamp(40px,8vmin,64px);line-height:1;margin-bottom:8px;
+    filter:drop-shadow(0 0 18px rgba(255,200,120,.45));animation:avPulse 1.8s ease-in-out infinite;}
+  @keyframes avPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .introName{font-size:clamp(26px,6vmin,50px);font-weight:900;letter-spacing:.1em;line-height:1.15;
+    animation:nameGlow 2.2s ease-in-out infinite;}
+  @keyframes nameGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+  .introRole{margin-top:8px;font-size:11.5px;letter-spacing:.24em;color:#8f8578;}
+  .n-player{color:#d6dced;text-shadow:0 0 16px rgba(150,180,255,.5);}
+  .n-contrib{background:linear-gradient(90deg,#ff6a88,#ffd86a,#7ef29d,#6ad6ff,#c98bff,#ff6a88);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbowShift 3.4s linear infinite;}
+  @keyframes rainbowShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+  .n-admin{color:#ffd489;text-shadow:0 0 12px rgba(255,190,80,.95),0 0 36px rgba(255,140,30,.65);}
+  .introRing{position:absolute;left:50%;top:50%;width:min(72vmin,560px);aspect-ratio:1/1;border-radius:50%;
+    transform:translate(-50%,-50%);border:1px solid rgba(224,179,76,.28);
+    box-shadow:0 0 90px rgba(224,179,76,.14) inset;animation:ringSpin 16s linear infinite;}
+  @keyframes ringSpin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  .introVS{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(20px,4vmin,34px);
+    font-weight:900;letter-spacing:.2em;color:rgba(255,255,255,.14);animation:vsPulse 1.6s ease-in-out infinite;}
+  @keyframes vsPulse{0%,100%{opacity:.2}50%{opacity:.55}}
+  .introSkip{position:absolute;right:18px;bottom:16px;font-size:11.5px;color:#5f5750;letter-spacing:.1em;}
+
+  /* 卡面名字按身份上色 */
+  .pname.role-contrib{background:linear-gradient(90deg,#ff6a88,#ffd86a,#7ef29d,#6ad6ff,#c98bff,#ff6a88);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbowShift 3.4s linear infinite;font-weight:900;}
+  .pname.role-admin{color:#ffd489 !important;text-shadow:0 0 10px rgba(255,190,80,.7);}
+
+  /* ============ 上膛演出：先排子弹，再黑屏转弹巢 ============ */
+  #loadCine{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 45%,#14100d 0%,#060404 70%);opacity:0;transition:opacity .3s;
+    cursor:pointer;}
+  #loadCine.on{display:flex;opacity:1;}
+  #loadCine.black{background:#000;}
+  #loadCine.nolock{pointer-events:none;cursor:default;}
+  #loadCine.black .lcStage{opacity:0;transition:opacity .3s;}
+  .lcStage{text-align:center;transition:opacity .3s;}
+  .lcTitle{font-size:12px;letter-spacing:.34em;color:#8b7f74;margin-bottom:clamp(14px,3vmin,26px);}
+  .lcBullets{display:flex;gap:clamp(6px,1.4vmin,12px);justify-content:center;align-items:flex-end;
+    min-height:90px;}
+  .lcb{width:clamp(16px,3.6vmin,24px);height:clamp(54px,10vmin,80px);border-radius:8px 8px 4px 4px;
+    position:relative;opacity:0;transform:translateY(-26px) rotate(-6deg);
+    animation:lcbDrop .34s cubic-bezier(.2,1.4,.4,1) forwards;}
+  .lcb::after{content:"";position:absolute;left:50%;bottom:-9px;width:60%;height:9px;margin-left:-30%;
+    border-radius:2px 2px 6px 6px;background:rgba(224,179,76,.55);}
+  .lcb.live{background:linear-gradient(160deg,#8e8e96,#5a5a62 55%,#3a3a40);box-shadow:0 0 18px rgba(180,180,190,.28);}
+  .lcb.blank{background:linear-gradient(160deg,#f3efe6,#d9d3c6 60%,#b9b2a4);box-shadow:0 0 16px rgba(255,255,255,.18);}
+  @keyframes lcbDrop{0%{opacity:0;transform:translateY(-26px) rotate(-6deg)}
+    70%{opacity:1;transform:translateY(4px) rotate(2deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+  .lcInfo{margin-top:clamp(12px,2.4vmin,20px);font-size:12.5px;letter-spacing:.14em;color:#c9bfb6;}
+  .lcInfo b.live{color:#9fb0c4;}
+  .lcInfo b.blank{color:#efe8da;}
+  .lcCyl{width:clamp(96px,18vmin,132px);aspect-ratio:1/1;margin:clamp(16px,3vmin,26px) auto 0;
+    border-radius:50%;position:relative;opacity:0;
+    background:radial-gradient(circle at 50% 50%,#1a1512 0 28%,#2b2422 29% 44%,#191512 45% 100%);
+    border:3px solid rgba(224,179,76,.4);box-shadow:0 0 40px rgba(0,0,0,.9),inset 0 0 24px rgba(0,0,0,.85);}
+  .lcCyl i{position:absolute;width:16%;height:16%;border-radius:50%;
+    background:radial-gradient(circle,#0a0807 0 62%,#161213 63% 100%);
+    border:1px solid rgba(255,255,255,.14);margin:-8% 0 0 -8%;}
+  .lcCyl.on{opacity:1;transition:opacity .25s;}
+  .lcCyl .lcDot{position:absolute;left:50%;top:-10px;width:8px;height:8px;margin-left:-4px;border-radius:50%;
+    background:rgba(255,170,90,.9);box-shadow:0 0 10px rgba(255,150,70,.9);}
+  .lcHint{position:absolute;right:18px;bottom:16px;font-size:11px;color:#5f5750;letter-spacing:.1em;}
+
+  /* ============ 叠加计数 / 箱子 / 场内商店 ============ */
+  .item .cnt{margin-left:auto;font-size:10.5px;font-weight:900;color:#ffd489;
+    background:rgba(224,179,76,.16);border-radius:6px;padding:1px 5px;letter-spacing:.02em;}
+  .item.itembox{border-color:rgba(224,179,76,.4);background:linear-gradient(90deg,rgba(224,179,76,.14),rgba(224,179,76,.03));}
+  .item.itembox .nm{font-weight:800;color:#f0d9a6;}
+  .item.r-legend{border-color:rgba(255,120,60,.5);background:rgba(255,110,40,.1);}
+  .item.r-legend .nm{color:#ffb27a;font-weight:800;}
+  .shop button.shopopen{background:linear-gradient(135deg,rgba(224,179,76,.22),rgba(224,179,76,.06));
+    border:1px solid rgba(224,179,76,.4);color:#f3ddb2;font-weight:800;letter-spacing:.04em;}
+  .shopcard{width:min(96vw,600px);max-height:88vh;overflow-y:auto;}
+  .shoplist{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+  .tierhead{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font-size:10.5px;
+    letter-spacing:.22em;color:#8b7f74;}
+  .tierhead b{font-size:11px;letter-spacing:.1em;}
+  .tierhead i{font-style:normal;color:#ffd489;font-weight:800;letter-spacing:0;}
+  .tierhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent);}
+  .tierhead.t-common b{color:#cfc3b8;}
+  .tierhead.t-rare b{color:#7fb6ea;}
+  .tierhead.t-epic b{color:#c08bff;}
+  .tierhead.t-legend b{color:#ffa066;}
+  .shoprow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);cursor:pointer;
+    font-family:inherit;color:#ded4cb;text-align:left;transition:all .16s;}
+  .shoprow:hover:not(:disabled){background:rgba(224,179,76,.13);border-color:rgba(224,179,76,.42);}
+  .shoprow:disabled{opacity:.38;cursor:not-allowed;}
+  .shoprow .si{font-size:15px;}
+  .shoprow .sn{font-size:12.5px;font-weight:800;}
+  .shoprow .sd{flex:1;font-size:10.5px;color:#94897e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .shoprow .sp{font-size:11.5px;font-weight:900;color:#ffd489;flex:0 0 auto;}
+  .shoprow.t-legend .sn{color:#ffb27a;}
+  .shoprow.t-epic .sn{color:#d3b3ff;}
+  .shoprow.t-rare .sn{color:#a9d3f7;}
+  .shopfoot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+  .shopfoot .entrybtn{padding:9px 16px;font-size:12px;}
+  .boxgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .boxcol{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:9px;}
+  .boxh{font-size:10.5px;letter-spacing:.16em;color:#8b7f74;margin-bottom:7px;}
+  .boxh em{font-style:normal;color:#ffd489;font-weight:800;}
+  .boxlist{display:flex;flex-direction:column;gap:5px;max-height:44vh;overflow-y:auto;}
+  .boxbtn{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:9px;cursor:pointer;
+    font-family:inherit;font-size:11.5px;color:#ded4cb;text-align:left;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);}
+  .boxbtn:hover{background:rgba(224,179,76,.14);border-color:rgba(224,179,76,.4);}
+  .boxbtn .bx{margin-left:auto;font-size:10px;color:#8fe0b0;}
+  .boxbtn .bx.out{color:#ffd489;}
+  .boxempty{font-size:11px;color:#6f6559;padding:8px 4px;}
+
+  /* ============ 名单（单独一列） ============ */
+  #entry{overflow-y:auto;}
+  #entry .entrybox{width:min(1080px,96vw);display:grid;grid-template-columns:minmax(0,1fr) 292px;
+    gap:18px;align-items:start;}
+  .entryMain{min-width:0;}
+  .rosterCol{
+    display:flex;flex-direction:column;max-height:min(80vh,660px);
+    padding:15px 13px 12px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+    border:1px solid rgba(224,179,76,.26);
+    box-shadow:0 18px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .rosterCol .rt{display:flex;align-items:baseline;gap:7px;margin:0 0 3px;}
+  .rosterCol .rt b{font-size:13px;letter-spacing:.18em;color:#f0d9a6;font-weight:800;}
+  .rosterCol .rt span{font-size:10px;letter-spacing:.14em;color:#7d7166;}
+  .rosterCol .rline{height:1px;margin:9px 0 4px;
+    background:linear-gradient(90deg,rgba(224,179,76,.6),rgba(224,179,76,0));}
+  .rlist{overflow-y:auto;overscroll-behavior:contain;padding-right:3px;}
+  .rlist::-webkit-scrollbar{width:5px;}
+  .rlist::-webkit-scrollbar-thumb{background:rgba(224,179,76,.35);border-radius:3px;}
+  .rgroup{display:flex;align-items:center;gap:7px;margin:9px 2px 6px;font-size:10px;
+    letter-spacing:.24em;color:#8b7f74;}
+  .rgroup::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(255,255,255,.16),transparent);}
+  .rgroup em{font-style:normal;font-size:9.5px;letter-spacing:.1em;color:#6d635a;}
+  .rrow{display:flex;align-items:center;gap:9px;padding:7px 9px;margin-bottom:6px;border-radius:11px;
+    background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.07);}
+  .rrow .idx{flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+    font-size:10px;font-weight:700;color:#a99c90;background:rgba(255,255,255,.08);}
+  .rrow .rname{font-size:13px;font-weight:900;letter-spacing:.05em;line-height:1.2;}
+  .rrow .rtag{margin-left:auto;flex:0 0 auto;font-size:9px;padding:2px 6px;border-radius:6px;
+    letter-spacing:.08em;color:#b3a89c;background:rgba(255,255,255,.07);}
+  .rrow.ra{background:linear-gradient(90deg,rgba(224,179,76,.16),rgba(224,179,76,.02));
+    border-color:rgba(224,179,76,.34);}
+  .rrow.ra .idx{background:rgba(224,179,76,.22);color:#ffd489;}
+  .rrow.ra .rname{color:#ffd489;text-shadow:0 0 9px rgba(255,190,80,.55);}
+  .rrow.ra .rtag{color:#ffd489;background:rgba(224,179,76,.14);}
+  .rrow.rc .rname{background:linear-gradient(90deg,#ff6a88,#ffd86a,#7ef29d,#6ad6ff,#c98bff,#ff6a88);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rainbowShift 3.4s linear infinite;}
+  .rrow.rc .rtag{color:#8fd8ff;background:rgba(90,180,255,.13);}
+  .rrow.me{box-shadow:0 0 0 1px rgba(120,220,160,.5) inset;}
+  .rrow.me .rtag{color:#8fe0b0;background:rgba(120,220,160,.14);}
+  .rosterFoot{margin-top:auto;padding-top:9px;font-size:10px;line-height:1.7;color:#6f6559;
+    border-top:1px solid rgba(255,255,255,.07);letter-spacing:.06em;}
+  /* 局内名单浮层 */
+  #rosterMod .mcard{width:min(94vw,380px);}
+  #rosterMod .rlist{max-height:52vh;}
+  @media (max-width:860px){
+    #entry .entrybox{grid-template-columns:1fr;}
+    .rosterCol{max-height:none;}
+  }
+</style>
+<script src="perf.js"></script>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <h1>俄罗斯轮盘 · 双人庄家版</h1>
+      <p>六发弹巢 · 金币对赌 · 二十六种道具</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="soundBtn">🔊 音效</button>
+      <button class="tool" id="fsBtn" title="横屏全屏，手机专用">⛶ 全屏</button>
+      <button class="tool" id="rosterBtn">🏅 名单</button>
+      <button class="tool" id="rulesBtn">玩法</button>
+      <button class="tool" id="newBtn">重新入座</button>
+    </div>
+  </div>
+
+  <div class="banner" id="banner">轮到 玩家1<small id="hint">扣下扳机前，先想清楚：押哪边，打给谁</small></div>
+
+  <div class="arena">
+    <div class="pcard" id="p0">
+      <div class="phead">
+        <div class="pavatar" id="av0">🕵️</div>
+        <div class="pmeta">
+          <div class="pname" id="nm0">玩家1</div>
+          <div class="chips">🪙 金币 <b id="ck0">100</b></div>
+          <div class="candybox">🍬 彩虹糖 <b id="cd0">0</b>/6</div>
+        </div>
+      </div>
+      <div class="hearts" id="hearts0"></div>
+      <div class="badges" id="badges0"></div>
+      <div class="items" id="items0"></div>
+      <div class="shop">
+        <button class="shopopen" data-p="0">🛒 场内商店</button>
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="shellbar">
+        <span><i class="dot live"></i>实弹 <b id="liveLeft">0</b></span>
+        <span><i class="dot blank"></i>空包 <b id="blankLeft">0</b></span>
+        <span style="color:#7d746d">第 <b id="roundNo" style="color:#b7aaa0">1</b> 轮</span>
+        <span class="evchip" id="evChip">🎪 事件 · 关</span>
+      </div>
+      <div class="gun" id="gun"><div class="cylinder" id="cylinder"></div><div class="smokepuff"></div><div class="muzzle"></div><div class="casing"></div></div>
+      <div class="peek" id="peek"></div>
+      <div class="actions">
+        <button class="act act-self" id="selfBtn">对自己开枪</button>
+        <button class="act act-opp" id="oppBtn">对 对手 开枪</button>
+        <div class="betrow">
+          <input class="betamt" id="betAmt" type="number" min="1" max="9999" value="10" title="下注金额">
+          <button class="betbtn" id="betLive" data-bet="live">押实弹</button>
+          <button class="betbtn" id="betBlank" data-bet="blank">押空包</button>
+          <span class="betstate" id="betState">未押注</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard" id="p1">
+      <div class="phead">
+        <div class="pavatar" id="av1">🐺</div>
+        <div class="pmeta">
+          <div class="pname" id="nm1">玩家2</div>
+          <div class="chips">🪙 金币 <b id="ck1">100</b></div>
+          <div class="candybox">🍬 彩虹糖 <b id="cd1">0</b>/6</div>
+        </div>
+      </div>
+      <div class="hearts" id="hearts1"></div>
+      <div class="badges" id="badges1"></div>
+      <div class="items" id="items1"></div>
+      <div class="shop">
+        <button class="shopopen" data-p="1">🛒 场内商店</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div class="fxtext" id="fxText"></div>
+<div class="evflash" id="evFlash">
+  <div class="evcard">
+    <div class="evemoji" id="evEmoji">🎪</div>
+    <h3 id="evName">事件</h3>
+    <p id="evDesc"></p>
+  </div>
+</div>
+
+<div id="entry">
+  <div class="entrybox">
+    <div class="entryMain">
+      <h2>入 场 登 录</h2>
+      <p class="esub">两边各输各的账号密码，同时按下登录，才开得了本地双人对决</p>
+      <div class="entrygrid">
+        <div class="lpanel" id="lp0">
+          <h3>玩家一 · 左侧门</h3>
+          <input id="acc0" placeholder="账号" autocomplete="off">
+          <input id="pwd0" type="password" placeholder="密码" autocomplete="off">
+          <div class="st" id="st0">未登录</div>
+        </div>
+        <div class="lpanel" id="lp1">
+          <h3>玩家二 · 右侧门</h3>
+          <input id="acc1" placeholder="账号" autocomplete="off">
+          <input id="pwd1" type="password" placeholder="密码" autocomplete="off">
+          <div class="st" id="st1">未登录</div>
+        </div>
+      </div>
+      <div class="entryrow">
+        <button class="entrybtn" id="loginBoth">双方同时登录</button>
+        <button class="entrybtn ghost" id="loginSolo">只我一人 · 打 AI</button>
+      </div>
+      <div class="entrytip">
+        没账号？第一次随便起一个账号密码，按登录就自动注册。<br>
+        管理员与贡献者的名字会带上专属颜色和出场动画。
+      </div>
+    </div>
+
+    <aside class="rosterCol">
+      <div class="rt"><b>🏅 制 作 名 单</b><span id="rTotal"></span></div>
+      <div class="rline"></div>
+      <div class="rlist" id="rListEntry"></div>
+      <div class="rosterFoot">名单在文件里 ROSTER 段维护，加一行就自动上榜。</div>
+    </aside>
+  </div>
+</div>
+
+<div id="intro">
+  <div class="introRing"></div>
+  <div class="introVS">VS</div>
+  <div class="introWrap" id="introWrap"></div>
+  <div class="introSkip">点任意处跳过</div>
+</div>
+
+<div id="loadCine">
+  <div class="lcStage">
+    <div class="lcTitle" id="lcTitle">庄家装填</div>
+    <div class="lcBullets" id="lcBullets"></div>
+    <div class="lcInfo" id="lcInfo">实弹 0 · 空包 0</div>
+    <div class="lcCyl" id="lcCyl"></div>
+  </div>
+  <div class="lcHint">点任意处跳过</div>
+</div>
+
+<div class="modal" id="stealMod">
+  <div class="mcard shopcard">
+    <h2>💉 挑一件拿走</h2>
+    <p class="sub" id="stealSub">对面口袋里就这些东西，选一样</p>
+    <div class="shoplist" id="stealList"></div>
+    <div class="shopfoot"><button class="entrybtn ghost" id="stealClose">算了</button></div>
+  </div>
+</div>
+
+<div class="modal" id="shopMod">
+  <div class="mcard shopcard">
+    <h2>🛒 庄家柜台</h2>
+    <p class="sub" id="shopSub">金币换道具 · 越贵越狠（8 / 15 / 30 / 50 🪙）</p>
+    <div class="shoplist" id="shopList"></div>
+    <div class="shopfoot">
+      <button class="entrybtn ghost" id="shopGacha">🎡 转盘抽一把 50🪙</button>
+      <button class="entrybtn ghost" id="shopHeal">💗 回 1 点血 20🪙</button>
+      <button class="entrybtn" id="shopClose">收手</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="boxMod">
+  <div class="mcard shopcard">
+    <h2>📦 箱子</h2>
+    <p class="sub" id="boxSub">无限格 · 放进去的东西不会被偷</p>
+    <div class="boxgrid">
+      <div class="boxcol">
+        <div class="boxh">口袋里 <em id="boxCapA">0</em></div>
+        <div class="boxlist" id="boxPocket"></div>
+      </div>
+      <div class="boxcol">
+        <div class="boxh">箱子里 <em id="boxCapB">0</em> 件</div>
+        <div class="boxlist" id="boxStore"></div>
+      </div>
+    </div>
+    <div class="shopfoot"><button class="entrybtn" id="boxClose">关上箱子</button></div>
+  </div>
+</div>
+
+<div class="modal" id="rosterMod">
+  <div class="mcard">
+    <h2>🏅 制作名单</h2>
+    <p class="sub" id="rTotal2">感谢每一位把游戏盘出花的人</p>
+    <div class="rlist" id="rListMod"></div>
+  </div>
+</div>
+
+<div class="modal" id="setup">
+  <div class="mcard">
+    <h2>入座</h2>
+    <p class="sub">起个名字，挑个头像。庄家在旁边看着，没人管你怎么开枪。</p>
+    <div class="setup-players">
+      <div class="scol">
+        <div class="tag">玩家一</div>
+        <div class="avatar-show" id="avPick0">🕵️</div>
+        <div class="avatar-grid" id="avg0"></div>
+        <input id="sn0" value="玩家1" maxlength="10" placeholder="玩家一">
+      </div>
+      <div class="scol">
+        <div class="tag">玩家二</div>
+        <div class="avatar-show" id="avPick1">🐺</div>
+        <div class="avatar-grid" id="avg1"></div>
+        <input id="sn1" value="玩家2" maxlength="10" placeholder="玩家二">
+      </div>
+    </div>
+    <div class="hprow">
+      起始血量
+      <input class="hpinput" id="hpIn" type="number" min="1" max="99" value="3" title="每局血量，1~99 任意填">
+      <button class="hpb" data-hp="3">3</button>
+      <button class="hpb" data-hp="5">5</button>
+      <button class="hpb" data-hp="10">10</button>
+      <button class="hpb" data-hp="20">20</button>
+    </div>
+    <div class="hprow">
+      起始金币
+      <input class="hpinput" id="coinIn" type="number" min="10" max="99999" value="100" title="每局起始金币">
+    </div>
+    <div class="hprow">
+      对手
+      <button class="aib" data-ai="0">本地双人</button>
+      <button class="aib" data-ai="1">AI 人机</button>
+    </div>
+    <div class="hprow">
+      事件等级
+      <button class="evb" data-ev="0">关</button>
+      <button class="evb" data-ev="mix">混合</button>
+      <button class="evb" data-ev="1">1 级</button>
+      <button class="evb" data-ev="2">2 级</button>
+      <button class="evb" data-ev="3">3 级</button>
+    </div>
+    <div class="agreerow">
+      <label><input type="checkbox" id="ag0"> 玩家一同意</label>
+      <label><input type="checkbox" id="ag1"> 玩家二同意</label>
+      <span class="agsub" id="agState">两边都勾了才开事件</span>
+    </div>
+    <div class="carrybar">
+      <span>🛒 场外积分 <b id="ptsShow">0</b></span>
+      <span>带入：<b id="carryShow">无</b></span>
+      <button id="mallBtn">积分商城</button>
+    </div>
+    <button class="go" id="startBtn">上桌</button>
+  </div>
+</div>
+
+<div class="modal" id="over">
+  <div class="mcard over-card">
+    <span class="em" id="overEmoji">🏆</span>
+    <h2 id="overTitle">玩家1 赢了</h2>
+    <p id="overSub">对手先一步见血。</p>
+    <button id="againBtn">再开一桌</button>
+  </div>
+</div>
+
+<div class="modal" id="rules">
+  <div class="mcard rules-card">
+    <h2>玩法</h2>
+    <p class="sub">六发弹巢，命只一条。</p>
+    <ul>
+      <li>弹巢 6 发，实弹与空包混装，只公布数量，顺序随机。</li>
+      <li>每回合二选一：<b>对自己开枪</b> 或 <b>对对手开枪</b>。</li>
+      <li>打对手：实弹扣血、空包无事，之后换人。</li>
+      <li>打自己：空包无事且<b>枪留在手里，本回合继续</b>；实弹扣血并换人。</li>
+      <li>每回合可先向庄家<b>押一笔金币</b>（金额自己填）猜这一发是实弹还是空包：押中庄家<b>双倍返还</b>（押 10 拿回 20），押错本金没收、还被庄家抽走 1 枚。</li>
+      <li>金币用途：30 枚换一件随机道具，50 枚转盘抽一次（更容易出好货），20 枚回 1 点血（每回合各一次）。</li>
+      <li>每 5 个回合庄家抽一个事件，等级按概率来：<b>1 级 50%</b>（小打小闹）· <b>2 级 30%</b>（免死 / 禁枪 / 回血 / 护身符这类规则事件）· <b>3 级 20%</b>（最猛，还会追加一发全桌余震）。想锁死某一级就在入座弹窗里点那一级，想关就点「关」。</li>
+      <li>入座时可以选「AI 人机」：它会自己押注、回血、挑道具、算弹巢，还会嘲讽你。</li>
+      <li>赢一局 +30 积分，平局双方各 +15。积分在「积分商城」换道具，每局最多带 3 件上桌，两边都有。</li>
+      <li>弹巢打空自动重装，双方各补一件道具和 20 枚金币。</li>
+      <li>道具 26 种：🔍放大镜 · 🔮水晶球 · 🪚电锯 · 🚬香烟 · 🍺啤酒 · ⛓️手铐 · 💊药丸 · 🪞镜子 · 📿护身符 · 💉肾上腺素 · 🎲骰子 · 🔧管钳 · 💨烟雾弹 · 🦠破伤风弹 · 🪓斧头 · 🧬强化注射器 · 🧪强化剂X · 🧤手套 · ⏳借寿 · 🍬葡萄糖 · 六味彩虹糖。</li>
+      <li>🧤手套只有 1% 掉率：按下立刻把对面压到 0.5 血，并抓走他一件道具。</li>
+      <li>⏳借寿：转盘决定从对面借 1~3 滴血，有 40% 概率反赔 1 滴。</li>
+      <li>🍬葡萄糖：3 秒内下令，对面必须照做（对自己开枪 / 交出一件道具），超时作废。</li>
+      <li>💨烟雾弹：整桌起白烟 5 个回合，双方的血条、道具、金币、弹巢数量全部看不见，只能听见开枪。</li>
+      <li>除💊药丸可以喂给对面，其余道具只能自己用。</li>
+      <li>🦠破伤风：中弹的那一方每回合 -0.5 血，吃到任何回血才解除。</li>
+      <li>🍬彩虹糖共六味，集满 6 颗直接把对面压到 0.5 血（不算致死）；🍌香蕉味 10% 概率送你 5 次是/否提问权。</li>
+      <li>谁先掉到 0 血就输。血量在场外自由填（1~99），双方确认后开局。</li>
+    </ul>
+    <button class="close" id="rulesClose">知道了</button>
+  </div>
+</div>
+
+<div class="modal" id="qbox">
+  <div class="mcard">
+    <h2>提问权 · 还剩 <span id="qLeft">5</span> 次</h2>
+    <p class="sub">只能问是/不是，庄家代对面如实回答。</p>
+    <div class="qbtns">
+      <button data-q="live">前三发里有实弹吗？</button>
+      <button data-q="blank">前三发里有空包吗？</button>
+      <button data-q="taunt">你是炸批吗？</button>
+    </div>
+    <div class="qans" id="qAns">挑一个问吧</div>
+    <button class="close" id="qClose">收工</button>
+  </div>
+</div>
+
+<div class="modal" id="pillbox">
+  <div class="mcard">
+    <h2>药丸给谁吃</h2>
+    <p class="sub">一半回血、一半掉血，赌的就是运气。</p>
+    <div class="qbtns">
+      <button id="pillSelf">自己吃</button>
+      <button id="pillOpp">喂给对面</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="wheelbox">
+  <div class="mcard">
+    <h2>⏳ 借寿转盘</h2>
+    <p class="sub">向对面借命，借多少由转盘说话。</p>
+    <div class="wheelwrap"><div class="wheel" id="wheelDial">⏳</div></div>
+    <div class="qans" id="wheelRes">按下开始，命运自己转</div>
+    <div class="qbtns"><button id="wheelSpin">开始转</button></div>
+  </div>
+</div>
+
+<div class="modal" id="glucosebox">
+  <div class="mcard">
+    <h2>🍬 葡萄糖 · 剩 <span id="glucoT">3</span> 秒</h2>
+    <p class="sub">三秒内下令，对面必须照做，超时就作废。</p>
+    <div class="cdbar"><i id="glucoBar"></i></div>
+    <div class="qbtns">
+      <button data-cmd="self">命令他对自己开枪</button>
+      <button data-cmd="drop">命令他交出一件道具</button>
+    </div>
+    <div class="qans" id="glucoRes">……</div>
+  </div>
+<div class="modal" id="mall">
+  <div class="mcard">
+    <h2>🛒 积分商城</h2>
+    <p class="sub">赢一局攒积分，入场最多带 3 件。带进来的东西两边都有，公平。</p>
+    <div class="mallpt">当前积分 <b id="mallPts">0</b></div>
+    <div class="mallgrid" id="mallGrid"></div>
+    <div class="qans" id="mallTip">点一下买入，再点一下退掉</div>
+    <button class="close" id="mallClose">收摊</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ========== 数据 ========== */
+  var ITEMS = {
+    mag:     {i:"🔍", n:"放大镜",   d:"看清当前一发",           r:"common", w:6},
+    crystal: {i:"🔮", n:"水晶球",   d:"看清接下来两发",          r:"rare",   w:3},
+    saw:     {i:"🪚", n:"电锯",     d:"本发伤害翻倍",            r:"common", w:5},
+    smoke:   {i:"🚬", n:"香烟",     d:"回复 1 点血",             r:"common", w:6},
+    beer:    {i:"🍺", n:"啤酒",     d:"退掉当前一发并公布",       r:"common", w:6},
+    cuff:    {i:"⛓️", n:"手铐",     d:"对手跳过一回合",          r:"rare",   w:3},
+    pill:    {i:"💊", n:"药丸",     d:"一半回血一半掉血",         r:"common", w:4},
+    mirror:  {i:"🪞", n:"镜子",     d:"下一次伤害减为 0",         r:"epic",   w:1},
+    charm:   {i:"📿", n:"护身符",   d:"抵挡一次伤害",             r:"rare",   w:3},
+    adren:   {i:"💉", n:"肾上腺素", d:"扎下去立刻偷对面一件道具，自己挑", r:"epic", w:1},
+    dice:    {i:"🎲", n:"骰子",     d:"一半得两件道具一半掉血",    r:"rare",   w:3},
+    wrench:  {i:"🔧", n:"管钳",     d:"调换当前一发和最后一发",    r:"rare",   w:2},
+    /* ---- 第二批新增 ---- */
+    smokeG:  {i:"💨", n:"烟雾弹",   d:"整桌白烟，双方都看不见信息，只剩枪声", r:"rare", w:3},
+    tetanus: {i:"🦠", n:"破伤风弹", d:"这一发强制变实弹，对手每回合掉 0.5 血，吃回血才解", r:"epic", w:1},
+    axe:     {i:"🪓", n:"斧头",     d:"强制砍对面 1 血，可与实弹叠加共 2 血", r:"common", w:4},
+    syringe: {i:"🧬", n:"强化注射器", d:"血量上限 +1", r:"rare", w:3},
+    booster: {i:"🧪", n:"强化剂 X", d:"10 回合内道具伤害 +1、受伤 -1", r:"epic", w:1},
+    cStraw:  {i:"🍓", n:"草莓糖",   d:"下一次实弹伤害 +1", r:"rare", w:3, candy:1},
+    cOrg:    {i:"🍊", n:"橘子糖",   d:"血量 +1", r:"rare", w:3, candy:1},
+    cLeek:   {i:"🥬", n:"韭菜糖",   d:"血量回到两回合前", r:"rare", w:2, candy:1},
+    cBlue:   {i:"🫐", n:"蓝莓糖",   d:"随机再装填 4 发", r:"rare", w:2, candy:1},
+    cBan:    {i:"🍌", n:"香蕉糖",   d:"10% 得到提问权（5 个是/否问题）", r:"rare", w:2, candy:1},
+    cGrape:  {i:"🍇", n:"葡萄味糖", d:"看清下一发", r:"rare", w:2, candy:1},
+    /* ---- 第三批新增 ---- */
+    glove:   {i:"🧤", n:"手套",     d:"自带 6 颗彩虹糖：按下就把对面压到 0.5 血，并抓走他一件道具", r:"epic", w:1},
+    borrow:  {i:"⏳", n:"借寿",     d:"转盘决定从对面借几滴血（可能反赔）", r:"epic", w:1},
+    glucose: {i:"🍬", n:"葡萄糖",   d:"3 秒内命令对面做一件事，他必须照做", r:"rare", w:2}
+  };
+  var KEYS = Object.keys(ITEMS);
+  var AVATARS = ["🕵️","🐺","😈","🦊","🤡","🦈","🐻","👽","🧙","🦖","🧛","🐍"];
+
+  var state = {
+    maxHp: 3,
+    players: [],
+    shells: [],
+    live: 0,
+    blank: 0,
+    turn: 0,
+    saw: false,
+    peek: null,
+    bet: null,
+    animating: false,
+    over: false,
+    shots: 0,
+    round: 1,
+    started: false,
+    fog: null,        /* {idx: 被遮的人, left: 剩余回合} */
+    qLeft: 0,         /* 提问权剩余次数 */
+    axeNext: false,   /* 斧头砍过，下一发实弹额外 +1 */
+    turns: 0,         /* 已进行的回合数，每 10 回合一事件 */
+    god: 0,           /* 战斗爽：剩余回合内不会死 */
+    water: 0,         /* 禁枪令：剩余回合伤害变 0.5 */
+    eventLv: 0,       /* 事件等级 0~3 */
+    lastEvent: "",
+    ai: 0             /* 1 = 玩家二是 AI */
+  };
+  var soundOn = true;
+  var audioCtx = null;
+  var cfg = {names:["玩家1","玩家2"], avatars:["🕵️","🐺"], hp:3, coins:100, ai:0};
+  var POINT_KEY = "russian-roulette-points", CARRY_KEY = "russian-roulette-carry";
+  var points = 0, carry = [];
+
+  /* ========== DOM ========== */
+  var $ = function(id){ return document.getElementById(id); };
+  var banner = $("banner"), gun = $("gun"), cylinder = $("cylinder"), peekEl = $("peek");
+  var selfBtn = $("selfBtn"), oppBtn = $("oppBtn");
+  var liveLeft = $("liveLeft"), blankLeft = $("blankLeft"), roundNo = $("roundNo");
+  var logEl = $("log"), setupEl = $("setup"), overEl = $("over"), rulesEl = $("rules");
+  var betLive = $("betLive"), betBlank = $("betBlank"), betState = $("betState"), betAmt = $("betAmt");
+  var qbox = $("qbox"), qAns = $("qAns"), qLeftEl = $("qLeft"), pillbox = $("pillbox");
+  var qBtnLive = qbox.querySelector('[data-q="live"]');
+  var qBtnBlank = qbox.querySelector('[data-q="blank"]');
+  var qBtnTaunt = qbox.querySelector('[data-q="taunt"]');
+  var pillSlot = -1;   /* 正在等玩家选择药丸给谁吃 */
+  var wheelbox = $("wheelbox"), wheelDial = $("wheelDial"), wheelRes = $("wheelRes"), wheelSpin = $("wheelSpin");
+  var glucosebox = $("glucosebox"), glucoT = $("glucoT"), glucoBar = $("glucoBar"), glucoRes = $("glucoRes");
+  var fxText = $("fxText"), evFlash = $("evFlash"), evEmoji = $("evEmoji"), evName = $("evName"), evDesc = $("evDesc"), evChip = $("evChip");
+  var fxTimer = null;
+
+  function showFx(text, blank){
+    fxText.textContent = text;
+    fxText.className = "fxtext on" + (blank ? " blank" : "");
+    clearTimeout(fxTimer);
+    fxTimer = setTimeout(function(){ fxText.className = "fxtext" + (blank ? " blank" : ""); }, 900);
+  }
+
+  function showEventCard(ev, lv){
+    lv = lv || 1;
+    evEmoji.textContent = lv >= 3 ? "💀" : (lv === 2 ? "🎲" : "🎪");
+    evName.textContent = "事件 · " + ev.n;
+    evDesc.textContent = ev.d;
+    evFlash.setAttribute("data-lv", String(lv));
+    evFlash.classList.remove("on");
+    void evFlash.offsetWidth;
+    evFlash.classList.add("on");
+    setTimeout(function(){ evFlash.classList.remove("on"); }, lv >= 3 ? 2600 : 2100);
+  }
+
+  /* ========== 音效 ========== */
+  function ctxInit(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function noiseBurst(dur, gainVal, freq){
+    var ac = ctxInit();
+    if(!ac) return;
+    var size = Math.round(ac.sampleRate * dur);
+    var buf = ac.createBuffer(1, size, ac.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / size);
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+    var filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = freq || 3000;
+    var g = ac.createGain();
+    g.gain.value = gainVal;
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    src.connect(filter); filter.connect(g); g.connect(ac.destination);
+    src.start();
+  }
+  function playClick(){ if(soundOn) noiseBurst(0.06, 0.14, 4200); }
+  function playBang(){
+    if(!soundOn) return;
+    noiseBurst(0.32, 0.5, 1600);
+    var ac = ctxInit();
+    if(!ac) return;
+    var osc = ac.createOscillator(), g = ac.createGain();
+    osc.frequency.setValueAtTime(120, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(40, ac.currentTime + 0.3);
+    g.gain.setValueAtTime(0.28, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.35);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(); osc.stop(ac.currentTime + 0.36);
+  }
+
+  /* ========== 日志 ========== */
+  function log(text, cls){
+    var d = document.createElement("div");
+    d.className = cls || "";
+    d.textContent = text;
+    logEl.appendChild(d);
+    while(logEl.children.length > 70) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  /* ========== 弹巢 ========== */
+  function buildChambers(){
+    cylinder.innerHTML = "";
+    for(var i = 0; i < 6; i++){
+      var ang = -Math.PI / 2 + i * Math.PI * 2 / 6;
+      var el = document.createElement("div");
+      el.className = "chamber";
+      el.style.left = (50 + Math.cos(ang) * 31) + "%";
+      el.style.top = (50 + Math.sin(ang) * 31) + "%";
+      cylinder.appendChild(el);
+    }
+    if(!gun.querySelector(".hammerdot")){
+      var hd = document.createElement("div");
+      hd.className = "hammerdot";
+      gun.appendChild(hd);
+    }
+  }
+
+  /* 弹巢：转一格 + 把击发过的弹槽标灰 */
+  function spinCylinder(shots){
+    cylinder.style.transform = "rotate(" + (shots * 60) + "deg)";
+    var cs = cylinder.querySelectorAll(".chamber");
+    for(var i = 0; i < cs.length; i++) cs[i].classList.remove("hot");
+    for(var s = 0; s < shots; s++){
+      var fired = ((6 - (s % 6)) % 6);
+      if(cs[fired]) cs[fired].classList.add("fired");
+    }
+    var next = (6 - (shots % 6)) % 6;
+    if(cs[next]) cs[next].classList.add("hot");
+  }
+
+  function spinReload(){
+    cylinder.classList.add("spinning");
+    setTimeout(function(){
+      cylinder.classList.remove("spinning");
+      cylinder.style.transform = "rotate(0deg)";
+      var cs = cylinder.querySelectorAll(".chamber");
+      for(var i = 0; i < cs.length; i++){ cs[i].classList.remove("fired"); cs[i].classList.remove("hot"); }
+      spinCylinder(0);
+    }, 980);
+  }
+
+  /* ========== 上膛演出：六发子弹排开 → 全屏黑 → 弹巢转一圈 ========== */
+  var cineTimers = [];
+  function cineStop(){
+    cineTimers.forEach(function(t){ clearTimeout(t); });
+    cineTimers = [];
+    var el = $("loadCine");
+    el.classList.remove("on", "black", "nolock");
+  }
+  function buildAmmo(n){
+    var live = 2 + Math.floor(Math.random() * 2);
+    var arr = [];
+    for(var i = 0; i < 6; i++) arr.push(i < Math.min(n, live) ? 1 : 0);
+    for(var j = arr.length - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+    }
+    return arr;
+  }
+  /* opts: {arr, title, blocking, onDone} */
+  function playReloadCine(opts){
+    opts = opts || {};
+    var arr = opts.arr || buildAmmo(6);
+    var el = $("loadCine"), bullets = $("lcBullets"), cyl = $("lcCyl");
+    cineStop();
+    $("lcTitle").textContent = opts.title || "庄家装填";
+    bullets.innerHTML = "";
+    cyl.innerHTML = "";
+    cyl.classList.remove("on");
+    var live = 0;
+    arr.forEach(function(v, i){
+      if(v) live++;
+      var b = document.createElement("div");
+      b.className = "lcb " + (v ? "live" : "blank");
+      b.style.animationDelay = (i * 105) + "ms";
+      bullets.appendChild(b);
+    });
+    $("lcInfo").innerHTML = '实弹 <b class="live">' + live + '</b> · 空包 <b class="blank">' + (arr.length - live) + '</b>';
+    for(var d = 0; d < 6; d++){
+      var ang = -Math.PI / 2 + d * Math.PI * 2 / 6;
+      var dot = document.createElement("i");
+      dot.style.left = (50 + Math.cos(ang) * 30) + "%";
+      dot.style.top = (50 + Math.sin(ang) * 30) + "%";
+      cyl.appendChild(dot);
+    }
+    var hd = document.createElement("span");
+    hd.className = "lcDot";
+    cyl.appendChild(hd);
+    el.classList.add("on");
+    el.classList.toggle("nolock", !opts.blocking);
+
+    var tBlack = 1050 + arr.length * 105;
+    cineTimers.push(setTimeout(function(){ el.classList.add("black"); }, tBlack));
+    cineTimers.push(setTimeout(function(){
+      cyl.classList.add("on");
+      cyl.style.transition = "transform .95s cubic-bezier(.3,.8,.4,1)";
+      cyl.style.transform = "rotate(360deg)";
+    }, tBlack + 320));
+    cineTimers.push(setTimeout(function(){
+      cineStop();
+      cyl.style.transform = "rotate(0deg)";
+      cyl.style.transition = "none";
+      if(typeof opts.onDone === "function") opts.onDone();
+    }, tBlack + 1400));
+
+    el.onclick = function(){
+      cineStop();
+      cyl.style.transform = "rotate(0deg)";
+      cyl.style.transition = "none";
+      if(typeof opts.onDone === "function") opts.onDone();
+    };
+  }
+
+  function loadGun(first, preset){
+    var live = 2 + Math.floor(Math.random() * 2);
+    var arr = preset ? preset.slice() : [];
+    if(!preset){
+      for(var i = 0; i < 6; i++) arr.push(i < live ? 1 : 0);
+      for(var j = arr.length - 1; j > 0; j--){
+        var k = Math.floor(Math.random() * (j + 1));
+        var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+      }
+    }
+    state.shells = arr;
+    state.peek = null;
+    state.saw = false;
+    state.bet = null;
+    if(!first) state.round += 1;
+    syncCounts();
+    if(!first) spinReload();
+    log((first ? "庄家装填" : "第 " + state.round + " 轮 · 重新装填") + "：实弹 " + state.live + " 发 / 空包 " + state.blank + " 发", "sys");
+  }
+
+  function syncCounts(){
+    var live = 0;
+    for(var i = 0; i < state.shells.length; i++) if(state.shells[i] === 1) live++;
+    state.live = live;
+    state.blank = state.shells.length - live;
+    liveLeft.textContent = String(state.live);
+    blankLeft.textContent = String(state.blank);
+    roundNo.textContent = String(state.round);
+  }
+
+  function ensureAmmo(){
+    if(state.shells.length === 0){
+      var arrN = buildAmmo(6);
+      loadGun(false, arrN);
+      playReloadCine({arr: arrN, title: "第 " + state.round + " 轮 · 重新装填", blocking: false});
+      for(var i = 0; i < 2; i++){
+        var p = state.players[i];
+        p.coins += 20;
+        if(p.items.length < 5) p.items.push(pickItem());
+      }
+      log("庄家补货：双方各得 20 枚金币和 1 件道具", "sys");
+      render();
+    }
+  }
+
+  function pickItem(){
+    /* 手套：1% 独立概率，稀有到像都市传说 */
+    if(Math.random() < 0.01) return "glove";
+    var total = 0, i;
+    for(i = 0; i < KEYS.length; i++){
+      if(KEYS[i] === "glove") continue;
+      total += ITEMS[KEYS[i]].w;
+    }
+    var r = Math.random() * total;
+    for(i = 0; i < KEYS.length; i++){
+      if(KEYS[i] === "glove") continue;
+      r -= ITEMS[KEYS[i]].w;
+      if(r < 0) return KEYS[i];
+    }
+    return "smoke";
+  }
+
+  /* ========== 事件池 ========== */
+  function side(){ return Math.random() < 0.5 ? 0 : 1; }
+
+  var EVENTS = {
+    1: [
+
+      {n:"胆小鬼", d:"这一轮剩下的子弹全变成同一种", f:function(){
+        var allLive = Math.random() < 0.5;
+        for(var i = 0; i < state.shells.length; i++) state.shells[i] = allLive ? 1 : 0;
+        state.peek = null;
+        syncCounts();
+        log("🎪 事件 · 胆小鬼：本轮剩下的 " + state.shells.length + " 发全部变成" + (allLive ? "实弹" : "空包"), "item");
+      }},
+
+      {n:"子弹雨", d:"当场重装六发，全部公开", f:function(){
+        var arr = [];
+        for(var i = 0; i < 6; i++) arr.push(Math.random() < 0.5 ? 1 : 0);
+        for(var j = arr.length - 1; j > 0; j--){
+          var k = Math.floor(Math.random() * (j + 1));
+          var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+        }
+        state.shells = arr;
+        state.peek = arr.slice(0, 6);
+        syncCounts();
+        log("🎪 事件 · 子弹雨：弹巢被当场洗了一遍，六发全部摆在明面上", "item");
+      }},
+      {n:"哑弹", d:"下一发一定打不响", f:function(){
+        if(state.shells.length){ state.shells[0] = 0; }
+        state.peek = null; syncCounts();
+        log("🎪 事件 · 哑弹：庄家把第一发换成了空包，谁都打不响", "item");
+      }},
+      {n:"小费", d:"两人各多 20 金币", f:function(){
+        for(var i = 0; i < 2; i++) state.players[i].coins = (state.players[i].coins || 0) + 20;
+        log("🎪 事件 · 小费：庄家心情好，一人塞了 20 金币", "item");
+      }},
+
+    ]
+  };
+
+  EVENTS[2] = EVENTS[1].concat([
+    /* ===== 二级专属：规则型（免死 / 禁枪 / 回血） ===== */
+    {n:"战斗爽", d:"接下来 5 个回合谁也死不了，最低只剩 0.1 血", f:function(){
+      state.god = 5;
+      log("🎪 事件 · 战斗爽：5 个回合内两位都是铁打的，血见底也只掉到 0.1", "item");
+    }},
+    {n:"禁枪令", d:"接下来 3 个回合开枪只扣 0.5 血", f:function(){
+      state.water = 3;
+      log("🎪 事件 · 禁枪令：枪被换成水枪，3 个回合内每发只扣 0.5 血", "item");
+    }},
+    {n:"有劲儿", d:"两人各回 2 血，只剩 1 血的人无效", f:function(){
+      for(var i = 0; i < 2; i++){
+        var p = state.players[i];
+        if(p.hp <= 1){ log("🎪 有劲儿对 " + p.name + " 无效：他只剩一口气，补不进去", "sys"); continue; }
+        p.hp = Math.min(p.maxHp || state.maxHp, p.hp + 2);
+        p.tetanus = false;
+      }
+      log("🎪 事件 · 有劲儿：两人各被灌了两口热气", "item");
+    }},
+    {n:"输血包", d:"血少的一方回 3 血，另一边回 1 血", f:function(){
+      var a = state.players[0], b = state.players[1];
+      var low = a.hp <= b.hp ? a : b, high = (low === a) ? b : a;
+      low.hp = Math.min((low.maxHp || state.maxHp) + 2, Math.round((low.hp + 3) * 10) / 10);
+      high.hp = Math.min(high.maxHp || state.maxHp, Math.round((high.hp + 1) * 10) / 10);
+      log("🎪 事件 · 输血包：" + low.name + " 补了 3 血，" + high.name + " 补了 1 血", "item");
+    }},
+    {n:"护身符雨", d:"双方各得一枚护身符，能挡一发", f:function(){
+      for(var i = 0; i < 2; i++) state.players[i].charm = true;
+      log("🎪 事件 · 护身符雨：两枚护身符落在桌上，一人一枚", "item");
+    }},
+    {n:"枪油", d:"弹巢抹了油，接下来两发必定空包", f:function(){
+      if(state.shells.length > 0) state.shells[0] = 0;
+      if(state.shells.length > 1) state.shells[1] = 0;
+      state.peek = null; syncCounts();
+      log("🎪 事件 · 枪油：弹巢抹了油，接下来两发都打不响", "item");
+    }},
+    {n:"烟雾沉睡", d:"一方被烟雾困住两个回合", f:function(){
+      var s = side();
+      state.fog = {idx:s, left:2};
+      log("🎪 事件 · 烟雾沉睡：" + state.players[s].name + " 被烟呛得看不清，两个回合", "item");
+    }},
+    {n:"渡鸦对赌", d:"双方各押一件道具，输的人东西归对方", f:function(){
+      if(!state.players[0].items.length || !state.players[1].items.length){
+        log("🎪 事件 · 渡鸦路过，看两边口袋都空，摇摇头飞走了", "sys");
+        return;
+      }
+      var loser = side(), win = 1 - loser;
+      var lp = state.players[loser], wp = state.players[win];
+      var idxL = Math.floor(Math.random() * lp.items.length);
+      var got = lp.items.splice(idxL, 1)[0];
+      if(wp.items.length < 5) wp.items.push(got);
+      log("🎪 事件 · 渡鸦对赌：" + lp.name + " 输了，把 " + ITEMS[got].i + " " + ITEMS[got].n + " 交给 " + wp.name, "item");
+    }},
+    {n:"愤怒的野人", d:"随机一方被抢走两件道具", f:function(){
+      var s = side(), p = state.players[s];
+      var n = Math.min(2, p.items.length);
+      if(!n){ log("🎪 事件 · 愤怒的野人翻了 " + p.name + " 的口袋，空的，气得走了", "sys"); return; }
+      var names = [];
+      for(var i = 0; i < n; i++){
+        var k = Math.floor(Math.random() * p.items.length);
+        names.push(ITEMS[p.items.splice(k, 1)[0]].n);
+      }
+      log("🎪 事件 · 愤怒的野人抢走了 " + p.name + " 的 " + names.join("、"), "item");
+    }},
+    {n:"闪身步", d:"随机一方接下来两次实弹自动闪避", f:function(){
+      var s = side();
+      state.players[s].dodge = 2;
+      log("🎪 事件 · 闪身步：" + state.players[s].name + " 脚步虚了，接下来两次实弹自动闪开", "item");
+    }},
+    {n:"黄金巨蟒", d:"巨蟒路过，两人各被蹭掉 1 血", f:function(){
+      for(var i = 0; i < 2; i++){
+        var p = state.players[i];
+        p.hp = Math.max(0, Math.round((p.hp - 1) * 10) / 10);
+      }
+      log("🎪 事件 · 黄金巨蟒：一条大蛇从桌下横穿过去，两人各掉 1 血", "item");
+      for(var k = 0; k < 2; k++){
+        if(state.players[k].hp <= 0){ over(1 - k); return; }
+      }
+    }}
+  ]);
+
+  /* 三级最猛：把会削弱火力的温和事件从三级池里摘掉 */
+  EVENTS[3] = EVENTS[2].filter(function(e){
+    return ["有劲儿","禁枪令","战斗爽"].indexOf(e.n) < 0;
+  }).concat([
+    {n:"借寿", d:"转盘说话：随机一方从另一方借血", f:function(){
+      var s = side(), a = state.players[s], b = state.players[1 - s];
+      var amt = Math.min(1 + Math.floor(Math.random() * 3), Math.max(0, b.hp));
+      if(amt <= 0){ log("🎪 事件 · 借寿：转盘停了，可对面一滴都没有", "sys"); return; }
+      b.hp = Math.max(0, Math.round((b.hp - amt) * 10) / 10);
+      a.hp = Math.round((a.hp + amt) * 10) / 10;
+      log("🎪 事件 · 借寿：" + a.name + " 从 " + b.name + " 借走 " + amt + " 滴血", "item");
+      if(b.hp <= 0){ over(s); return; }
+    }},
+    {n:"最佳时刻", d:"双方各得一件道具，可以自由组合", f:function(){
+      for(var i = 0; i < 2; i++){
+        var p = state.players[i];
+        if(p.items.length < 5) p.items.push(pickItem());
+      }
+      log("🎪 事件 · 最佳时刻：两人手里都多了一件东西，怎么配由你决定", "item");
+    }},
+    {n:"酱板鸭", d:"随机一方回 4 血，但下一发打不出伤害", f:function(){
+      var s = side(), p = state.players[s];
+      p.hp = Math.min((p.maxHp || state.maxHp) + 2, Math.round((p.hp + 4) * 10) / 10);
+      p.noDmg = 1;
+      log("🎪 事件 · 酱板鸭：" + p.name + " 啃完一只回 4 血，但下一发打不出伤害", "item");
+    }},
+    {n:"和平", d:"两边各举一次盾，也可能直接握手言和", f:function(){
+      if(Math.random() < 0.35){
+        log("🎪 事件 · 和平：两个人同时把枪放下，这一桌算平局", "sys");
+        over(-1);
+        return;
+      }
+      for(var i = 0; i < 2; i++) state.players[i].charm = true;
+      log("🎪 事件 · 和平没谈成，两人各举一面护身符回到座位", "item");
+    }},
+    {n:"彩虹糖雨", d:"天上掉糖，双方各得 2 颗", f:function(){
+      var candyKeys = KEYS.filter(function(k){ return ITEMS[k].candy; });
+      for(var i = 0; i < 2; i++){
+        for(var j = 0; j < 2; j++){
+          var p = state.players[i];
+          p.candies = (p.candies || 0) + 1;
+          p.lastCandy = candyKeys[Math.floor(Math.random() * candyKeys.length)];
+        }
+        var q = state.players[i];
+        if(q.candies >= 6){
+          q.candies = 0;
+          var o = state.players[1 - i];
+          o.hp = Math.min(o.hp, 0.5);
+          log("🌈 " + q.name + " 凑齐六颗，把 " + o.name + " 直接压到 0.5 血", "item");
+          if(o.hp <= 0){ over(i); return; }
+        }
+      }
+      log("🎪 事件 · 彩虹糖雨：两人各捡到 2 颗，糖纸落了一桌", "item");
+    }},
+    {n:"命数·三连", d:"弹巢重装，只剩 3 发实弹", f:function(){
+      loadGun(false);
+      var arr = state.shells.slice();
+      for(var i = 0; i < arr.length; i++) arr[i] = i < 3 ? 1 : 0;
+      for(var j = arr.length - 1; j > 0; j--){
+        var k = Math.floor(Math.random() * (j + 1));
+        var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+      }
+      state.shells = arr; state.peek = null; syncCounts();
+      log("🎪 事件 · 命数：重新装填，只给 3 发实弹", "item");
+    }},
+    {n:"命数·五连", d:"弹巢重装，5 发实弹", f:function(){
+      loadGun(false);
+      var arr = state.shells.slice();
+      for(var i = 0; i < arr.length; i++) arr[i] = i < 5 ? 1 : 0;
+      for(var j = arr.length - 1; j > 0; j--){
+        var k = Math.floor(Math.random() * (j + 1));
+        var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+      }
+      state.shells = arr; state.peek = null; syncCounts();
+      log("🎪 事件 · 命数：重新装填，5 发实弹，日子不好过了", "item");
+    }},
+    {n:"命数·满巢", d:"六发全是实弹", f:function(){
+      state.shells = [1,1,1,1,1,1];
+      state.peek = null; syncCounts();
+      log("🎪 事件 · 命数：六发全实弹，谁先开枪谁先见血", "item");
+    }},
+    {n:"双倍伤害", d:"接下来 2 个回合，每发实弹伤害翻倍", f:function(){
+      state.doubleDmg = 2;
+      log("🎪 事件 · 双倍伤害：2 个回合内每一发都是双份疼", "item");
+    }},
+    {n:"全员破伤风", d:"两人同时染上破伤风", f:function(){
+      state.players[0].tetanus = true;
+      state.players[1].tetanus = true;
+      log("🎪 事件 · 全员破伤风：空气不太干净，两边都开始每回合掉 0.5 血", "item");
+    }},
+    {n:"枪管爆裂", d:"枪炸了，双方各掉 1.5 血", f:function(){
+      for(var i = 0; i < 2; i++){
+        var q = state.players[i];
+        if(q.hp > 0) q.hp = Math.max(0, Math.round((q.hp - 1.5) * 10) / 10);
+      }
+      log("🎪 事件 · 枪管爆裂：一声闷响，枪管炸开花，两人各掉 1.5 血", "item");
+      for(var k = 0; k < 2; k++){ if(state.players[k].hp <= 0){ over(1 - k); return; } }
+    }},
+    {n:"血月", d:"接下来 3 个回合每发实弹伤害翻倍", f:function(){
+      state.doubleDmg = Math.max(state.doubleDmg || 0, 3);
+      log("🎪 事件 · 血月：窗外红成一片，3 个回合内每一发都是双份疼", "item");
+    }},
+    {n:"断手", d:"随机一方道具全掉光，还要再掉 1 血", f:function(){
+      var s = side(), q = state.players[s];
+      var n = q.items.length;
+      q.items = [];
+      if(q.hp > 0) q.hp = Math.max(0, Math.round((q.hp - 1) * 10) / 10);
+      log("🎪 事件 · 断手：" + q.name + " 手一抖，桌上 " + n + " 件道具全滑进桌底，还挨了 1 血", "item");
+      if(q.hp <= 0){ over(1 - s); return; }
+    }},
+    {n:"赌命", d:"随机一方被直接压到 1 血", f:function(){
+      var s = side(), q = state.players[s];
+      if(q.hp > 1){
+        q.hp = 1;
+        log("🎪 事件 · 赌命：" + q.name + " 被庄家摁在椅子上，血量只剩 1", "item");
+      }else{
+        state.shells.unshift(1);
+        state.peek = null; syncCounts();
+        log("🎪 事件 · 赌命：" + q.name + " 已经只剩一口气，庄家往巢里塞了一发实弹", "item");
+      }
+    }},
+    {n:"双枪", d:"两边各发一件道具，天上掉下来的", f:function(){
+      for(var i = 0; i < 2; i++){
+        var q = state.players[i];
+        if(q.items.length < 5) q.items.push(pickItem());
+      }
+      log("🎪 事件 · 双枪：天花板上掉下两件家伙，一人一件，自己配", "item");
+    }}
+  ]);
+
+  function fireEvent(){
+    if(!state.eventLv || state.over) return;
+    if(state.turns % 5 !== 0) return;
+    var lv = state.eventLv;
+    if(lv === "mix"){            /* 50% 一级 · 30% 二级 · 20% 三级 */
+      var rr = Math.random();
+      lv = rr < 0.5 ? 1 : (rr < 0.8 ? 2 : 3);
+    }
+    var pool = EVENTS[lv] || EVENTS[1];
+    var ev = pool[Math.floor(Math.random() * pool.length)];
+    log("🎪 第 " + state.turns + " 回合事件（" + lv + " 级）· " + ev.n + "：" + ev.d, "sys");
+    showEventCard(ev, lv);
+    ev.f();
+    if(state.over) return;
+    if(lv >= 3){
+      for(var i = 0; i < 2; i++){
+        var q = state.players[i];
+        if(q.hp > 0){
+          var before = q.hp;
+          q.hp = Math.max(0, Math.round((q.hp - 1) * 10) / 10);
+          if(q.hp < before) log("💥 三级余震：" + q.name + " 被震掉 1 血（剩 " + q.hp + "）", "item");
+        }
+      }
+      try{ sfxBang(); }catch(e){}
+      document.body.classList.add("flash");
+      setTimeout(function(){ document.body.classList.remove("flash"); }, 260);
+      for(var k = 0; k < 2; k++){ if(state.players[k].hp <= 0){ over(1 - k); return; } }
+    }
+    state.lastEvent = ev.n;
+    render();
+  }
+
+  /* ========== 积分 / 场外商城 ========== */
+  var MALL = [
+    {k:"saw", p:15}, {k:"beer", p:15}, {k:"axe", p:15}, {k:"smokeG", p:20},
+    {k:"charm", p:25}, {k:"crystal", p:25}, {k:"cuff", p:25}, {k:"adren", p:35},
+    {k:"tetanus", p:35}, {k:"mirror", p:40}, {k:"booster", p:40}, {k:"borrow", p:40}
+  ];
+
+  function loadWallet(){
+    try{
+      points = Math.floor(Number(localStorage.getItem(POINT_KEY) || 0)) || 0;
+      var c = JSON.parse(localStorage.getItem(CARRY_KEY) || "[]");
+      carry = Array.isArray(c) ? c.filter(function(k){ return !!ITEMS[k]; }).slice(0, 3) : [];
+    }catch(e){ points = 0; carry = []; }
+  }
+
+  function saveWallet(){
+    try{
+      localStorage.setItem(POINT_KEY, String(points));
+      localStorage.setItem(CARRY_KEY, JSON.stringify(carry));
+    }catch(e){}
+  }
+
+  function renderWallet(){
+    $("ptsShow").textContent = String(points);
+    $("mallPts").textContent = String(points);
+    $("carryShow").textContent = carry.length
+      ? carry.map(function(k){ return ITEMS[k].i + ITEMS[k].n; }).join(" ")
+      : "无";
+  }
+
+  function renderMall(){
+    var grid = $("mallGrid");
+    grid.innerHTML = "";
+    MALL.forEach(function(m){
+      var b = document.createElement("button");
+      b.className = "mallitem" + (carry.indexOf(m.k) >= 0 ? " owned" : "");
+      b.innerHTML = ITEMS[m.k].i + " " + ITEMS[m.k].n + "<b>" + m.p + " 积分" + (carry.indexOf(m.k) >= 0 ? " · 已带" : "") + "</b>";
+      b.addEventListener("click", function(){ toggleCarry(m); });
+      grid.appendChild(b);
+    });
+  }
+
+  function toggleCarry(m){
+    var at = carry.indexOf(m.k);
+    if(at >= 0){
+      carry.splice(at, 1);
+      points += m.p;
+      $("mallTip").textContent = "退了 " + ITEMS[m.k].n + "，还你 " + m.p + " 积分";
+    }else{
+      if(carry.length >= 3){ $("mallTip").textContent = "最多带 3 件，先退一件"; return; }
+      if(points < m.p){ $("mallTip").textContent = "积分不够，多赢两把"; return; }
+      carry.push(m.k);
+      points -= m.p;
+      $("mallTip").textContent = "带上 " + ITEMS[m.k].n + " 了";
+    }
+    saveWallet();
+    renderWallet();
+    renderMall();
+  }
+
+  /* ========== AI 人机 ========== */
+  var AI_TAUNT = {
+    hit: ["疼吗？我这边一点感觉都没有。", "这一枪是替庄家问的：你是炸批吗？", "别抖，子弹又不认怂。", "你血条短，这是天赋问题，练不出来。"],
+    miss: ["空包。你运气不错，可惜脑子不顶用。", "听见没，空响，跟你的人生一个动静。", "这发空的，下一发我可不敢保证。"],
+    hurt: ["嘶……有点东西。", "行，你也会扣扳机。", "这一下我记住了，等下加倍还你。"],
+    win: ["连我这个 AI 都打不过，你是炸批吗？", "菜就多练，别怪子弹不长眼。", "这桌我收了，下次记得带脑子来。"],
+    self: ["自己打自己，你是来送人头的？", "空包都能吓成这样，真可爱。"]
+  };
+
+  function taunt(kind){
+    if(!state.ai) return;
+    var arr = AI_TAUNT[kind];
+    if(!arr) return;
+    log("🤖 " + state.players[1].name + "：" + arr[Math.floor(Math.random() * arr.length)], "sys");
+  }
+
+  var aiPending = false;
+
+  function scheduleAi(){
+    if(!state.ai || !state.started || state.over) return;
+    if(state.turn !== 1) return;
+    if(aiPending) return;
+    aiPending = true;
+    setTimeout(function(){ aiPending = false; aiTurn(); }, 950);
+  }
+
+  function aiTurn(){
+    if(!state.ai || state.over || !state.started || state.turn !== 1) return;
+    if(state.animating){ setTimeout(aiTurn, 500); return; }
+    if(pillbox.classList.contains("on") || wheelbox.classList.contains("on") || glucosebox.classList.contains("on") || qbox.classList.contains("on")){
+      setTimeout(aiTurn, 600);
+      return;
+    }
+    var me = state.players[1], you = state.players[0];
+
+    /* 先考虑回血 */
+    if(me.hp < (me.maxHp || state.maxHp) - 0.4 && me.coins >= 20 && Math.random() < 0.55){
+      buyHeal(1);
+      setTimeout(function(){ aiShoot(); }, 520);
+      return;
+    }
+    /* 偶尔用一件稳妥的道具 */
+    var safe = ["mag", "crystal", "beer", "charm", "mirror", "saw", "axe", "smoke"];
+    var pick = -1;
+    for(var i = 0; i < me.items.length; i++){
+      if(safe.indexOf(me.items[i]) >= 0){ pick = i; break; }
+    }
+    if(pick >= 0 && Math.random() < 0.5){
+      useItem(1, pick);
+      setTimeout(function(){ aiShoot(); }, 700);
+      return;
+    }
+    aiShoot();
+  }
+
+  function aiShoot(){
+    if(!state.ai || state.over || state.turn !== 1) return;
+    if(state.animating){ setTimeout(aiShoot, 500); return; }
+    var you = state.players[0];
+    var target = "opp";
+    if(state.peek && state.peek.length){
+      target = state.peek[0] === 1 ? "opp" : "self";
+    }else if(you.hp <= 1.2 && Math.random() < 0.65){
+      target = "opp";
+    }else if(Math.random() < 0.62){
+      target = "opp";
+    }
+    shoot(target);
+  }
+  function renderHearts(idx){
+    var box = $("hearts" + idx);
+    box.innerHTML = "";
+    var p = state.players[idx];
+    var limit = p.maxHp || state.maxHp;
+    /* 血量上限大时改用数字条，避免满屏小心心 */
+    if(limit > 12 || p.hp > limit || !Number.isInteger(p.hp)){
+      var bar = document.createElement("div");
+      bar.className = "hpnum";
+      bar.textContent = "♥ " + (Math.round(Math.max(0, p.hp) * 10) / 10) + " / " + limit;
+      box.appendChild(bar);
+      return;
+    }
+    for(var i = 0; i < limit; i++){
+      var h = document.createElement("div");
+      h.className = "heart" + (i < p.hp ? "" : " lost");
+      h.textContent = i < p.hp ? "♥" : "♡";
+      box.appendChild(h);
+    }
+  }
+
+  function renderBadges(idx){
+    var box = $("badges" + idx), p = state.players[idx];
+    box.innerHTML = "";
+    function add(txt){
+      var b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = txt;
+      box.appendChild(b);
+    }
+    if(p.cuffed) add("⛓️ 下回合被跳过");
+    if(p.mirror) add("🪞 镜子待触发");
+    if(p.charm) add("📿 护身符待触发");
+    if(p.tetanus) add("🦠 破伤风 · 每回合 -0.5");
+    if(p.boost > 0) add("🧪 强化剂 · 剩 " + p.boost + " 回合");
+    if(p.dmgBuff > 0) add("🍓 伤害 +" + p.dmgBuff);
+    if(p.adrenHit) add("💉 命中即偷道具");
+    if(idx === state.turn && state.saw) add("🪚 本发伤害 ×2");
+    if(idx === state.turn && state.axeNext) add("🪓 已砍，实弹补 +1");
+  }
+
+  function renderItems(idx){
+    var box = $("items" + idx), p = state.players[idx];
+    box.innerHTML = "";
+    if(!p.box) p.box = [];
+
+    /* 箱子：开局自带，无限格，装进去的东西偷不走 */
+    var bb = document.createElement("button");
+    bb.className = "item itembox";
+    bb.type = "button";
+    bb.title = "箱子：无限格，什么道具都能塞进去（塞进去就不会被偷）";
+    bb.innerHTML = '<span class="ic">📦</span><span class="nm">箱子</span>'
+                 + '<span class="cnt">' + p.box.length + '</span>';
+    bb.addEventListener("click", function(){ openBox(idx); });
+    box.appendChild(bb);
+
+    if(!p.items.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "口袋里空空如也";
+      box.appendChild(e);
+      return;
+    }
+    /* 同种道具叠成一行：×2 ×3 …… 点一下只消耗其中一件 */
+    var order = [], cnt = {};
+    p.items.forEach(function(k){
+      if(cnt[k] === undefined){ cnt[k] = 0; order.push(k); }
+      cnt[k]++;
+    });
+    order.forEach(function(key){
+      var def = ITEMS[key];
+      var slot = p.items.indexOf(key);
+      var btn = document.createElement("button");
+      btn.className = "item r-" + def.r;
+      btn.type = "button";
+      btn.setAttribute("data-k", key);
+      btn.title = def.d + "（" + rarityCn(def.r) + "）" + (cnt[key] > 1 ? " · 共 " + cnt[key] + " 件" : "");
+      var ic = document.createElement("span");
+      ic.className = "ic";
+      ic.textContent = def.i;
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = def.n;
+      btn.appendChild(ic); btn.appendChild(nm);
+      if(cnt[key] > 1){
+        var c = document.createElement("span");
+        c.className = "cnt";
+        c.textContent = "×" + cnt[key];
+        btn.appendChild(c);
+      }
+      if(!(idx === state.turn && !state.over && !state.animating)) btn.disabled = true;
+      btn.addEventListener("click", function(){ useItem(idx, p.items.indexOf(key)); });
+      box.appendChild(btn);
+    });
+  }
+
+  function rarityCn(r){
+    return r === "legend" ? "传说" : r === "epic" ? "珍稀" : r === "rare" ? "稀有" : "普通";
+  }
+  function fmtHp(v){ return Math.round(v * 10) / 10; }
+
+  function renderShop(){
+    var btns = document.querySelectorAll(".shop button");
+    for(var i = 0; i < btns.length; i++){
+      var p = Number(btns[i].getAttribute("data-p"));
+      var pcard = state.players[p];
+      var isTurn = (p === state.turn) && !state.over && !state.animating;
+      if(!pcard){ btns[i].disabled = true; continue; }
+      if(btns[i].classList.contains("shopopen")) btns[i].disabled = !isTurn;
+      else if(btns[i].classList.contains("buy-item")) btns[i].disabled = !(isTurn && pcard.coins >= 30 && pcard.items.length < 5);
+      else if(btns[i].classList.contains("buy-gacha")) btns[i].disabled = !(isTurn && pcard.coins >= 50 && pcard.items.length < 5);
+      else btns[i].disabled = !(isTurn && pcard.coins >= 20 && pcard.hp < (pcard.maxHp || state.maxHp));
+    }
+  }
+
+  function render(){
+    syncCounts();
+    var cur = state.players[state.turn];
+
+    for(var i = 0; i < 2; i++){
+      renderHearts(i);
+      renderBadges(i);
+      renderItems(i);
+      $("nm" + i).textContent = state.players[i].name;
+      $("nm" + i).className = "pname" + (state.players[i].role === "admin" ? " role-admin"
+        : state.players[i].role === "contrib" ? " role-contrib" : "");
+      $("ck" + i).textContent = String(state.players[i].coins);
+      $("cd" + i).textContent = String(state.players[i].candies || 0);
+      $("av" + i).textContent = state.players[i].avatar;
+      var fogged = !!(state.fog && state.fog.left > 0 && (state.fog.both || state.fog.idx === i));
+      $("p" + i).classList.toggle("fogged", fogged);
+      var card = $("p" + i);
+      card.classList.toggle("active", i === state.turn && !state.over);
+      card.classList.toggle("dead", state.players[i].hp <= 0);
+    }
+    renderShop();
+
+    /* 烟雾弹：整桌只剩枪声，弹巢数量也看不见 */
+    var fogNow = !!(state.fog && state.fog.left > 0);
+    var sbEl = document.querySelector(".shellbar");
+    if(sbEl) sbEl.classList.toggle("fogged", fogNow);
+    liveLeft.textContent = fogNow ? "?" : String(state.live);
+    blankLeft.textContent = fogNow ? "?" : String(state.blank);
+    if(fogNow){
+      peekEl.classList.remove("on");
+      peekEl.textContent = "";
+    }
+
+    /* 事件倒计时 */
+    if(state.eventLv){
+      var left = 5 - ((state.turns || 0) % 5);
+      var lbl = (state.eventLv === "mix") ? "混合 50/30/20" : state.eventLv + " 级事件";
+      evChip.textContent = "🎪 " + lbl + " · 还有 " + left + " 回合";
+      evChip.classList.toggle("hot", left <= 3);
+    }else{
+      evChip.textContent = "🎪 事件 · 关";
+      evChip.classList.remove("hot");
+    }
+
+    if(state.over) return;
+    scheduleAi();
+
+    banner.innerHTML = "轮到 " + esc(cur.name) + "<small>" + (state.saw ? "电锯已就位，这一发会很疼。" : "押注、开枪、或者先摸一件道具") + "</small>";
+    selfBtn.textContent = "对自己开枪";
+    oppBtn.textContent = "对 " + state.players[1 - state.turn].name + " 开枪";
+    selfBtn.disabled = state.animating;
+    oppBtn.disabled = state.animating;
+
+    if(!state.peek){
+      peekEl.classList.remove("on");
+      peekEl.textContent = "";
+    }else{
+      peekEl.classList.add("on");
+      peekEl.textContent = "🔮 接下来：" + state.peek.map(function(s, i){
+        return (i === 0 ? "第一发 " : "第二发 ") + (s === 1 ? "实弹" : "空包");
+      }).join(" · ");
+    }
+
+    var canBet = cur.coins >= 1;
+    betLive.classList.toggle("on", !!state.bet && state.bet.kind === "live");
+    betBlank.classList.toggle("on", !!state.bet && state.bet.kind === "blank");
+    betLive.disabled = !canBet || state.animating;
+    betBlank.disabled = !canBet || state.animating;
+    betAmt.disabled = state.animating;
+    betState.textContent = state.bet
+      ? ("已押 " + state.bet.amt + " 🪙 · " + (state.bet.kind === "live" ? "实弹" : "空包"))
+      : (canBet ? "未押注" : "金币见底");
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ========== 回合流转 ========== */
+  function passTurn(){
+    var other = 1 - state.turn;
+    if(state.players[other].cuffed){
+      state.players[other].cuffed = false;
+      log("⛓️ 手铐生效：" + state.players[other].name + " 这回合被按住，跳过", "item");
+    }else{
+      state.turn = other;
+    }
+  }
+
+  function finishTurn(extra, keep){
+    var p = state.players[state.turn];
+    if(keep){
+      log("枪还在 " + p.name + " 手里，本回合继续", "sys");
+    }else if(extra){
+      p.adren = false;
+      log("💉 肾上腺素生效：" + p.name + " 继续留在这个回合", "item");
+    }else{
+      passTurn();
+    }
+    state.saw = false;
+    state.peek = null;
+    state.bet = null;
+    tickRoundEffects();
+    if(state.over) return;
+    state.axeNext = false;
+    state.turns += 1;
+    if(state.god > 0) state.god -= 1;
+    if(state.water > 0) state.water -= 1;
+    if(state.doubleDmg > 0) state.doubleDmg -= 1;
+    ensureAmmo();
+    fireEvent();
+    render();
+  }
+
+  /* 每个回合结束：烟雾倒计时、破伤风掉血、强化剂计时、血量留档 */
+  function tickRoundEffects(){
+    if(state.fog){
+      state.fog.left -= 1;
+      if(state.fog.left <= 0){
+        state.fog = null;
+        log("💨 烟散了，视野恢复", "sys");
+      }
+    }
+    for(var i = 0; i < 2; i++){
+      var p = state.players[i];
+      if(p.tetanus && p.hp > 0){
+        p.hp = Math.max(0, Math.round((p.hp - 0.5) * 10) / 10);
+        log("🦠 " + p.name + " 的破伤风发作，-0.5 血（剩 " + p.hp + "）", "item");
+      }
+      if(p.boost > 0) p.boost -= 1;
+      if(!p.hpHist) p.hpHist = [];
+      p.hpHist.push(p.hp);
+      if(p.hpHist.length > 6) p.hpHist.shift();
+    }
+    for(var k = 0; k < 2; k++){
+      if(state.players[k].hp <= 0){ over(1 - k); return; }
+    }
+  }
+
+  /* ========== 押注 ========== */
+  function readBetAmt(){
+    var n = Math.floor(Number(betAmt.value) || 0);
+    if(!(n > 0)) n = 1;
+    return n;
+  }
+
+  function placeBet(kind){
+    if(state.over || state.animating || !state.started) return;
+    if(RR.on && !RR.remote){
+      if(state.turn !== RR.myIdx) return;
+      if(!RR.host){ RR.send("bet", kind); return; }
+    }
+    var p = state.players[state.turn];
+    if(p.coins < 1) return;
+    /* 再点同一边 = 取消押注 */
+    if(state.bet && state.bet.kind === kind){
+      state.bet = null;
+      render();
+      return;
+    }
+    var amt = readBetAmt();
+    if(amt > p.coins){
+      amt = p.coins;
+      betAmt.value = String(amt);
+    }
+    state.bet = {kind:kind, amt:amt, by:state.turn};
+    render();
+  }
+
+  function settleBet(isLive){
+    if(!state.bet) return;
+    var p = state.players[state.turn];
+    var amt = state.bet.amt;
+    var win = (state.bet.kind === "live") === isLive;
+    if(win){
+      p.coins += amt;                                  /* 双倍返还：本金拿回，再赢等额 */
+      log("🎰 押中！" + p.name + " 押 " + amt + " 🪙 猜中" + (isLive ? "实弹" : "空包") + "，庄家双倍返还，净赚 " + amt + "（现在 " + p.coins + "）", "bet");
+      playClick();
+    }else{
+      var fee = amt + 1;                               /* 本金没收 + 庄家抽头 1 */
+      p.coins = Math.max(0, p.coins - fee);
+      log("🎰 押错。" + p.name + " 押 " + amt + " 🪙 猜" + (state.bet.kind === "live" ? "实弹" : "空包") + "，本金没收、庄家再抽 1 枚（剩 " + p.coins + "）", "bet");
+    }
+    state.bet = null;
+  }
+
+  /* ========== 开枪 ========== */
+  function shoot(target){
+    if(state.over || state.animating || state.shells.length === 0) return;
+    if(RR.on && !RR.remote){                       /* 联机：只有轮到自己才能开，客机把动作发给主机算 */
+      if(state.turn !== RR.myIdx) return;
+      if(!RR.host){ RR.send("shoot", target); return; }
+    }
+    var cur = state.turn;
+    var isLive = state.shells[0] === 1;
+
+    state.animating = true;
+    state.peek = null;
+    render();
+
+    state.shots += 1;
+    spinCylinder(state.shots);
+
+    if(isLive){
+      playBang();
+      gun.classList.add("recoil", "boom");
+      document.body.classList.add("flash", "shake-hard");
+      showFx("💥");
+      setTimeout(function(){
+        gun.classList.remove("recoil", "boom");
+        document.body.classList.remove("flash", "shake-hard");
+      }, 520);
+    }else{
+      playClick();
+      document.body.classList.add("shake");
+      showFx("咔", true);
+      setTimeout(function(){ document.body.classList.remove("shake"); }, 400);
+    }
+
+    state.shells.shift();
+    syncCounts();
+    var shooter = state.players[cur];
+    log(shooter.name + (target === "self" ? " 把枪口对准自己的太阳穴" : " 瞄准了 " + state.players[1 - cur].name), "sys");
+
+    setTimeout(function(){
+      resolveShot(target, isLive);
+    }, isLive ? 640 : 380);
+  }
+
+  function resolveShot(target, isLive){
+    var cur = state.turn;
+    var shooter = state.players[cur];
+    var victimIdx = target === "self" ? cur : 1 - cur;
+    var victim = state.players[victimIdx];
+
+    settleBet(isLive);
+
+    if(isLive){
+      var dmg = state.saw ? 2 : 1;
+      state.saw = false;
+      if(state.doubleDmg > 0) dmg *= 2;
+      if(state.water > 0) dmg = 0.5;
+      if(shooter.noDmg > 0){
+        shooter.noDmg -= 1;
+        dmg = 0;
+        log("🍗 酱板鸭还没消化：" + shooter.name + " 这一发一点伤害都没打出来", "item");
+      }
+      if(shooter.dmgBuff > 0){
+        dmg += shooter.dmgBuff;
+        log("🍓 草莓糖发力，本发伤害 +" + shooter.dmgBuff, "item");
+        shooter.dmgBuff = 0;
+      }
+      if(state.axeNext){
+        state.axeNext = false;
+        dmg += 1;
+        log("🪓 斧头跟进，这一发合计 " + dmg + " 点", "item");
+      }
+      if(dmg <= 0){
+        state.animating = false;
+        log("🍗 实弹是实弹，可惜 " + shooter.name + " 这一发软得像棉花，0 伤害", "item");
+        if(state.shells.length === 0) ensureAmmo();
+        finishTurn(shooter.adren, false);
+        return;
+      }
+      var blocked = dealDamage(victimIdx, dmg);
+      state.animating = false;
+
+      if(!blocked){
+        log("💥 实弹！" + victim.name + " 掉了 " + dmg + " 点血，剩 " + victim.hp + " 点", "live");
+        if(state.tetanusNext){
+          state.tetanusNext = false;
+          victim.tetanus = true;
+          log("🦠 " + victim.name + " 被破伤风弹咬中，从此每回合 -0.5 血", "item");
+        }
+        /* 肾上腺素：现在是使用即偷，这里不再随机摸 */
+      }
+      if(victim.hp <= 0){ over(1 - victimIdx); return; }
+      /* AI 嘴碎 */
+      if(state.ai){
+        if(victimIdx === 0 && cur === 1) taunt("hit");
+        else if(victimIdx === 1 && cur === 0) taunt("hurt");
+      }
+      finishTurn(shooter.adren, false);
+      return;
+    }
+
+    state.animating = false;
+    log("🔇 空包 —— 只有一声空响。", "blank");
+    if(state.ai && cur === 0) taunt(target === "self" ? "self" : "miss");
+    if(target === "self"){
+      finishTurn(shooter.adren, true);
+    }else{
+      finishTurn(shooter.adren, false);
+    }
+  }
+
+  function dealDamage(idx, dmg){
+    var p = state.players[idx];
+    if(p.dodge > 0){
+      p.dodge -= 1;
+      log("🏃 " + p.name + " 闪身步发动，这一发贴着耳朵过去了（还剩 " + p.dodge + " 次）", "item");
+      return true;
+    }
+    if(p.mirror){
+      p.mirror = false;
+      log("🪞 " + p.name + " 的镜子把这一发原样弹了回去，零伤害", "item");
+      return true;
+    }
+    if(p.charm){
+      p.charm = false;
+      log("📿 " + p.name + " 的护身符碎了一块，伤害被挡下", "item");
+      return true;
+    }
+    if(p.boost > 0){
+      dmg = Math.max(0, dmg - 1);
+      log("🧪 " + p.name + " 身上的强化剂顶了一下，实伤 -1", "item");
+      if(dmg === 0) return true;
+    }
+    p.hp = Math.max(0, Math.round((p.hp - dmg) * 10) / 10);
+    if(state.god > 0 && p.hp <= 0){
+      p.hp = 0.1;
+      log("🛡 战斗爽还在生效：" + p.name + " 被打穿了也没死，吊在 0.1 血", "item");
+    }
+    return false;
+  }
+
+  /* ========== 道具 ========== */
+  function useItem(idx, slot){
+    if(state.over || state.animating) return;
+    if(RR.on && !RR.remote){
+      if(idx !== RR.myIdx || state.turn !== RR.myIdx) return;
+      var _k = state.players[idx].items[slot];
+      if(_k === "pill" || _k === "borrow" || _k === "glucose"){     /* 需要当场点选的道具，联机中先禁用 */
+        log("🎮 联机对局里「" + ITEMS[_k].n + "」需要当场点选，暂不支持", "sys");
+        return;
+      }
+      if(!RR.host){ RR.send("use", slot); return; }
+    }
+    if(idx !== state.turn) return;
+    var p = state.players[idx];
+    var key = p.items[slot];
+    if(!key) return;
+    if(state.shells.length === 0) ensureAmmo();
+    var other = state.players[1 - idx];
+
+    if(key === "mag"){
+      state.peek = [state.shells[0]];
+      log(p.name + " 用 🔍 撬开弹巢：这一发是" + (state.shells[0] === 1 ? "实弹" : "空包"), "item");
+    }else if(key === "crystal"){
+      state.peek = state.shells.slice(0, 2);
+      log(p.name + " 摸出 🔮 水晶球：接下来两发看点清楚了", "item");
+    }else if(key === "saw"){
+      if(state.saw){ log("电锯已经装上了", "sys"); return; }
+      state.saw = true;
+      log(p.name + " 把 🪚 电锯架上了弹巢，本发伤害翻倍", "item");
+    }else if(key === "smoke"){
+      var wasFull = p.hp >= (p.maxHp || state.maxHp);
+      p.hp += 1;
+      p.tetanus = false;
+      log(p.name + " 抽了一根 🚬，回血 1 点（现在 " + fmtHp(p.hp) + "）"
+          + (wasFull ? "，血是满的，多的那点先叠在上限上面挂着" : ""), "item");
+    }else if(key === "beer"){
+      var shell = state.shells.shift();
+      log(p.name + " 灌下 🍺，退出一发：" + (shell === 1 ? "实弹" : "空包"), "item");
+      state.peek = null;
+      if(state.shells.length === 0) ensureAmmo();
+    }else if(key === "cuff"){
+      if(other.cuffed){ log("对方已经被铐着了", "sys"); return; }
+      other.cuffed = true;
+      log(p.name + " 把 ⛓️ 手铐扣上，" + other.name + " 下回合跳过", "item");
+    }else if(key === "pill"){
+      /* 药丸是唯一例外：可自吃，也可喂对面 */
+      pillSlot = slot;
+      pillbox.classList.add("on");
+      return;
+    }else if(key === "mirror"){
+      p.mirror = true;
+      log(p.name + " 立起 🪞 镜子，下一发打在身上会被弹回去", "item");
+    }else if(key === "charm"){
+      p.charm = true;
+      log(p.name + " 握紧 📿 护身符，可以挡一次伤害", "item");
+    }else if(key === "adren"){
+      /* 使用即生效：直接偷对面一件，由自己挑 */
+      p.adrenHit = false;
+      p.items.splice(slot, 1);
+      if(!other.items.length){
+        log(p.name + " 扎下 💉 肾上腺素，可对面口袋是空的，白扎了", "item");
+        render();
+        return;
+      }
+      log(p.name + " 扎下 💉 肾上腺素，伸手去摸对面的口袋……", "item");
+      render();
+      openSteal(idx);
+      return;
+    }else if(key === "dice"){
+      if(Math.random() < 0.5){
+        var got = 0;
+        for(var k = 0; k < 2; k++){
+          if(p.items.length < 5){ p.items.push(pickItem()); got++; }
+        }
+        log(p.name + " 掷 🎲 骰子：胡了！得到 " + got + " 件道具", "item");
+      }else{
+        p.hp = Math.max(0, p.hp - 1);
+        log(p.name + " 掷 🎲 骰子：崩了，掉 1 点血（剩 " + p.hp + "）", "item");
+        if(p.hp <= 0){
+          p.items.splice(slot, 1);
+          render();
+          over(1 - idx);
+          return;
+        }
+      }
+    }else if(key === "wrench"){
+      if(state.shells.length < 2){ log("弹巢里只剩一发，🔧 没得换", "sys"); return; }
+      var last = state.shells.length - 1;
+      var tmp = state.shells[0];
+      state.shells[0] = state.shells[last];
+      state.shells[last] = tmp;
+      state.peek = null;
+      log(p.name + " 用 🔧 管钳把弹巢里第一发和最后一发对调了", "item");
+    }else if(key === "smokeG"){
+      state.fog = {both: true, left: 5};
+      state.peek = null;
+      log(p.name + " 砸开 💨 烟雾弹：整桌白烟，5 个回合里两位都看不见对方——只能看着枪", "item");
+    }else if(key === "tetanus"){
+      if(state.shells.length === 0) ensureAmmo();
+      state.shells[0] = 1;
+      state.peek = null;
+      state.tetanusNext = true;
+      log(p.name + " 换上一发 🦠 破伤风弹：这一发变成实弹，谁挨上谁染破伤风（每回合 -0.5 血，吃到回血才解）", "item");
+    }else if(key === "axe"){
+      var chop = 1 + (p.boost > 0 ? 1 : 0);
+      other.hp = Math.max(0, Math.round((other.hp - chop) * 10) / 10);
+      state.axeNext = true;
+      log(p.name + " 抡起 🪓 斧头劈向 " + other.name + "，强制 -" + chop + " 血（护符挡不住），这发实弹再补 +1", "item");
+      if(other.hp <= 0){ p.items.splice(slot, 1); render(); over(idx); return; }
+    }else if(key === "syringe"){
+      p.maxHp = (p.maxHp || state.maxHp) + 1;
+      p.hp = Math.min(p.maxHp, p.hp + 1);
+      log(p.name + " 扎下 🧬 强化注射器，血量上限 +1（现在 " + p.hp + " / " + p.maxHp + "）", "item");
+    }else if(key === "booster"){
+      p.boost = 10;
+      log(p.name + " 灌下 🧪 强化剂 X：10 个回合内道具伤害 +1、自己受伤 -1", "item");
+    }else if(ITEMS[key].candy){
+      eatCandy(idx, key, slot);
+      return;
+    }else if(key === "glove"){
+      other.hp = Math.min(other.hp, 0.5);
+      log(p.name + " 戴上 🧤 手套，六颗彩虹糖一起按下去：" + other.name + " 被压到 0.5 血", "item");
+      if(other.items.length){
+        var gi = Math.floor(Math.random() * other.items.length);
+        var grabbed = other.items.splice(gi, 1)[0];
+        if(p.items.length < 5) p.items.push(grabbed);
+        log("🧤 顺势抓走了 " + other.name + " 的 " + ITEMS[grabbed].i + " " + ITEMS[grabbed].n, "item");
+      }else{
+        log("🧤 手套一抓，对面口袋是空的", "sys");
+      }
+      if(other.hp <= 0){ p.items.splice(slot, 1); render(); over(idx); return; }
+    }else if(key === "borrow"){
+      openWheel(slot);
+      return;
+    }else if(key === "glucose"){
+      openGlucose(slot);
+      return;
+    }
+
+    p.items.splice(slot, 1);
+    render();
+  }
+
+  /* ========== 彩虹糖 ========== */
+  function eatCandy(idx, key, slot){
+    var p = state.players[idx], other = state.players[1 - idx];
+    p.items.splice(slot, 1);
+    p.candies = (p.candies || 0) + 1;
+    log(p.name + " 吃了一颗 " + ITEMS[key].i + " " + ITEMS[key].n + "（彩虹糖 " + p.candies + "/6）", "item");
+
+    if(key === "cStraw"){
+      p.dmgBuff = (p.dmgBuff || 0) + 1;
+      log("🍓 下一发实弹伤害 +" + p.dmgBuff, "item");
+    }else if(key === "cOrg"){
+      p.hp = Math.min(p.maxHp || state.maxHp, Math.round((p.hp + 1) * 10) / 10);
+      p.tetanus = false;
+      log("🍊 血量 +1（现在 " + p.hp + "）", "item");
+    }else if(key === "cLeek"){
+      var hist = p.hpHist || [];
+      if(hist.length >= 2){
+        p.hp = Math.max(0.5, Math.min(p.maxHp || state.maxHp, hist[hist.length - 2]));
+        log("🥬 韭菜味回魂：血量拉回两回合前的 " + p.hp, "item");
+      }else{
+        p.hp = Math.min(p.maxHp || state.maxHp, Math.round((p.hp + 1) * 10) / 10);
+        log("🥬 旧账不够翻，先回 1 血（现在 " + p.hp + "）", "item");
+      }
+    }else if(key === "cBlue"){
+      var add = [];
+      for(var i = 0; i < 4; i++) add.push(Math.random() < 0.5 ? 1 : 0);
+      state.shells = state.shells.concat(add);
+      for(var j = state.shells.length - 1; j > 0; j--){
+        var k = Math.floor(Math.random() * (j + 1));
+        var t = state.shells[j]; state.shells[j] = state.shells[k]; state.shells[k] = t;
+      }
+      state.peek = null;
+      log("🫐 弹巢里又塞进 4 发，重新洗过", "item");
+    }else if(key === "cBan"){
+      if(Math.random() < 0.1){
+        state.qLeft = 5;
+        qLeftEl.textContent = "5";
+        qbox.classList.add("on");
+        qAns.textContent = "挑一个问吧";
+        log("🍌 香蕉味爆了！获得提问权：5 个是/否问题（含“你是炸批吗”）", "item");
+      }else{
+        log("🍌 就是一颗普通香蕉糖，什么也没发生", "item");
+      }
+    }else if(key === "cGrape"){
+      if(state.shells.length === 0) ensureAmmo();
+      state.peek = [state.shells[0]];
+      log("🍇 葡萄糖让你看清了这一发：" + (state.shells[0] === 1 ? "实弹" : "空包"), "item");
+    }
+
+    if(p.candies >= 6){
+      p.candies = 0;
+      other.hp = Math.min(other.hp, 0.5);
+      log("🌈 六颗彩虹糖集齐！" + other.name + " 被直接压到 0.5 血，当场腿软", "item");
+      syncCounts();
+      render();
+      if(other.hp <= 0){ over(idx); return; }
+      return;
+    }
+    syncCounts();
+    render();
+  }
+
+  /* ========== 药丸给谁吃 ========== */
+  function resolvePill(targetIdx){
+    pillbox.classList.remove("on");
+    var slot = pillSlot;
+    pillSlot = -1;
+    if(slot < 0 || state.over) return;
+    var giver = state.players[state.turn];
+    if(!giver.items[slot]) { render(); return; }
+    var taker = state.players[targetIdx];
+    giver.items.splice(slot, 1);
+    var who = (targetIdx === state.turn) ? (giver.name + " 把药丸吞了") : (giver.name + " 把药丸塞进了 " + taker.name + " 嘴里");
+    if(Math.random() < 0.5){
+      taker.hp = Math.min(taker.maxHp || state.maxHp, Math.round((taker.hp + 1) * 10) / 10);
+      taker.tetanus = false;
+      log(who + "：回血 1 点（现在 " + taker.hp + "）", "item");
+    }else{
+      taker.hp = Math.max(0, Math.round((taker.hp - 1) * 10) / 10);
+      log(who + "：这药有问题，掉血 1 点（剩 " + taker.hp + "）", "item");
+      if(taker.hp <= 0){ render(); over(1 - targetIdx); return; }
+    }
+    render();
+  }
+
+  /* ========== 提问权 ========== */
+  function askQuestion(kind){
+    if(state.qLeft <= 0) return;
+    state.qLeft -= 1;
+    qLeftEl.textContent = String(state.qLeft);
+    var s = state.shells || [];
+    if(kind === "live"){
+      var hasLive = s.slice(0, 3).indexOf(1) >= 0;
+      qAns.innerHTML = "前三发里有实弹吗？<br><b>" + (hasLive ? "是" : "不是") + "</b>";
+    }else if(kind === "blank"){
+      var hasBlank = s.slice(0, 3).indexOf(0) >= 0;
+      qAns.innerHTML = "前三发里有空包吗？<br><b>" + (hasBlank ? "是" : "不是") + "</b>";
+    }else{
+      qAns.innerHTML = "你是炸批吗？<br><b style='color:#ff8f8f'>是。</b><br><span style='font-size:11.5px;opacity:.7'>庄家答得毫不犹豫</span>";
+    }
+  }
+
+  /* ========== 借寿转盘 ========== */
+  var wheelSlot = -1, wheelBusy = false;
+
+  function openWheel(slot){
+    wheelSlot = slot;
+    wheelBusy = false;
+    wheelDial.classList.remove("spin");
+    wheelRes.textContent = "按下开始，命运自己转";
+    wheelbox.classList.add("on");
+  }
+
+  function spinWheel(){
+    if(wheelBusy || wheelSlot < 0) return;
+    wheelBusy = true;
+    var pool = ["借 1 滴", "借 2 滴", "借 3 滴", "反赔 1 滴"];
+    var n = 0;
+    wheelDial.classList.add("spin");
+    var t = setInterval(function(){
+      wheelRes.textContent = pool[Math.floor(Math.random() * pool.length)];
+      if(++n < 15) return;
+      clearInterval(t);
+      wheelDial.classList.remove("spin");
+      finishBorrow();
+    }, 90);
+  }
+
+  function finishBorrow(){
+    var slot = wheelSlot;
+    wheelSlot = -1;
+    wheelBusy = false;
+    var idx = state.turn, p = state.players[idx], other = state.players[1 - idx];
+    if(slot < 0 || !p.items[slot]){ wheelbox.classList.remove("on"); render(); return; }
+    p.items.splice(slot, 1);
+
+    var roll = Math.random();
+    if(roll < 0.6){
+      var amt = roll < 0.2 ? 1 : (roll < 0.42 ? 2 : 3);
+      amt = Math.min(amt, Math.max(0, Math.round(other.hp * 10) / 10));
+      if(amt <= 0){
+        wheelRes.textContent = "对面已经没命可借";
+        log("⏳ 转盘停在借 3 滴，可 " + other.name + " 一滴都挤不出来", "item");
+        render();
+        return;
+      }
+      other.hp = Math.max(0, Math.round((other.hp - amt) * 10) / 10);
+      /* 借来的命可以超过上限，这才叫借寿 */
+      p.hp = Math.round((p.hp + amt) * 10) / 10;
+      wheelRes.textContent = "借到 " + amt + " 滴";
+      log("⏳ " + p.name + " 借寿成功：从 " + other.name + " 借来 " + amt + " 滴血（自己 " + p.hp + "，对面 " + other.hp + "）", "item");
+      if(other.hp <= 0){ wheelbox.classList.remove("on"); render(); over(idx); return; }
+    }else{
+      p.hp = Math.max(0, Math.round((p.hp - 1) * 10) / 10);
+      wheelRes.textContent = "反赔 1 滴";
+      log("⏳ 转盘翻脸：" + p.name + " 没借到，反赔 1 滴（剩 " + p.hp + "）", "item");
+      if(p.hp <= 0){ wheelbox.classList.remove("on"); render(); over(1 - idx); return; }
+    }
+    render();
+  }
+
+  /* ========== 葡萄糖 · 3 秒命令 ========== */
+  var glucoSlot = -1, glucoTimer = null, glucoLeft = 0;
+
+  function openGlucose(slot){
+    glucoSlot = slot;
+    glucoLeft = 3;
+    glucoT.textContent = "3";
+    glucoBar.style.transition = "none";
+    glucoBar.style.width = "100%";
+    void glucoBar.offsetWidth;
+    glucoBar.style.transition = "width 3s linear";
+    glucoBar.style.width = "0%";
+    glucoRes.textContent = "…… 快下令";
+    glucosebox.classList.add("on");
+    clearInterval(glucoTimer);
+    glucoTimer = setInterval(function(){
+      glucoLeft -= 1;
+      glucoT.textContent = String(Math.max(0, glucoLeft));
+      if(glucoLeft > 0) return;
+      clearInterval(glucoTimer);
+      expireGlucose();
+    }, 1000);
+  }
+
+  function expireGlucose(){
+    var slot = glucoSlot;
+    glucoSlot = -1;
+    glucoRes.textContent = "时间到，命令作废";
+    var p = state.players[state.turn];
+    if(slot >= 0 && p.items[slot]){
+      p.items.splice(slot, 1);
+      log("🍬 葡萄糖过期：" + p.name + " 犹豫了 3 秒，糖化了，机会没了", "item");
+      render();
+    }
+    setTimeout(function(){ glucosebox.classList.remove("on"); }, 600);
+  }
+
+  function runCommand(cmd){
+    if(glucoSlot < 0) return;
+    clearInterval(glucoTimer);
+    var idx = state.turn, p = state.players[idx], other = state.players[1 - idx];
+    var slot = glucoSlot;
+    glucoSlot = -1;
+    if(p.items[slot]) p.items.splice(slot, 1);
+
+    if(cmd === "self"){
+      if(state.shells.length === 0) ensureAmmo();
+      var shell = state.shells.shift();
+      state.peek = null;
+      log("🍬 命令生效：" + other.name + " 被逼把枪口对准自己", "item");
+      if(shell === 1){
+        glucoRes.textContent = "他照做了，枪响了";
+        var blocked = dealDamage(1 - idx, 1);
+        if(!blocked) log("💥 实弹！" + other.name + " 自己崩了一下，剩 " + other.hp + " 血", "live");
+        if(state.shells.length === 0) ensureAmmo();
+        if(other.hp <= 0){ render(); over(idx); return; }
+      }else{
+        glucoRes.textContent = "他照做了……空响";
+        log("🔇 空包 —— 他捡回一条命", "sys");
+        if(state.shells.length === 0) ensureAmmo();
+      }
+    }else{
+      if(other.items.length){
+        var gi = Math.floor(Math.random() * other.items.length);
+        var got = other.items.splice(gi, 1)[0];
+        if(p.items.length < 5) p.items.push(got);
+        glucoRes.textContent = "他乖乖交出了一件";
+        log("🍬 命令生效：" + other.name + " 把 " + ITEMS[got].i + " " + ITEMS[got].n + " 交给了 " + p.name, "item");
+      }else{
+        glucoRes.textContent = "他口袋是空的，命令白费";
+        log("🍬 命令生效，可惜对面口袋空空", "sys");
+      }
+    }
+    render();
+    setTimeout(function(){ glucosebox.classList.remove("on"); }, 500);
+  }
+
+  /* ========== 商店 ========== */
+  function buyItem(idx, btn){
+    if(RR.on && !RR.remote){
+      if(idx !== RR.myIdx || state.turn !== RR.myIdx) return;
+      if(!RR.host){ RR.send("buy", "item"); return; }
+    }
+    var p = state.players[idx];
+    if(state.over || state.animating || idx !== state.turn) return;
+    if(p.coins < 30 || p.items.length >= 5) return;
+    p.coins -= 30;
+    var key = pickItem();
+    p.items.push(key);
+    log(p.name + " 花 30 枚金币，从庄家手里换来 " + ITEMS[key].i + " " + ITEMS[key].n, "item");
+    render();
+  }
+
+  function buyGacha(idx){
+    if(RR.on && !RR.remote){
+      if(idx !== RR.myIdx || state.turn !== RR.myIdx) return;
+      if(!RR.host){ RR.send("buy", "gacha"); return; }
+    }
+    var p = state.players[idx];
+    if(state.over || state.animating || idx !== state.turn) return;
+    if(p.coins < 50 || p.items.length >= 5) return;
+    p.coins -= 50;
+    state.animating = true;
+    render();
+    log("🎡 " + p.name + " 花 50 枚金币，扳了一下庄家的转盘……", "sys");
+    setTimeout(function(){
+      var roll = Math.random();
+      var rar = roll < 0.08 ? "epic" : (roll < 0.40 ? "rare" : "common");
+      var pool = KEYS.filter(function(k){ return ITEMS[k].r === rar && !ITEMS[k].candy && k !== "glove"; });
+      var key = pool[Math.floor(Math.random() * pool.length)] || "smoke";
+      if(p.items.length < 5) p.items.push(key);
+      log("🎡 转盘停在 " + (rar === "epic" ? "珍稀" : rar === "rare" ? "稀有" : "普通") + "档：" + ITEMS[key].i + " " + ITEMS[key].n, "item");
+      state.animating = false;
+      render();
+    }, 900);
+  }
+
+  function buyHeal(idx){
+    if(RR.on && !RR.remote){
+      if(idx !== RR.myIdx || state.turn !== RR.myIdx) return;
+      if(!RR.host){ RR.send("buy", "heal"); return; }
+    }
+    var p = state.players[idx];
+    if(state.over || state.animating || idx !== state.turn) return;
+    if(p.coins < 20 || p.hp >= (p.maxHp || state.maxHp)) return;
+    p.coins -= 20;
+    p.hp += 1;
+    p.tetanus = false;
+    log(p.name + " 花 20 枚金币，换了一口热气，回血 1 点（现在 " + p.hp + "）", "item");
+    render();
+  }
+
+  /* ========== 场内商店：金币换道具，品质由低到高分 8 / 15 / 30 / 50 ========== */
+  var SHOP_TIERS = [
+    {t:"普通", c:"common", p:8,  k:["mag","saw","smoke","beer","axe","pill"]},
+    {t:"稀有", c:"rare",   p:15, k:["crystal","cuff","charm","dice","wrench","syringe","smokeG"]},
+    {t:"珍稀", c:"epic",   p:30, k:["cStraw","cOrg","cLeek","cBlue","cBan","cGrape","glucose"]},
+    {t:"传说", c:"legend", p:50, k:["mirror","adren","tetanus","booster","glove","borrow"]}
+  ];
+  var shopIdx = 0;
+
+  function priceOf(key){
+    for(var i = 0; i < SHOP_TIERS.length; i++){
+      if(SHOP_TIERS[i].k.indexOf(key) >= 0) return SHOP_TIERS[i].p;
+    }
+    return 15;
+  }
+  function tierOf(key){
+    for(var i = 0; i < SHOP_TIERS.length; i++){
+      if(SHOP_TIERS[i].k.indexOf(key) >= 0) return SHOP_TIERS[i];
+    }
+    return SHOP_TIERS[1];
+  }
+
+  function openShop(idx){
+    if(state.over){ log("这局已经结束了，柜台收摊了", "sys"); return; }
+    if(idx !== state.turn || state.animating){ log("还没轮到他掏钱", "sys"); return; }
+    shopIdx = idx;
+    renderShopList();
+    $("shopMod").classList.add("on");
+  }
+
+  function renderShopList(){
+    var p = state.players[shopIdx], box = $("shopList"), html = "";
+    if(!p) return;
+    SHOP_TIERS.forEach(function(tier){
+      html += '<div class="tierhead t-' + tier.c + '"><b>' + tier.t + '</b><i>' + tier.p + '🪙</i></div>';
+      tier.k.forEach(function(key){
+        var d = ITEMS[key];
+        if(!d || d.candy && false) return;
+        html += '<button class="shoprow t-' + tier.c + '" data-k="' + key + '">'
+             +    '<span class="si">' + d.i + '</span>'
+             +    '<span class="sn">' + d.n + '</span>'
+             +    '<span class="sd">' + d.d + '</span>'
+             +    '<span class="sp">' + tier.p + '🪙</span>'
+             +  '</button>';
+      });
+    });
+    box.innerHTML = html;
+    var rows = box.querySelectorAll(".shoprow");
+    for(var i = 0; i < rows.length; i++){
+      rows[i].addEventListener("click", function(){ buyShop(this.getAttribute("data-k")); });
+    }
+    $("shopSub").textContent = p.name + " 的钱袋：🪙 " + p.coins + " · 越贵越狠（8 / 15 / 30 / 50 🪙）";
+    if($("shopGacha")) $("shopGacha").disabled = p.coins < 50;
+    if($("shopHeal")) $("shopHeal").disabled = p.coins < 20 || p.hp >= (p.maxHp || state.maxHp);
+  }
+
+  function buyShop(key){
+    var p = state.players[shopIdx], d = ITEMS[key];
+    if(!p || !d) return;
+    if(state.over || state.animating) return;
+    var pr = priceOf(key);
+    if(p.coins < pr){ log("金币不够，庄家不赊账", "sys"); return; }
+    p.coins -= pr;
+    p.items.push(key);
+    log(p.name + " 花 " + pr + " 枚金币，买下 " + d.i + " " + d.n + "（剩 " + p.coins + "）", "item");
+    render();
+    renderShopList();
+  }
+
+  /* ========== 箱子：开局自带，无限格 ========== */
+  var boxIdx = 0;
+
+  /* ========== 肾上腺素：使用即偷，自己挑 ========== */
+  var stealIdx = 0;
+
+  function openSteal(idx){
+    stealIdx = idx;
+    renderSteal();
+    $("stealMod").classList.add("on");
+  }
+
+  function renderSteal(){
+    var me = state.players[stealIdx], op = state.players[1 - stealIdx];
+    var box = $("stealList"), h = "";
+    if(!op || !op.items.length){
+      box.innerHTML = '<div class="boxempty">对面口袋空了</div>';
+    }else{
+      var cnt = {}, ord = [];
+      op.items.forEach(function(k){ if(cnt[k] === undefined){ cnt[k] = 0; ord.push(k); } cnt[k]++; });
+      ord.forEach(function(key){
+        var d = ITEMS[key];
+        h += '<button class="shoprow t-' + d.r + '" data-k="' + key + '">'
+          +    '<span class="si">' + d.i + '</span>'
+          +    '<span class="sn">' + d.n + (cnt[key] > 1 ? ' ×' + cnt[key] : '') + '</span>'
+          +    '<span class="sd">' + d.d + '</span>'
+          +    '<span class="sp">拿走</span>'
+          +  '</button>';
+      });
+      box.innerHTML = h;
+      var rows = box.querySelectorAll(".shoprow");
+      for(var i = 0; i < rows.length; i++){
+        rows[i].addEventListener("click", function(){ takeSteal(this.getAttribute("data-k")); });
+      }
+    }
+    $("stealSub").textContent = "从 " + (op ? op.name : "对面") + " 口袋里挑一件，直接归 " + (me ? me.name : "你");
+  }
+
+  function takeSteal(key){
+    var me = state.players[stealIdx], op = state.players[1 - stealIdx];
+    var at = op.items.indexOf(key);
+    if(at < 0) return;
+    op.items.splice(at, 1);
+    me.items.push(key);
+    log("💉 " + me.name + " 从 " + op.name + " 口袋里摸走了 " + ITEMS[key].i + " " + ITEMS[key].n, "item");
+    $("stealMod").classList.remove("on");
+    render();
+  }
+
+  function openBox(idx){
+    boxIdx = idx;
+    if(!state.players[idx].box) state.players[idx].box = [];
+    renderBox();
+    $("boxMod").classList.add("on");
+  }
+
+  function renderBox(){
+    var p = state.players[boxIdx];
+    if(!p) return;
+    if(!p.box) p.box = [];
+    var a = $("boxPocket"), b = $("boxStore"), h = "";
+    if(!p.items.length){
+      a.innerHTML = '<div class="boxempty">口袋是空的</div>';
+    }else{
+      p.items.forEach(function(key, i){
+        var d = ITEMS[key];
+        h += '<button class="boxbtn" data-a="in" data-i="' + i + '">'
+           +   '<span>' + d.i + '</span><span>' + d.n + '</span><span class="bx out">存进箱子 ›</span></button>';
+      });
+      a.innerHTML = h;
+    }
+    var h2 = "";
+    if(!p.box.length){
+      b.innerHTML = '<div class="boxempty">箱子里还空着，能装无限件</div>';
+    }else{
+      var cnt = {}, ord = [];
+      p.box.forEach(function(k){ if(cnt[k] === undefined){ cnt[k] = 0; ord.push(k); } cnt[k]++; });
+      ord.forEach(function(key){
+        var d = ITEMS[key];
+        h2 += '<button class="boxbtn" data-a="out" data-k="' + key + '">'
+            +   '<span>' + d.i + '</span><span>' + d.n + (cnt[key] > 1 ? ' ×' + cnt[key] : '') + '</span>'
+            +   '<span class="bx">‹ 取出</span></button>';
+      });
+      b.innerHTML = h2;
+    }
+    $("boxCapA").textContent = p.items.length;
+    $("boxCapB").textContent = p.box.length;
+    $("boxSub").textContent = p.name + " 的箱子 · 无限格 · 放进去的东西不会被偷";
+    var bs = $("boxMod").querySelectorAll(".boxbtn");
+    for(var i = 0; i < bs.length; i++){
+      bs[i].addEventListener("click", function(){
+        var act = this.getAttribute("data-a"), pl = state.players[boxIdx];
+        if(act === "in"){
+          var slot = Number(this.getAttribute("data-i"));
+          if(!pl.items[slot]) return;
+          var k = pl.items.splice(slot, 1)[0];
+          pl.box.push(k);
+          log(pl.name + " 把 " + ITEMS[k].i + " " + ITEMS[k].n + " 塞进了箱子", "sys");
+        }else{
+          var key = this.getAttribute("data-k"), at = pl.box.indexOf(key);
+          if(at < 0) return;
+          pl.box.splice(at, 1);
+          pl.items.push(key);
+          log(pl.name + " 从箱子摸出 " + ITEMS[key].i + " " + ITEMS[key].n, "sys");
+        }
+        renderBox();
+        render();
+      });
+    }
+  }
+
+  /* ========== 结束 ========== */
+  function over(winnerIdx){
+    if(state.over) return;
+    state.over = true;
+    state.animating = false;
+    state.bet = null;
+
+    if(winnerIdx === -1){
+      $("overEmoji").textContent = "🤝";
+      $("overTitle").textContent = "这一桌平了";
+      $("overSub").textContent = "两边同时把枪放下。\n本局扣了 " + state.shots + " 次扳机，撑过 " + state.round + " 轮装填。";
+      points += 15;
+      log("🤝 平局，各得 15 积分", "sys");
+      saveWallet();
+      renderWallet();
+      renderMall();
+      overEl.classList.add("on");
+      render();
+      return;
+    }
+
+    var w = state.players[winnerIdx], l = state.players[1 - winnerIdx];
+    $("overEmoji").textContent = winnerIdx === 0 ? "🏆" : "🩸";
+    $("overTitle").textContent = w.name + " 活下来了";
+    $("overSub").textContent = l.name + " 先一步见血。\n本局扣了 " + state.shots + " 次扳机，撑过 " + state.round + " 轮装填。";
+    points += 30;
+    saveWallet();
+    renderWallet();
+    renderMall();
+    overEl.classList.add("on");
+    log("🏁 " + w.name + " 赢下这一桌，积分 +30（现在 " + points + "）", "sys");
+    if(state.ai && winnerIdx === 1) taunt("win");
+    render();
+  }
+
+  /* ========== 开局 ========== */
+  function buildAvatarPickers(){
+    for(var p = 0; p < 2; p++){
+      var grid = $("avg" + p);
+      grid.innerHTML = "";
+      AVATARS.forEach(function(em){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = em;
+        if(cfg.avatars[p] === em) b.className = "on";
+        b.addEventListener("click", function(){
+          cfg.avatars[p] = em;
+          $("avPick" + p).textContent = em;
+          var sibs = grid.querySelectorAll("button");
+          for(var i = 0; i < sibs.length; i++) sibs[i].classList.remove("on");
+          b.classList.add("on");
+          saveCfg();
+        });
+        grid.appendChild(b);
+      });
+    }
+  }
+
+  function saveCfg(){
+    try{ localStorage.setItem("russian-roulette-cfg", JSON.stringify(cfg)); }catch(e){}
+  }
+  function loadCfg(){
+    try{
+      var raw = localStorage.getItem("russian-roulette-cfg");
+      if(raw){
+        var o = JSON.parse(raw);
+        if(o && Array.isArray(o.names) && Array.isArray(o.avatars)){
+          cfg.names = [String(o.names[0] || "玩家1").slice(0,10), String(o.names[1] || "玩家2").slice(0,10)];
+          cfg.avatars = [o.avatars[0] || "🕵️", o.avatars[1] || "🐺"];
+          var hpN = Math.floor(Number(o.hp));
+          cfg.hp = (hpN >= 1 && hpN <= 99) ? hpN : 3;
+          var cN = Math.floor(Number(o.coins));
+          cfg.coins = (cN >= 10 && cN <= 99999) ? cN : 100;
+          cfg.ai = o.ai ? 1 : 0;
+        }
+      }
+    }catch(e){}
+    $("sn0").value = cfg.names[0];
+    $("sn1").value = cfg.names[1];
+    $("avPick0").textContent = cfg.avatars[0];
+    $("avPick1").textContent = cfg.avatars[1];
+    $("hpIn").value = String(cfg.hp);
+    $("coinIn").value = String(cfg.coins);
+    var hpBtns = document.querySelectorAll(".hpb");
+    for(var i = 0; i < hpBtns.length; i++){
+      hpBtns[i].classList.toggle("on", Number(hpBtns[i].getAttribute("data-hp")) === cfg.hp);
+    }
+    var ab = document.querySelectorAll(".aib");
+    for(var a = 0; a < ab.length; a++){
+      ab[a].classList.toggle("on", Number(ab[a].getAttribute("data-ai")) === (cfg.ai ? 1 : 0));
+    }
+  }
+
+  function openSetup(){
+    var n0 = state.players[0] ? state.players[0].name : cfg.names[0];
+    var n1 = state.players[1] ? state.players[1].name : cfg.names[1];
+    cfg.names = [n0, n1];
+    if(state.players[0]) cfg.avatars = [state.players[0].avatar, state.players[1].avatar];
+    $("sn0").value = n0;
+    $("sn1").value = n1;
+    $("avPick0").textContent = cfg.avatars[0];
+    $("avPick1").textContent = cfg.avatars[1];
+    $("hpIn").value = String(cfg.hp);
+    $("coinIn").value = String(cfg.coins);
+    buildAvatarPickers();
+    renderWallet();
+    renderMall();
+    saveCfg();
+    overEl.classList.remove("on");
+    setupEl.classList.add("on");
+  }
+
+  function newGame(){
+    if(RR.on && !RR.host) return;          /* 联机客机不本地开局，等主机把对局发过来 */
+    /* 本地双人必须先双方登录 */
+    if(!RR.on && !state.ai && !(logged[0] && logged[1])){ showEntry(); return; }
+    cfg.names = [($("sn0").value.trim() || "玩家1").slice(0,10), ($("sn1").value.trim() || "玩家2").slice(0,10)];
+    var hpN = Math.floor(Number($("hpIn").value));
+    if(!(hpN >= 1)) hpN = 1;
+    if(hpN > 99) hpN = 99;
+    var cN = Math.floor(Number($("coinIn").value));
+    if(!(cN >= 10)) cN = 10;
+    if(cN > 99999) cN = 99999;
+    cfg.hp = hpN;
+    cfg.coins = cN;
+    $("hpIn").value = String(hpN);
+    $("coinIn").value = String(cN);
+    saveCfg();
+    state.maxHp = cfg.hp;
+    var aiBtn = document.querySelector(".aib.on");
+    cfg.ai = RR.on ? 0 : (aiBtn ? Number(aiBtn.getAttribute("data-ai")) : 0);   /* 联机时不能用 AI 顶人 */
+    state.ai = cfg.ai;
+    saveCfg();
+    var evRaw = document.querySelector(".evb.on") ? document.querySelector(".evb.on").getAttribute("data-ev") : "0";
+    var evLv = (evRaw === "mix") ? "mix" : Number(evRaw);
+    var agreed = $("ag0").checked && $("ag1").checked;
+    state.eventLv = (evLv && agreed) ? evLv : 0;
+    var carried = carry.slice(0, 3);
+    state.players = [
+      {name:cfg.names[0], avatar:cfg.avatars[0], hp:cfg.hp, maxHp:cfg.hp, coins:cfg.coins,
+       role:(logged[0] && logged[0].role) || "player",
+       candies:0, dmgBuff:0, boost:0, tetanus:false, adrenHit:false, hpHist:[],
+       dodge:0, noDmg:0,
+       items:[pickItem(), pickItem()].concat(carried), box:[], cuffed:false, mirror:false, charm:false, adren:false},
+      {name:cfg.names[1], avatar:cfg.avatars[1], hp:cfg.hp, maxHp:cfg.hp, coins:cfg.coins,
+       role:(logged[1] && logged[1].role) || "player",
+       candies:0, dmgBuff:0, boost:0, tetanus:false, adrenHit:false, hpHist:[],
+       dodge:0, noDmg:0,
+       items:[pickItem(), pickItem()].concat(carried), box:[], cuffed:false, mirror:false, charm:false, adren:false}
+    ];
+    state.fog = null;
+    state.qLeft = 0;
+    state.axeNext = false;
+    state.tetanusNext = false;
+    state.turns = 0;
+    state.god = 0;
+    state.water = 0;
+    state.doubleDmg = 0;
+    state.lastEvent = "";
+    wheelSlot = -1;
+    wheelBusy = false;
+    glucoSlot = -1;
+    clearInterval(glucoTimer);
+    wheelbox.classList.remove("on");
+    glucosebox.classList.remove("on");
+    state.turn = 0;
+    state.animating = false;
+    state.over = false;
+    state.shots = 0;
+    state.round = 1;
+    state.started = true;
+    state.saw = false;
+    state.peek = null;
+    state.bet = null;
+    setupEl.classList.remove("on");
+    overEl.classList.remove("on");
+    logEl.innerHTML = "";
+    cylinder.style.transform = "rotate(0deg)";
+    for(var ci = 0; ci < 6; ci++){
+      var chs = cylinder.querySelectorAll(".chamber");
+      if(chs[ci]) chs[ci].classList.remove("fired", "hot");
+    }
+    spinCylinder(0);
+    var arr0 = buildAmmo(6);
+    render();
+    playReloadCine({arr: arr0, title: "庄家装填 · 第 1 轮", blocking: true, onDone: function(){
+      loadGun(true, arr0);
+      log("庄家：" + cfg.names[0] + " 先手。押注猜不准也没关系，反正命是你的。", "sys");
+      render();
+    }});
+  }
+
+  /* ========== 事件 ========== */
+  selfBtn.addEventListener("click", function(){ shoot("self"); });
+  oppBtn.addEventListener("click", function(){ shoot("opp"); });
+  betLive.addEventListener("click", function(){ placeBet("live"); });
+  betBlank.addEventListener("click", function(){ placeBet("blank"); });
+
+  /* 药丸：选自己还是对面 */
+  $("pillSelf").addEventListener("click", function(){ resolvePill(state.turn); });
+  $("pillOpp").addEventListener("click", function(){ resolvePill(1 - state.turn); });
+  pillbox.addEventListener("click", function(ev){
+    if(ev.target === pillbox){ pillbox.classList.remove("on"); pillSlot = -1; }
+  });
+
+  /* 提问权 */
+  qBtnLive.addEventListener("click", function(){ askQuestion("live"); });
+  qBtnBlank.addEventListener("click", function(){ askQuestion("blank"); });
+  qBtnTaunt.addEventListener("click", function(){ askQuestion("taunt"); });
+  $("qClose").addEventListener("click", function(){ qbox.classList.remove("on"); });
+  qbox.addEventListener("click", function(ev){ if(ev.target === qbox) qbox.classList.remove("on"); });
+
+  /* 借寿转盘 */
+  wheelSpin.addEventListener("click", spinWheel);
+  wheelbox.addEventListener("click", function(ev){
+    if(ev.target === wheelbox && !wheelBusy){ wheelbox.classList.remove("on"); wheelSlot = -1; }
+  });
+
+  /* 葡萄糖命令 */
+  var cmdBtns = glucosebox.querySelectorAll("[data-cmd]");
+  for(var c = 0; c < cmdBtns.length; c++){
+    cmdBtns[c].addEventListener("click", function(){
+      runCommand(this.getAttribute("data-cmd"));
+    });
+  }
+
+  var shopBtns = document.querySelectorAll(".shop button");
+  for(var s = 0; s < shopBtns.length; s++){
+    shopBtns[s].addEventListener("click", function(){
+      var p = Number(this.getAttribute("data-p"));
+      if(this.classList.contains("shopopen")) openShop(p);
+      else if(this.classList.contains("buy-item")) buyItem(p);
+      else if(this.classList.contains("buy-gacha")) buyGacha(p);
+      else buyHeal(p);
+    });
+  }
+
+  $("shopClose").addEventListener("click", function(){ $("shopMod").classList.remove("on"); });
+  $("shopMod").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("on"); });
+  $("shopGacha").addEventListener("click", function(){ buyGacha(shopIdx); renderShopList(); });
+  $("shopHeal").addEventListener("click", function(){ buyHeal(shopIdx); renderShopList(); });
+  $("boxClose").addEventListener("click", function(){ $("boxMod").classList.remove("on"); });
+  $("boxMod").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("on"); });
+  $("stealClose").addEventListener("click", function(){ $("stealMod").classList.remove("on"); });
+  $("stealMod").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("on"); });
+
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊 音效" : "🔇 静音";
+  });
+
+  /* 全屏 + 锁横屏（手机上点一下，动态栏自己藏起来） */
+  function rrLockLandscape(){
+    try {
+      if(screen.orientation && screen.orientation.lock) {
+        var p = screen.orientation.lock("landscape");
+        if(p && p.catch) p.catch(function(){});
+      }
+    } catch(e){}
+  }
+  $("fsBtn").addEventListener("click", function(){
+    var el = document.documentElement;
+    var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if(!fsEl){
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if(!req){ this.textContent = "⛶ 浏览器不支持"; return; }
+      var p = req.call(el, { navigationUI: "hide" });
+      if(p && p.then) p.then(rrLockLandscape).catch(function(){});
+      else { rrLockLandscape(); setTimeout(rrLockLandscape, 120); }
+    }else{
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if(ex) ex.call(document);
+    }
+  });
+  document.addEventListener("fullscreenchange", function(){
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    $("fsBtn").textContent = on ? "⛶ 退出全屏" : "⛶ 全屏";
+    setTimeout(function(){ try { render(); } catch(e){} }, 60);   /* 尺寸变了重排一次 */
+  });
+  $("rulesBtn").addEventListener("click", function(){ rulesEl.classList.add("on"); });
+  if($("rosterBtn")){
+    $("rosterBtn").addEventListener("click", function(){
+      buildRoster();
+      $("rosterMod").classList.add("on");
+    });
+    $("rosterMod").addEventListener("click", function(ev){
+      if(ev.target === $("rosterMod")) $("rosterMod").classList.remove("on");
+    });
+  }
+  $("rulesClose").addEventListener("click", function(){ rulesEl.classList.remove("on"); });
+  rulesEl.addEventListener("click", function(ev){ if(ev.target === rulesEl) rulesEl.classList.remove("on"); });
+
+  $("newBtn").addEventListener("click", function(){
+    if(!logged[0]){ showEntry(); return; }
+    openSetup();
+  });
+  $("startBtn").addEventListener("click", function(){
+    /* 每局开始先来一段入场演出，再发牌 */
+    var aiOn = document.querySelector(".aib.on");
+    var isAI = !!(aiOn && Number(aiOn.getAttribute("data-ai")) === 1);
+    var list = [
+      {name: $("sn0").value.trim() || "玩家1", role:(logged[0] && logged[0].role) || "player"},
+      {name: $("sn1").value.trim() || "玩家2", role: isAI ? "player" : ((logged[1] && logged[1].role) || "player")}
+    ];
+    setupEl.classList.remove("on");
+    playIntro(list, isAI, function(){ newGame(); }, 1900);
+  });
+  $("againBtn").addEventListener("click", newGame);
+
+  var hpBtns = document.querySelectorAll(".hpb");
+  for(var h = 0; h < hpBtns.length; h++){
+    hpBtns[h].addEventListener("click", function(){
+      cfg.hp = Number(this.getAttribute("data-hp"));
+      $("hpIn").value = String(cfg.hp);
+      for(var i = 0; i < hpBtns.length; i++) hpBtns[i].classList.remove("on");
+      this.classList.add("on");
+      saveCfg();
+    });
+  }
+
+  /* 血量 / 金币自定义：输入即同步到配置，开局时再取一次 */
+  $("hpIn").addEventListener("input", function(){
+    var n = Math.floor(Number(this.value));
+    if(n >= 1 && n <= 99){
+      cfg.hp = n;
+      for(var i = 0; i < hpBtns.length; i++) hpBtns[i].classList.toggle("on", Number(hpBtns[i].getAttribute("data-hp")) === n);
+      saveCfg();
+    }
+  });
+  $("hpIn").addEventListener("blur", function(){
+    var n = Math.floor(Number(this.value));
+    if(!(n >= 1)) n = 1;
+    if(n > 99) n = 99;
+    this.value = String(n);
+    cfg.hp = n;
+    saveCfg();
+  });
+  $("coinIn").addEventListener("blur", function(){
+    var n = Math.floor(Number(this.value));
+    if(!(n >= 10)) n = 10;
+    if(n > 99999) n = 99999;
+    this.value = String(n);
+    cfg.coins = n;
+    saveCfg();
+  });
+  betAmt.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ this.blur(); }
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if(!state.started || state.over || setupEl.classList.contains("on")) return;
+    var tg = ev.target;
+    if(tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA")) return;   /* 输入金额时不触发开枪 */
+    if(ev.key === "1") shoot("self");
+    else if(ev.key === "2") shoot("opp");
+  });
+
+  /* 对手：本地双人 / AI */
+  var aiBtns = document.querySelectorAll(".aib");
+  for(var ab = 0; ab < aiBtns.length; ab++){
+    aiBtns[ab].addEventListener("click", function(){
+      for(var i = 0; i < aiBtns.length; i++) aiBtns[i].classList.remove("on");
+      this.classList.add("on");
+      cfg.ai = Number(this.getAttribute("data-ai"));
+      saveCfg();
+    });
+  }
+  aiBtns[cfg.ai ? 1 : 0].classList.add("on");
+
+  /* 事件等级 + 双方同意 */
+  var evBtns = document.querySelectorAll(".evb");
+  for(var e = 0; e < evBtns.length; e++){
+    evBtns[e].addEventListener("click", function(){
+      for(var i = 0; i < evBtns.length; i++) evBtns[i].classList.remove("on");
+      this.classList.add("on");
+      $("agState").textContent = (this.getAttribute("data-ev") !== "0") ? "开事件要先两边都勾同意" : "事件已关闭";
+    });
+  }
+  evBtns[0].classList.add("on");
+  /* 默认把事件开到 1 级，两边同意先勾好，想关就点「关」 */
+  var defaultEv = document.querySelector('.evb[data-ev="mix"]');
+  if(defaultEv){
+    for(var d0 = 0; d0 < evBtns.length; d0++) evBtns[d0].classList.remove("on");
+    defaultEv.classList.add("on");
+  }
+  $("ag0").checked = true;
+  $("ag1").checked = true;
+  $("agState").textContent = "两边都同意了，每 5 回合抽一个事件（50/30/20）";
+  $("ag0").addEventListener("change", function(){ $("agState").textContent = ($("ag0").checked && $("ag1").checked) ? "两边都同意了，开局就开事件" : "开事件要先两边都勾同意"; });
+  $("ag1").addEventListener("change", function(){ $("agState").textContent = ($("ag0").checked && $("ag1").checked) ? "两边都同意了，开局就开事件" : "开事件要先两边都勾同意"; });
+
+  /* 积分商城 */
+  $("mallBtn").addEventListener("click", function(){ renderWallet(); renderMall(); $("mall").classList.add("on"); });
+  $("mallClose").addEventListener("click", function(){ $("mall").classList.remove("on"); });
+  $("mall").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("on"); });
+
+  /* ================= 联机对战：两台设备同房间，主机算账、客机只发意图 ================= */
+  var RR = {
+    on: false, host: false, seat: "", myIdx: 0, room: "", pid: "", name: "",
+    remote: false, casting: false, conn: false, busy: false, since: 0, timer: 0, lastKey: ""
+  };
+  var RR_API = (location.port && location.port !== "8790" && location.port !== "8731") ? "http://127.0.0.1:8790" : "";
+  RR.pid = localStorage.getItem("dy_lan_pid") || ("rr" + Math.random().toString(36).slice(2, 9));
+  try { localStorage.setItem("dy_lan_pid", RR.pid); } catch(e){}
+  RR.room = (localStorage.getItem("dy_room") || "DAXIN").toUpperCase();
+
+  function rrApi(path, body){
+    var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+    return fetch(RR_API + path, opt).then(function(r){ return r.json(); }).catch(function(){ return null; });
+  }
+  function rrAct(type, data){ return rrApi("/api/act", { room: RR.room, pid: RR.pid, type: type, data: data || {} }); }
+
+  /* 快照：只带纯数据，客机照着这个重画 */
+  function rrSnapshot(){
+    var lg = [];
+    for(var i = Math.max(0, logEl.children.length - 14); i < logEl.children.length; i++){
+      var c = logEl.children[i];
+      lg.push({ t: c.textContent, c: c.className });
+    }
+    return {
+      s: {
+        maxHp: state.maxHp, players: state.players, shells: state.shells, live: state.live, blank: state.blank,
+        turn: state.turn, saw: state.saw, peek: state.peek, bet: state.bet, animating: false, over: state.over,
+        shots: state.shots, round: state.round, started: state.started, fog: state.fog, qLeft: state.qLeft,
+        axeNext: state.axeNext, turns: state.turns, god: state.god, water: state.water,
+        doubleDmg: state.doubleDmg, eventLv: state.eventLv, lastEvent: state.lastEvent, ai: 0
+      },
+      cfg: { names: cfg.names, avatars: cfg.avatars, hp: cfg.hp, coins: cfg.coins, ai: 0 },
+      log: lg, hostSeat: RR.seat, hostName: RR.name
+    };
+  }
+
+  function rrSchedule(){
+    if(!RR.on || !RR.host || RR.casting) return;
+    clearTimeout(RR.timer);
+    var wait = state.animating ? 780 : 90;      /* 动画中间态先别发，等结算完再对齐 */
+    RR.timer = setTimeout(function(){
+      if(!RR.on || !RR.host) return;
+      if(state.animating){ rrSchedule(); return; }
+      var pk = rrSnapshot();
+      var key;
+      try { key = JSON.stringify(pk.s); } catch(e){ key = ""; }
+      if(key === RR.lastKey) return;
+      RR.lastKey = key;
+      rrAct("rr_state", pk);
+    }, wait);
+  }
+
+  function rrApply(pk){
+    if(!pk || !pk.s) return;
+    RR.casting = true;
+    var s = pk.s;
+    for(var k in s) if(Object.prototype.hasOwnProperty.call(state, k) || k === "doubleDmg") state[k] = s[k];
+    state.ai = 0; cfg.ai = 0;
+    if(pk.cfg && pk.cfg.names) { cfg.names = pk.cfg.names; cfg.avatars = pk.cfg.avatars || cfg.avatars; }
+    setupEl.classList.remove("on");
+    logEl.innerHTML = "";
+    (pk.log || []).forEach(function(it){
+      var d = document.createElement("div");
+      d.className = it.c || "";
+      d.textContent = it.t;
+      logEl.appendChild(d);
+    });
+    logEl.scrollTop = logEl.scrollHeight;
+    render();
+    RR.casting = false;
+  }
+
+  /* 客机 → 主机 */
+  RR.send = function(fn, arg){
+    if(!RR.on || RR.host) return;
+    rrAct("rr_intent", { seat: RR.seat, fn: fn, arg: arg, name: RR.name });
+  };
+
+  /* 主机收到客机意图 → 本地执行（算完自动广播） */
+  function rrIntent(d){
+    if(!RR.on || !RR.host || !d || d.seat === RR.seat) return;
+    RR.remote = true;
+    try {
+      if(d.fn === "shoot") shoot(d.arg);
+      else if(d.fn === "bet") placeBet(d.arg);
+      else if(d.fn === "buy"){
+        var me = 1 - RR.myIdx;
+        if(d.arg === "gacha") buyGacha(me);
+        else if(d.arg === "heal") buyHeal(me);
+        else buyItem(me);
+      }
+      else if(d.fn === "use") useItem(1 - RR.myIdx, Number(d.arg) || 0);
+    } catch(e){}
+    RR.remote = false;
+    rrSchedule();
+  }
+
+  /* 长轮询 */
+  function rrPoll(){
+    if(!RR.on || RR.busy) return;
+    RR.busy = true;
+    rrApi("/api/poll?room=" + encodeURIComponent(RR.room) + "&pid=" + RR.pid + "&since=" + RR.since)
+      .then(function(j){
+        RR.busy = false;
+        if(!j || !j.ok){ RR.conn = false; rrPaint(); setTimeout(rrPoll, 2200); return; }
+        RR.conn = true;
+        RR.since = j.seq || RR.since;
+        (j.events || []).forEach(function(e){
+          if(e.from === RR.pid) return;
+          if(e.type === "rr_state" && !RR.host) rrApply(e.data);
+          else if(e.type === "rr_intent") rrIntent(e.data || {});
+          else if(e.type === "rr_hello" && RR.host){ RR.lastKey = ""; rrSchedule(); }   /* 新客机进来：补一份完整对局过去 */
+        });
+        rrPaint();
+        setTimeout(rrPoll, 0);
+      });
+  }
+
+  function rrJoinRoom(){
+    return rrApi("/api/join", { room: RR.room, pid: RR.pid, name: RR.name, game: "俄罗斯轮盘" })
+      .then(function(j){ if(j && j.seq) RR.since = Math.max(RR.since, j.seq); return j; })
+      .catch(function(){});
+  }
+
+  /* 面板 */
+  var rrPanel = null, rrBtn = null;
+  function rrPaint(){
+    if(!rrBtn) return;
+    rrBtn.textContent = RR.on ? (RR.host ? "联机·主" : "联机·客") : "联机";
+    rrBtn.style.borderColor = RR.on ? "rgba(57,217,138,.7)" : "rgba(255,255,255,.14)";
+    if(!rrPanel) return;
+    var st = !RR.on ? "未联机" : (RR.conn ? "已连接" : "连接中…");
+    var txt = '房间 <b style="color:#ffd489">' + RR.room + '</b> · ' + st +
+      (RR.on ? ('<br>我坐 ' + (RR.seat === "A" ? "1 号位（左）" : "2 号位（右）") + '，' + (RR.host ? "本机算账" : "跟随主机")) : "");
+    var el = rrPanel.querySelector("#rrStat");
+    if(el) el.innerHTML = txt;
+  }
+
+  function rrOpenUI(){
+    if(rrPanel){ rrPanel.style.display = rrPanel.style.display === "flex" ? "none" : "flex"; rrPaint(); return; }
+    rrPanel = document.createElement("div");
+    rrPanel.id = "rrPanel";
+    rrPanel.style.cssText = "position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:2147482600;width:300px;max-width:92vw;" +
+      "display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:14px;background:rgba(16,10,10,.97);" +
+      "border:1px solid rgba(224,179,76,.45);color:#e8dfd6;font:12.5px/1.6 'Microsoft YaHei',sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.7)";
+    rrPanel.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+      '<b style="color:#ffd489;font-size:13.5px">俄罗斯轮盘 · 联机</b><span id="rrClose" style="cursor:pointer;color:#8d88a8">✕</span></div>' +
+      '<div id="rrStat" style="color:#b0a49a;font-size:11.5px"></div>' +
+      '<div style="display:flex;gap:6px"><input id="rrRoom" value="' + RR.room + '" maxlength="12" ' +
+      'style="flex:1;min-width:0;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eee;padding:0 8px;font-size:12px"></div>' +
+      '<div style="display:flex;gap:6px">' +
+      '<button id="rrSeatA" style="flex:1;height:30px;border-radius:8px;border:1px solid rgba(90,160,230,.5);background:rgba(90,160,230,.16);color:#cfe6ff;cursor:pointer;font-size:12px">我坐 1 号位</button>' +
+      '<button id="rrSeatB" style="flex:1;height:30px;border-radius:8px;border:1px solid rgba(230,120,90,.5);background:rgba(230,120,90,.16);color:#ffd9c8;cursor:pointer;font-size:12px">我坐 2 号位</button></div>' +
+      '<button id="rrStart" style="height:32px;border-radius:9px;border:none;background:linear-gradient(135deg,#e0b34c,#b57a1e);color:#2a1a05;font-weight:800;cursor:pointer;font-size:13px">开一局（本机当主机）</button>' +
+      '<button id="rrFollow" style="height:30px;border-radius:9px;border:1px solid rgba(126,240,216,.45);background:rgba(126,240,216,.1);color:#9ff5e0;cursor:pointer;font-size:12px">跟着主机看（客机）</button>' +
+      '<button id="rrOff" style="height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c8beb6;cursor:pointer;font-size:12px">断开联机</button>' +
+      '<div style="color:#7d746d;font-size:10.5px;line-height:1.5">开法：两台设备连同一个 Wi-Fi → 双击「启动联机.bat」→ 两边都打开本页 → 房间号填一样 → 一台点「开一局」当主机，另一台点「跟着主机看」。' +
+      '药丸 / 借寿 / 葡萄糖 三个要当场点选的道具联机中先禁用。</div>';
+    document.body.appendChild(rrPanel);
+    rrPanel.querySelector("#rrClose").onclick = function(){ rrPanel.style.display = "none"; };
+
+    rrPanel.querySelector("#rrSeatA").onclick = function(){ rrPickSeat("A"); };
+    rrPanel.querySelector("#rrSeatB").onclick = function(){ rrPickSeat("B"); };
+    rrPanel.querySelector("#rrStart").onclick = function(){
+      if(!RR.seat) { rrMsg("先选个座位"); return; }
+      RR.room = (rrPanel.querySelector("#rrRoom").value || "DAXIN").trim().toUpperCase();
+      try { localStorage.setItem("dy_room", RR.room); } catch(e){}
+      RR.host = true; RR.on = true; RR.name = cfg.names[RR.myIdx] || "主机";
+      rrJoinRoom().then(function(){
+        rrAct("rr_seat", { seat: RR.seat, name: RR.name, game: "俄罗斯轮盘" });
+        openSetup();
+        rrMsg("已连上房间 " + RR.room + "，选好人就点「上桌」开局");
+        rrPoll();                                  /* 主机也要收客机的意图 */
+      });
+      rrPaint();
+    };
+    rrPanel.querySelector("#rrFollow").onclick = function(){
+      if(!RR.seat) { rrMsg("先选个座位"); return; }
+      RR.room = (rrPanel.querySelector("#rrRoom").value || "DAXIN").trim().toUpperCase();
+      try { localStorage.setItem("dy_room", RR.room); } catch(e){}
+      RR.host = false; RR.on = true; RR.remote = false;
+      RR.name = cfg.names[RR.myIdx] || "客机";
+      rrJoinRoom().then(function(){
+        rrAct("rr_seat", { seat: RR.seat, name: RR.name, game: "俄罗斯轮盘" });
+        rrAct("rr_hello", { seat: RR.seat, name: RR.name });
+        rrMsg("已进房间 " + RR.room + "，等主机开局…");
+        rrPoll();
+      });
+      rrPaint();
+    };
+    rrPanel.querySelector("#rrOff").onclick = function(){
+      RR.on = false; RR.host = false; RR.busy = false;
+      clearTimeout(RR.timer);
+      rrAct("rr_leave", {});
+      rrMsg("已断开，回到本地对战");
+      rrPaint();
+      render();
+    };
+    rrPaint();
+  }
+
+  function rrMsg(t){
+    if(!rrPanel) return;
+    var el = rrPanel.querySelector("#rrStat");
+    if(el) el.innerHTML = '<span style="color:#ffd489">' + t + '</span>';
+  }
+
+  function rrPickSeat(s){
+    RR.seat = s;
+    RR.myIdx = (s === "A") ? 0 : 1;
+    rrPaint();
+    rrMsg("已选 " + (s === "A" ? "1 号位（左）" : "2 号位（右）"));
+  }
+
+  /* 轮到自己才能点：联机时统一上锁，防止乱点把对局带偏 */
+  function rrGateUI(){
+    if(!RR.on) return;
+    var mine = (state.turn === RR.myIdx) && !state.over && !state.animating;
+    selfBtn.disabled = !mine;
+    oppBtn.disabled = !mine;
+    var bs = document.querySelectorAll(".betbtn");
+    for(var i = 0; i < bs.length; i++) bs[i].disabled = !mine;
+    if(betAmt) betAmt.disabled = !mine;
+    var its = document.querySelectorAll(".items .item");
+    for(var j = 0; j < its.length; j++){
+      var k = its[j].getAttribute("data-k");
+      if(k === "pill" || k === "borrow" || k === "glucose"){
+        its[j].disabled = true;
+        its[j].title = "联机中暂不支持（要当场点选）";
+      }
+    }
+    if(rrBtn){
+      rrBtn.textContent = "联机" + (RR.host ? "·主" : "·客");
+      rrBtn.style.borderColor = "rgba(57,217,138,.7)";
+      rrBtn.title = "联机中：房间 " + RR.room + (RR.conn ? "" : "（连接中）");
+    }
+  }
+
+  /* 启动时挂一个按钮 */
+  (function(){
+    var tools = document.querySelector(".tools");
+    if(!tools) return;
+    rrBtn = document.createElement("button");
+    rrBtn.className = "tool";
+    rrBtn.id = "rrNetBtn";
+    rrBtn.textContent = "联机";
+    rrBtn.title = "两台设备同一个房间对战";
+    rrBtn.addEventListener("click", rrOpenUI);
+    tools.appendChild(rrBtn);
+    rrPaint();
+  })();
+
+  var _rrRender = render;
+  render = function(){
+    _rrRender.apply(this, arguments);
+    if(RR.on && RR.host) rrSchedule();
+    if(RR.on) rrGateUI();
+  };
+
+  /* ========== 账号 / 名单 ========== */
+  /* 名单：管理员与贡献者在这里加。账号密码发来就照这一行的格式填。 */
+  var ROSTER = [
+    /* 管理员：金色名字 + 👑 */
+    {u:"wcj",  p:"686923qq", n:"WCJ",  role:"admin"},
+    {u:"胃袋", p:"jojo666",  n:"胃袋", role:"admin"},
+    /* 贡献者：六色流动彩虹名 + ✨ */
+    {u:"wd",  p:"0000",    n:"wd",  role:"contrib"},
+    {u:"zyk", p:"9178666", n:"zyk", role:"contrib"}
+  ];
+
+  var ACC2_KEY = "rr_accounts_v2";
+  var logged = [null, null];
+  var entryEl = $("entry"), introEl = $("intro"), introWrap = $("introWrap");
+
+  /* 本地口令散列：只为挡住手滑和偷看，不是加密级安全 */
+  function hashPwd(s){
+    var h1 = 0x811c9dc5, h2 = 0xc2b2ae35, str = "rr:" + s;
+    for(var i = 0; i < str.length; i++){
+      var c = str.charCodeAt(i);
+      h1 = ((h1 ^ c) * 16777619) >>> 0;
+      h2 = ((h2 + c * (i + 7)) * 2654435761) >>> 0;
+    }
+    return ("00000000" + h1.toString(16)).slice(-8) + ("00000000" + h2.toString(16)).slice(-8);
+  }
+
+  function loadAccounts(){
+    try{ return JSON.parse(localStorage.getItem(ACC2_KEY) || "{}") || {}; }catch(e){ return {}; }
+  }
+  function saveAccounts(o){
+    try{ localStorage.setItem(ACC2_KEY, JSON.stringify(o)); }catch(e){}
+  }
+  function findRoster(u){
+    for(var i = 0; i < ROSTER.length; i++){
+      if(String(ROSTER[i].u).toLowerCase() === u.toLowerCase()) return ROSTER[i];
+    }
+    return null;
+  }
+
+  function authUser(user, pwd){
+    user = (user || "").trim();
+    pwd = pwd || "";
+    if(!user) return {ok:false, msg:"账号是空的"};
+    if(pwd.length < 3) return {ok:false, msg:"密码至少 3 位"};
+    var r = findRoster(user);
+    if(r){
+      if(String(r.p) !== pwd) return {ok:false, msg:"密码不对"};
+      return {ok:true, u:user, name:r.n || user, role:r.role || "player",
+              tag:(r.role === "admin" ? "管理员" : "贡献者")};
+    }
+    var db = loadAccounts(), k = user.toLowerCase();
+    if(db[k]){
+      if(db[k].h !== hashPwd(k + "|" + pwd)) return {ok:false, msg:"密码不对"};
+      return {ok:true, u:user, name:db[k].n || user, role:"player", tag:"老玩家"};
+    }
+    db[k] = {n:user, h:hashPwd(k + "|" + pwd), t:Date.now()};
+    saveAccounts(db);
+    return {ok:true, u:user, name:user, role:"player", tag:"新注册"};
+  }
+
+  function markPanel(i, res){
+    var panel = $("lp" + i), st = $("st" + i);
+    panel.classList.toggle("ok", !!res.ok);
+    st.textContent = res.ok ? ("已登录 · " + res.name + "（" + res.tag + "）") : res.msg;
+  }
+
+  /* 入场演出：管理员金色 / 贡献者彩虹 / 普通玩家银色 */
+  function playIntro(list, solo, cb, ms){
+    entryEl.classList.remove("on");
+    introWrap.innerHTML = "";
+    var icons = {admin:"👑", contrib:"✨", player:"🎯"};
+    list.forEach(function(a, i){
+      var slot = document.createElement("div");
+      slot.className = "introSlot " + (i === 0 ? "left" : "right");
+      var av = document.createElement("div");
+      av.className = "introAv";
+      av.textContent = icons[a.role] || "🎯";
+      var nm = document.createElement("div");
+      nm.className = "introName n-" + (a.role === "admin" ? "admin" : a.role === "contrib" ? "contrib" : "player");
+      nm.textContent = a.name;
+      var rl = document.createElement("div");
+      rl.className = "introRole";
+      rl.textContent = a.role === "admin" ? "A D M I N" : a.role === "contrib" ? "C O N T R I B U T O R" : "P L A Y E R";
+      slot.appendChild(av);
+      slot.appendChild(nm);
+      slot.appendChild(rl);
+      introWrap.appendChild(slot);
+    });
+    introEl.classList.add("on");
+    var done = false;
+    function finish(){
+      if(done) return;
+      done = true;
+      introEl.classList.remove("on");
+      if(typeof cb === "function") cb();
+      else applyLogin(list, solo);
+    }
+    introEl.onclick = finish;
+    setTimeout(finish, ms || (solo ? 2100 : 2700));
+  }
+
+  function applyLogin(list, solo){
+    logged = [list[0] || null, list[1] || null];
+    cfg.names = [list[0] ? list[0].name : "玩家1", list[1] ? list[1].name : "玩家2"].map(function(s){
+      return String(s).slice(0, 10);
+    });
+    $("sn0").value = cfg.names[0];
+    $("sn1").value = cfg.names[1];
+    if(solo){
+      cfg.ai = 1;
+      var ab = document.querySelectorAll(".aib");
+      for(var i = 0; i < ab.length; i++) ab[i].classList.toggle("on", Number(ab[i].getAttribute("data-ai")) === 1);
+      saveCfg();
+    }
+    openSetup();
+  }
+
+  $("loginBoth").addEventListener("click", function(){
+    var a0 = authUser($("acc0").value, $("pwd0").value);
+    var a1 = authUser($("acc1").value, $("pwd1").value);
+    markPanel(0, a0);
+    markPanel(1, a1);
+    if(!a0.ok || !a1.ok) return;
+    if($("acc0").value.trim().toLowerCase() === $("acc1").value.trim().toLowerCase()){
+      $("st1").textContent = "两边不能用同一个账号";
+      $("lp1").classList.remove("ok");
+      return;
+    }
+    playIntro([a0, a1], false);
+  });
+
+  $("loginSolo").addEventListener("click", function(){
+    var a0 = authUser($("acc0").value, $("pwd0").value);
+    markPanel(0, a0);
+    if(!a0.ok) return;
+    $("st1").textContent = "这一局对手是 AI";
+    playIntro([a0, {name:"AI 庄家", role:"player"}], true);
+  });
+
+  /* ========== 名单展示（登录页一列 + 局内浮层） ========== */
+  function rosterHTML(){
+    var adm = [], con = [], i, r;
+    for(i = 0; i < ROSTER.length; i++){
+      r = ROSTER[i];
+      if(r.role === "admin") adm.push(r); else con.push(r);
+    }
+    var mine = {};
+    if(logged[0]) mine[String(logged[0].u).toLowerCase()] = 1;
+    if(logged[1]) mine[String(logged[1].u).toLowerCase()] = 1;
+
+    function rows(arr, kind){
+      var out = "", k;
+      for(k = 0; k < arr.length; k++){
+        var it = arr[k];
+        var isMe = mine[String(it.u).toLowerCase()];
+        out += '<div class="rrow ' + kind + (isMe ? ' me' : '') + '">'
+             +   '<span class="idx">' + (kind === 'ra' ? '👑' : '✨') + '</span>'
+             +   '<span class="rname">' + esc(it.n || it.u) + '</span>'
+             +   '<span class="rtag">' + (isMe ? '就是我' : (kind === 'ra' ? '管理员' : '贡献者')) + '</span>'
+             + '</div>';
+      }
+      return out;
+    }
+    return '<div class="rgroup">管 理 员<em>' + adm.length + ' 人</em></div>'
+         + rows(adm, "ra")
+         + '<div class="rgroup">贡 献 者<em>' + con.length + ' 人</em></div>'
+         + rows(con, "rc");
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+    });
+  }
+  function buildRoster(){
+    var h = rosterHTML(), n = ROSTER.length;
+    if($("rListEntry")) $("rListEntry").innerHTML = h;
+    if($("rListMod")) $("rListMod").innerHTML = h;
+    if($("rTotal")) $("rTotal").textContent = n + " 人";
+    if($("rTotal2")) $("rTotal2").textContent = "共 " + n + " 人上过这张桌子 · 谢谢你们";
+  }
+
+  function showEntry(){
+    entryEl.classList.add("on");
+    setupEl.classList.remove("on");
+    buildRoster();
+    try{
+      var s = JSON.parse(localStorage.getItem("dy_sess") || "null");
+      if(s && s.user && !$("acc0").value) $("acc0").value = s.user;
+    }catch(e){}
+  }
+
+  /* ========== 启动 ========== */
+  buildChambers();
+  loadCfg();
+  loadWallet();
+  renderWallet();
+  renderMall();
+  buildAvatarPickers();
+  buildRoster();
+  showEntry();
+})();
+</script>
+<div id="dyUserBar" style="position:fixed;left:12px;top:12px;z-index:16;display:none;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:rgba(8,8,16,.5);border:1px solid rgba(255,255,255,.18);color:#d3cdee;backdrop-filter:blur(8px);pointer-events:none;user-select:none;">👤 <b id="dyUserBarName" style="color:#ffd489;font-weight:700"></b><span style="color:#8d88a8">· 同步登录</span></div>
+<script>
+(function(){ "use strict";
+  function qs(k){ var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search); return m?decodeURIComponent(m[1]):""; }
+  var u=qs("u");
+  if(!u){ try{ var s=JSON.parse(localStorage.getItem("dy_sess")||"null"); if(s&&s.user) u=s.user; }catch(e){} }
+  if(!u) return;
+  document.getElementById("dyUserBarName").textContent=u;
+  document.getElementById("dyUserBar").style.display="flex";
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

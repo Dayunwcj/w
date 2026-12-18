@@ -1,0 +1,3317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万界天穹 · 三十三重</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070a11; --panel:#101624; --panel2:#151d2e;
+  --line:rgba(214,178,94,.22); --line2:rgba(214,178,94,.4);
+  --gold:#d8b45a; --gold2:#f0d894; --jade:#54d1a4; --blood:#c9503f;
+  --tx:#e9e5d8; --dim:#8b8fa0; --blue:#6aa8e8;
+  --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+}
+html,body{height:100%;overflow:hidden}
+body{
+  background:radial-gradient(circle at 30% 0%,#131c2e 0%,#080b12 55%,#04060a 100%);
+  color:var(--tx);font-family:var(--serif);-webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+#app{display:grid;grid-template-rows:52px 1fr 62px;height:100vh;height:100dvh}
+.hidden{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+#hud{display:flex;align-items:center;gap:16px;padding:0 16px;
+  background:linear-gradient(180deg,rgba(20,27,42,.96),rgba(10,14,22,.9));
+  border-bottom:1px solid var(--line);position:relative;z-index:6}
+#hud:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.brand{font-size:19px;letter-spacing:5px;font-weight:900;color:var(--gold);
+  text-shadow:0 0 18px rgba(216,180,90,.45);white-space:nowrap}
+.brand small{font-size:11px;letter-spacing:2px;color:var(--dim);margin-left:8px;font-weight:400}
+.path{font-size:13px;color:#b9c2d4;letter-spacing:1px;overflow:hidden;white-space:nowrap;
+  text-overflow:ellipsis;flex:1;min-width:0}
+.path b{color:var(--gold2);font-weight:600}
+.hudright{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chip{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:20px;
+  background:rgba(216,180,90,.06);color:#cbd3e2;white-space:nowrap}
+.chip.gold{color:#10141c;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  border-color:transparent;font-weight:700}
+.chip.jade{color:var(--jade);border-color:rgba(84,209,164,.35)}
+.iconbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--gold);cursor:pointer;font-family:var(--serif);
+  font-size:14px;line-height:1}
+.iconbtn:hover{background:rgba(216,180,90,.15)}
+
+/* ---------- 主区 ---------- */
+main{display:grid;grid-template-columns:1fr 336px;min-height:0;position:relative}
+#stage{position:relative;overflow:hidden;background:#05070c}
+#cv{display:block;width:100%;height:100%;cursor:crosshair}
+#stage:after{content:'';position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 120px rgba(0,0,0,.85),inset 0 0 40px rgba(0,0,0,.5)}
+#prompt{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);
+  padding:7px 16px;border-radius:22px;background:rgba(9,13,20,.86);
+  border:1px solid var(--line2);font-size:13px;color:var(--gold2);letter-spacing:1px;
+  pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#prompt kbd{display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;
+  background:var(--gold);color:#0b0f16;font-family:inherit;font-weight:700;font-size:12px}
+#coords{position:absolute;right:12px;top:12px;font-size:11px;color:#7d8798;letter-spacing:1px;
+  background:rgba(6,9,14,.6);padding:5px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.06);
+  pointer-events:none}
+#toast{position:absolute;left:50%;top:16px;transform:translate(-50%,-20px);opacity:0;
+  padding:8px 18px;border-radius:8px;background:rgba(12,17,26,.94);border:1px solid var(--line);
+  font-size:13px;color:var(--gold2);transition:.28s;pointer-events:none;z-index:5;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#legend{position:absolute;left:12px;bottom:12px;font-size:11px;color:#6f7789;
+  background:rgba(6,9,14,.55);padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.06);
+  line-height:1.7;pointer-events:none}
+
+/* ---------- 侧栏 ---------- */
+#side{background:linear-gradient(180deg,#0d1320,#0a0f19);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex-shrink:0}
+.tabs button{flex:1;padding:11px 0;background:none;border:0;color:var(--dim);font-family:var(--serif);
+  font-size:13px;letter-spacing:1px;cursor:pointer;position:relative;transition:.2s}
+.tabs button:hover{color:#cfd6e4}
+.tabs button.on{color:var(--gold);background:rgba(216,180,90,.07)}
+.tabs button.on:after{content:'';position:absolute;left:22%;right:22%;bottom:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.panes{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px}
+.panes::-webkit-scrollbar{width:6px}
+.panes::-webkit-scrollbar-thumb{background:rgba(216,180,90,.25);border-radius:3px}
+.panes::-webkit-scrollbar-track{background:transparent}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:13px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.05)}
+.row span:first-child{color:var(--dim)}
+.row b{color:var(--tx);font-weight:600}
+.sec{margin-bottom:16px}
+.sec h4{font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:8px;font-weight:600;
+  display:flex;align-items:center;gap:8px}
+.sec h4:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .3s}
+.bar.hp i{background:linear-gradient(90deg,#7a2a24,#d4574a)}
+.bar.mp i{background:linear-gradient(90deg,#22406b,#5a92d8)}
+.bar.exp i{background:linear-gradient(90deg,#7a6320,var(--gold2))}
+.barrow{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
+.btn{padding:7px 12px;border-radius:6px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(216,180,90,.08);color:var(--gold2);font-family:var(--serif);font-size:13px;
+  letter-spacing:1px;transition:.18s;white-space:nowrap}
+.btn:hover{background:rgba(216,180,90,.2);border-color:var(--line2)}
+.btn:disabled{opacity:.36;cursor:not-allowed}
+.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#0b0f16;
+  border-color:transparent;font-weight:700}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.wide{width:100%;justify-content:center}
+.attr{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:13px}
+.attr .plus{width:24px;height:24px;border-radius:5px;border:1px solid var(--line);
+  background:rgba(216,180,90,.1);color:var(--gold2);cursor:pointer;font-size:15px;line-height:1}
+.attr .plus:disabled{opacity:.25;cursor:not-allowed}
+
+.item{display:flex;gap:9px;align-items:center;padding:8px;border:1px solid rgba(255,255,255,.06);
+  border-radius:7px;margin-bottom:7px;background:rgba(255,255,255,.02)}
+.item .ic{width:30px;height:30px;display:grid;place-items:center;font-size:17px;border-radius:6px;
+  background:rgba(216,180,90,.08);flex-shrink:0}
+.item .nm{flex:1;min-width:0}
+.item .nm b{display:block;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm span{font-size:11px;color:var(--dim)}
+.r0{color:#cfd6e4}.r1{color:#6fbf7a}.r2{color:#6aa8e8}.r3{color:#c58ae8}.r4{color:#e8b84a}.r5{color:#e8705a}
+
+/* ---------- 底栏 ---------- */
+#bar{display:flex;align-items:center;gap:10px;padding:0 16px;
+  background:linear-gradient(0deg,rgba(14,19,30,.98),rgba(9,13,20,.9));
+  border-top:1px solid var(--line);overflow-x:auto}
+#bar .sp{flex:1}
+.barbtn{padding:9px 16px;border-radius:7px;border:1px solid var(--line);cursor:pointer;
+  background:rgba(255,255,255,.03);color:#c9d1e0;font-family:var(--serif);font-size:13px;
+  letter-spacing:1px;transition:.18s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.barbtn:hover{background:rgba(216,180,90,.12);color:var(--gold2);border-color:var(--line2)}
+.barbtn.hot{background:linear-gradient(180deg,rgba(216,180,90,.9),rgba(190,152,64,.9));color:#0b0f16;
+  border-color:transparent;font-weight:700}
+
+/* ---------- 弹层 ---------- */
+.modal{position:fixed;inset:0;background:rgba(3,5,9,.78);backdrop-filter:blur(7px);
+  display:flex;align-items:center;justify-content:center;z-index:60;padding:20px;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.card{background:linear-gradient(180deg,#141c2b,#0d1320);border:1px solid var(--line2);
+  border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.5);
+  max-height:86vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card:before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% -30%,rgba(216,180,90,.12),transparent 60%)}
+.card-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.card-h h3{font-size:16px;letter-spacing:3px;color:var(--gold);font-weight:700}
+.card-h .x{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  background:none;color:var(--dim);cursor:pointer;font-size:15px;line-height:1}
+.card-h .x:hover{color:var(--blood);border-color:var(--blood)}
+.card-b{padding:18px 20px;overflow-y:auto;min-height:0}
+.card-b::-webkit-scrollbar{width:6px}
+.card-b::-webkit-scrollbar-thumb{background:rgba(216,180,90,.25);border-radius:3px}
+.card-f{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:10px;
+  justify-content:flex-end;flex-shrink:0}
+
+/* ---------- 创建角色 ---------- */
+#create .card{width:min(920px,96vw)}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.fcard{padding:12px 10px;border:1px solid rgba(255,255,255,.08);border-radius:9px;cursor:pointer;
+  background:rgba(255,255,255,.02);text-align:center;transition:.2s}
+.fcard:hover{border-color:var(--line2);background:rgba(216,180,90,.06)}
+.fcard.on{border-color:var(--gold);background:rgba(216,180,90,.13);box-shadow:0 0 0 1px var(--gold) inset}
+.fcard .em{font-size:24px;display:block;margin-bottom:4px}
+.fcard .nm{font-size:13px;font-weight:600;letter-spacing:1px}
+.fcard .ds{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.5}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.ccard{padding:10px 11px;border:1px solid rgba(255,255,255,.08);border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.02);transition:.18s;position:relative}
+.ccard:hover{border-color:var(--line2);background:rgba(216,180,90,.06)}
+.ccard.on{border-color:var(--gold);background:rgba(216,180,90,.13)}
+.ccard.lock{opacity:.42;cursor:not-allowed}
+.ccard .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.ccard .t em{font-style:normal;font-size:10px;color:var(--dim);font-weight:400}
+.ccard .d{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.5}
+.ccard .tag{position:absolute;top:-7px;right:8px;font-size:9.5px;padding:1px 6px;border-radius:8px;
+  background:var(--gold);color:#0b0f16;font-weight:700}
+.ccard .tag.hid{background:#a06de0;color:#fff}
+.ccard .tag.god{background:#e0604a;color:#fff}
+.namefile{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.namefile input{flex:1;padding:9px 12px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(255,255,255,.03);color:var(--tx);font-family:var(--serif);font-size:14px;outline:none}
+.namefile input:focus{border-color:var(--gold)}
+.namefile label{font-size:13px;color:var(--dim);letter-spacing:1px}
+.rollbox{padding:10px 14px;border:1px dashed rgba(160,109,224,.4);border-radius:8px;
+  background:rgba(160,109,224,.06);font-size:11.5px;color:#b7a9cf;line-height:1.8}
+.rollbox b{color:#d9c6f5}
+
+/* ---------- 战斗 ---------- */
+#battle .card{width:min(760px,96vw)}
+.arena{display:flex;align-items:center;justify-content:space-around;padding:14px 10px 0;gap:14px}
+.unit{flex:1;text-align:center;max-width:230px}
+.unit .avatar{font-size:44px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));transition:transform .15s}
+.unit.hit .avatar{transform:translateX(-6px) scale(.94);filter:drop-shadow(0 0 14px rgba(224,80,60,.9))}
+.unit .un{font-size:13px;margin:8px 0 4px;letter-spacing:1px}
+.unit .uhp{font-size:10.5px;color:var(--dim);margin-top:3px}
+.vs{font-size:12px;color:var(--gold);letter-spacing:2px}
+.battlelog{height:132px;overflow-y:auto;padding:12px 14px;margin:14px 0 0;border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.25);font-size:12.5px;line-height:1.9}
+.battlelog div{color:#b9c2d4}
+.battlelog .dmg{color:#ef8a7c}
+.battlelog .heal{color:#7fd8a8}
+.battlelog .sys{color:var(--gold)}
+.battlelog .foe{color:#e08a7a}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:14px}
+.skill{padding:9px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;
+  background:rgba(216,180,90,.06);transition:.16s;text-align:left}
+.skill:hover{background:rgba(216,180,90,.18);border-color:var(--line2)}
+.skill:disabled{opacity:.35;cursor:not-allowed}
+.skill b{display:block;font-size:13px;color:var(--gold2);font-weight:600}
+.skill span{font-size:10.5px;color:var(--dim)}
+.skill .mp{float:right;font-size:11px;color:var(--blue)}
+
+/* ---------- 世界树 ---------- */
+#tree .card{width:min(880px,96vw)}
+.treecols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.treecol h5{font-size:12px;color:var(--gold);letter-spacing:2px;margin-bottom:8px;font-weight:600}
+.tlist{max-height:330px;overflow-y:auto;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:6px}
+.tlist::-webkit-scrollbar{width:5px}
+.tlist::-webkit-scrollbar-thumb{background:rgba(216,180,90,.25)}
+.titem{padding:7px 9px;border-radius:6px;font-size:12.5px;cursor:pointer;display:flex;
+  justify-content:space-between;gap:6px;color:#c2cad9}
+.titem:hover{background:rgba(216,180,90,.1)}
+.titem.on{background:rgba(216,180,90,.2);color:var(--gold2)}
+.titem.lock{opacity:.35;cursor:not-allowed}
+.titem em{font-style:normal;font-size:10px;color:var(--dim)}
+
+/* ---------- 伤害飘字 ---------- */
+.float{position:absolute;font-size:20px;font-weight:700;pointer-events:none;
+  animation:floatUp .9s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.9);z-index:9}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.8)}
+  25%{opacity:1;transform:translateY(-6px) scale(1.1)}
+  100%{opacity:0;transform:translateY(-46px) scale(1)}}
+
+@media(max-width:900px){
+  main{grid-template-columns:1fr}
+  #side{position:absolute;right:0;top:0;bottom:0;width:min(336px,86vw);z-index:20;
+    transform:translateX(100%);transition:.25s}
+  #side.open{transform:none}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .cgrid{grid-template-columns:repeat(2,1fr)}
+  .treecols{grid-template-columns:1fr}
+  #legend{display:none}
+}
+@media(max-width:680px){
+  .path{display:none}
+  #hud{gap:8px;padding:0 10px}
+  .brand small{display:none}
+  #chipRealm{display:none}
+}
+/* 通行证 */
+#login .card{width:min(400px,94vw)}
+.lgin{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:7px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--tx);
+  font-family:var(--serif);font-size:14px;outline:none}
+.lgin:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,180,90,.12)}
+.lglabel{font-size:12px;color:var(--dim);letter-spacing:1px}
+.logo{text-align:center;margin-bottom:16px}
+.logo .big{font-size:26px;letter-spacing:9px;color:var(--gold);font-weight:900;
+  text-shadow:0 0 30px rgba(216,180,90,.5)}
+.logo .sub{font-size:10.5px;letter-spacing:3px;color:var(--dim);margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">万界天穹<small>三十三重</small></div>
+    <div class="path" id="pathText">—</div>
+    <div class="hudright">
+      <span class="chip" id="chipFaction">未定</span>
+      <span class="chip jade" id="chipClass">未定</span>
+      <span class="chip" id="chipRealm" title="境界">—</span>
+      <span class="chip gold" id="chipLevel">Lv.1</span>
+      <span class="chip hidden" id="chipFloor" style="color:#8ad8ff;border-color:rgba(138,216,255,.4)">—</span>
+      <button class="iconbtn" id="btnSide" title="角色面板">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage">
+      <canvas id="cv"></canvas>
+      <div id="prompt" class="hidden"></div>
+      <div id="coords">—</div>
+      <div id="toast"></div>
+      <div id="legend">
+        移动 <b>W A S D / 方向键</b>　交互 <b>E</b>　面板 <b>Tab</b><br>
+        红点＝魔物　金点＝可交互　灰线＝世界边界
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="tabs">
+        <button data-tab="char" class="on">角色</button>
+        <button data-tab="bag">行囊</button>
+        <button data-tab="class">职业</button>
+        <button data-tab="codex">图鉴</button>
+      </div>
+      <div class="panes">
+        <div class="pane" id="pane-char"></div>
+        <div class="pane hidden" id="pane-bag"></div>
+        <div class="pane hidden" id="pane-class"></div>
+        <div class="pane hidden" id="pane-codex"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="bar">
+    <button class="barbtn hot" id="btnAct">⚡ 交互 <span style="font-size:11px;opacity:.7">E</span></button>
+    <button class="barbtn" id="btnMeditate">🧘 打坐</button>
+    <button class="barbtn" id="btnTree">🌌 世界树</button>
+    <button class="barbtn" id="btnBagQuick">🎒 行囊</button>
+    <button class="barbtn" id="btnDaily">📅 今日</button>
+    <button class="barbtn hidden" id="btnLeave">🚪 离开此地</button>
+    <div class="sp"></div>
+    <button class="barbtn" id="btnSave">💾 存档</button>
+    <button class="barbtn" id="btnHelp">❔ 玩法</button>
+  </footer>
+</div>
+
+<div class="modal hidden" id="login"><div class="card">
+  <div class="card-b">
+    <div class="logo">
+      <div class="big">万界天穹</div>
+      <div class="sub">三十三重 · 通行证</div>
+    </div>
+    <label class="lglabel">账号</label>
+    <input class="lgin" id="accName" maxlength="12" placeholder="输入账号，2-12 字" autocomplete="off">
+    <div style="height:12px"></div>
+    <label class="lglabel">密码</label>
+    <input class="lgin" id="accPwd" type="password" maxlength="32" placeholder="输入密码，至少 4 位">
+    <div id="loginMsg" style="font-size:12px;color:#e8705a;height:20px;line-height:20px;margin-top:8px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn wide" id="btnReg">注册</button>
+      <button class="btn primary wide" id="btnLogin">登录</button>
+    </div>
+    <div style="margin-top:14px;font-size:10.5px;color:#5f6675;line-height:1.9;
+      border-top:1px dashed rgba(255,255,255,.08);padding-top:10px">
+      账号与存档保存在本机浏览器中，换设备需重新创建。<br>
+      管理员密钥可直接以「管理员」命途进入天穹。
+    </div>
+  </div>
+</div></div>
+
+<div class="modal hidden" id="create"><div class="card">
+  <div class="card-h"><h3>开辟命途</h3></div>
+  <div class="card-b">
+    <div class="namefile">
+      <label>道号</label>
+      <input id="inpName" maxlength="10" value="无名客" placeholder="输入你的名字">
+      <button class="btn" id="btnRandomName">随机</button>
+    </div>
+    <div class="sec"><h4>择一阵营</h4><div class="fgrid" id="factionGrid"></div></div>
+    <div class="sec"><h4>择一职业</h4><div class="cgrid" id="classGrid"></div></div>
+    <div class="rollbox" id="rollBox"></div>
+  </div>
+  <div class="card-f">
+    <button class="btn" id="btnLoad">读取存档</button>
+    <button class="btn primary" id="btnStart">踏入天穹</button>
+  </div>
+</div></div>
+
+<div class="modal hidden" id="battle"><div class="card">
+  <div class="card-h"><h3 id="bTitle">遭遇战</h3><span id="bRound" style="font-size:12px;color:var(--dim)"></span></div>
+  <div class="arena">
+    <div class="unit" id="uPlayer"><div class="avatar">🧑</div><div class="un" id="unPlayer">你</div>
+      <div class="bar hp"><i id="uhpB" style="width:100%"></i></div><div class="uhp" id="uhpT"></div></div>
+    <div class="vs">— 战 —</div>
+    <div class="unit" id="uFoe"><div class="avatar">🐺</div><div class="un" id="unFoe">魔物</div>
+      <div class="bar hp"><i id="fhpB" style="width:100%"></i></div><div class="uhp" id="fhpT"></div></div>
+  </div>
+  <div class="battlelog" id="blog"></div>
+  <div class="skills" id="skillBar"></div>
+</div></div>
+
+<div class="modal hidden" id="modal"><div class="card" style="width:min(700px,96vw)">
+  <div class="card-h"><h3 id="mTitle">—</h3><button class="x" data-close="modal">✕</button></div>
+  <div class="card-b" id="mBody"></div>
+  <div class="card-f" id="mFoot"></div>
+</div></div>
+
+<div class="modal hidden" id="tree"><div class="card">
+  <div class="card-h"><h3>世界树 · 三十三重</h3><button class="x" data-close="tree">✕</button></div>
+  <div class="card-b">
+    <div class="treecols">
+      <div class="treecol"><h5>大世界（30）</h5><div class="tlist" id="listBig"></div></div>
+      <div class="treecol"><h5>中世界（10）</h5><div class="tlist" id="listMid"></div></div>
+      <div class="treecol"><h5>小世界（10）</h5><div class="tlist" id="listSmall"></div></div>
+    </div>
+    <div id="treeInfo" style="margin-top:14px;font-size:12.5px;color:var(--dim);line-height:1.9"></div>
+  </div>
+  <div class="card-f">
+    <button class="btn" data-close="tree">返回</button>
+    <button class="btn primary" id="btnTravel">传送至该世界</button>
+  </div>
+</div></div>
+
+
+<script>
+(function(){
+'use strict';
+/* ===================================================================
+   万界天穹 · 数据层
+   =================================================================== */
+var S = null;                 // 全局存档状态
+var MAP = null;               // 当前小世界地图
+var BATTLE = null;            // 当前战斗
+var ACCOUNT = null;           // 当前登录账号
+var ADMIN_PWD = 'wcj密码686923qq';   // 管理员密钥
+var REINC_LV = 250;                  // 轮回所需等级
+
+/* ---------------- 基础工具 ---------------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function pick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function ri(rng,a,b){return a+Math.floor(rng()*(b-a+1));}
+function rf(rng,a,b){return a+rng()*(b-a);}
+function num(n){
+  n=Math.round(n);
+  if(n>=1e8) return (n/1e8).toFixed(2).replace(/\.?0+$/,'')+'亿';
+  if(n>=1e4) return (n/1e4).toFixed(1).replace(/\.0$/,'')+'万';
+  return String(n);
+}
+
+/* ---------------- 世界命名 ---------------- */
+var BIG_NAMES=['苍梧','玄冥','赤霄','白帝','青丘','幽都','太初','归墟','天璇','昆吾',
+  '紫微','九黎','蓬莱','赤炎','寒渊','雷泽','风陵','星宿','月华','金乌',
+  '龙脊','血海','云梦','琉璃','浮屠','无相','诸天','万界','混沌','终焉'];
+var MID_NAMES=['一重天','二重天','三重天','四重天','五重天','六重天','七重天','八重天','九重天','十重天'];
+var SMALL_NAMES=['云隐','落霞','青岚','赤水','玄冰','白鹭','幽篁','碧落','星陨','月泉',
+  '风陵渡','雷泽湖','霜华','雪岭','金沙','黑水','翠微','丹霞','紫烟','松涛',
+  '竹海','桃夭','杏雨','枫桥','菱歌','菱湖','石鼓','龙泉','虎跳','鹰愁',
+  '雁回','蝶谷','鸢尾','兰若','荷塘','桂殿','杉林','槐安','榆关','柳岸',
+  '梨雪','橘洲','梅坞','桃源','莲台','茶岭','酒泉','剑阁','琴川','棋山',
+  '书崖','画屏','墨池','砚台','笔峰','纸鸢','灯河','钟山','鼓浪','沙洲',
+  '潮生','潮落','汐月','沧溟','瀛台','蓬岛','方丈','扶桑','若木','岐山',
+  '瑶池','阆苑','蕊珠','琥珀','珊瑚','玛瑙','翡翠','玳瑁','沉香','龙涎',
+  '凤羽','麟趾','龟背','鹤汀','鹿鸣','猿啼','虎啸','龙吟','凤鸣','鸾舞',
+  '鹏举','鲲游','蜃楼','海市','星槎','天枢','天玑','天权','玉衡','摇光'];
+
+function tierOf(w){ return w.big*100 + w.mid*10 + w.small; }
+function worldName(w){
+  return BIG_NAMES[w.big]+'大世界 · '+MID_NAMES[w.mid]+' · '+SMALL_NAMES[(w.mid*10+w.small)%SMALL_NAMES.length]+'界';
+}
+
+/* ---------------- 境界体系（各自独立） ---------------- */
+var REALMS={
+  normal:['凡人','武者','武师','大武师','武尊','武宗','武王','武皇','武帝','武神'],
+  xian:['炼气期','筑基期','金丹期','元婴期','化神期','炼虚期','合体期','大乘期','渡劫期','真仙'],
+  magic:['魔法学徒','见习法师','初级法师','中级法师','高级法师','大法师','魔导师','圣魔导师','法神','创世法神'],
+  demon:['魔卒','魔兵','魔卫','魔将','魔帅','魔君','魔王','魔皇','魔帝','魔神'],
+  orc:['兽崽','兽卒','兽兵','兽卫','兽将','兽酋','大酋长','兽皇','兽神','祖兽'],
+  yao:['小妖','妖兽','妖精','妖灵','妖丹','妖将','妖王','妖皇','妖圣','妖祖'],
+  esper:['E 级异能','D 级异能','C 级异能','B 级异能','A 级异能','S 级异能','SS 级异能','SSS 级异能','主宰','神域'],
+  other:['异民','异士','异能使','异星使','异界领主','星海行者','虚空使徒','界主','大界主','万界之主'],
+  dragon:['龙裔','龙兵','龙卫','龙将','龙帅','龙君','龙王','龙皇','龙帝','龙神'],
+  god:['管理员','低阶执政','中阶执政','高阶执政','万界执政','天穹之主']
+};
+function maxLvOf(c){
+  c=c||(S?CLASS_MAP[S.cls]:null)||CLASSES[0];
+  if(c.maxLv) return c.maxLv;
+  return c.realm==='normal'?110000:10000;
+}
+function realmName(c,lv){
+  var arr=REALMS[c.realm]||REALMS.normal;
+  var cap=maxLvOf(c);
+  var step=Math.max(1,Math.floor(cap/arr.length));
+  var i=Math.min(arr.length-1,Math.floor((lv-1)/step));
+  return arr[i];
+}
+function realmStage(c,lv){
+  var arr=REALMS[c.realm]||REALMS.normal;
+  var cap=maxLvOf(c);
+  var step=Math.max(1,Math.floor(cap/arr.length));
+  return (Math.min(arr.length,Math.floor((lv-1)/step)+1))+'/'+arr.length;
+}
+
+/* ---------------- 阵营 ---------------- */
+var FACTIONS=[
+  {id:'human',name:'人类王庭',em:'🏯',desc:'八职皆通，正道之源<br>唯普通人类可至 11 万级',pts:30,
+   classes:['assassin','herbalist','archer','qishi','controller','beastmaster','esper','mage','xiuxian','xiexiu']},
+  {id:'demon',name:'幽魔族',em:'👹',desc:'魔气入体，攻高血薄<br>可触魔能、魔族转世',pts:30,
+   classes:['demonkin','xiexiu','moyuan','mozu']},
+  {id:'dragon',name:'龙裔部族',em:'🐉',desc:'天生龙人，天资 1000<br>可赌半神 / 纯血血脉',pts:1000,
+   classes:['dragonkin','dragmage']},
+  {id:'astral',name:'星界行者',em:'🌌',desc:'超然中立，参悟因果<br>可触大体转世、双圣',pts:30,
+   classes:['xiuxian','dati','shuangsheng']},
+  {id:'orc',name:'兽人部落',em:'🪓',desc:'蛮力无双，血厚耐打<br>以战养战的种族',pts:30,
+   classes:['orc']},
+  {id:'yao',name:'妖族',em:'🦊',desc:'妖丹化形，幻术摄魂<br>灵巧多变的种族',pts:30,
+   classes:['yao']},
+  {id:'other',name:'异界人类',em:'🌐',desc:'自异界坠入天穹的人<br>身怀维度之力',pts:30,
+   classes:['otherhuman']},
+  {id:'otherdemon',name:'异界魔族',em:'👾',desc:'来自界外的魔族<br>虚空与召唤之术',pts:30,
+   classes:['otherdemon','moyuan','mozu']}
+];
+
+/* ---------------- 职业 ---------------- */
+var CLASSES=[
+  {id:'assassin',name:'刺客',em:'🗡️',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:0.92,atk:1.34,def:0.9,mp:0.9,fac:'human',desc:'影中行者，暴击与闪避见长',
+   skills:['s_shadow','s_windstep','s_backstab']},
+  {id:'herbalist',name:'药师',em:'🌿',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:1.06,atk:0.88,def:1.0,mp:1.18,fac:'human',desc:'悬壶济世，治疗与淬毒皆精',
+   skills:['s_heal','s_poison','s_needle']},
+  {id:'archer',name:'弓箭手',em:'🏹',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:0.96,atk:1.26,def:0.94,mp:0.96,fac:'human',desc:'百步穿杨，箭雨覆盖',
+   skills:['s_pierce','s_rain','s_eagle']},
+  {id:'qishi',name:'炼气士',em:'🌀',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:1.0,atk:1.12,def:1.02,mp:1.1,fac:'human',desc:'罡气护体，攻守兼备',
+   skills:['s_gang','s_windride','s_qiburst']},
+  {id:'controller',name:'控制师',em:'🔗',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:1.0,atk:1.05,def:1.0,mp:1.16,fac:'human',desc:'缚敌于方寸，掌时滞领域',
+   skills:['s_bind','s_lag','s_domain']},
+  {id:'beastmaster',name:'御兽师',em:'🐾',kind:'normal',pts:30,g:1.0,realm:'normal',
+   hp:1.08,atk:1.1,def:1.06,mp:1.0,fac:'human',desc:'灵兽相随，群兽齐出',
+   skills:['s_beast','s_pack','s_guard']},
+  {id:'esper',name:'人类异能者',em:'🧠',kind:'normal',pts:30,g:1.0,realm:'esper',
+   hp:1.0,atk:1.18,def:0.96,mp:1.2,fac:'human',desc:'念力与精神领域，异能等级制',
+   skills:['s_psy','s_psyfield','s_surge']},
+  {id:'mage',name:'魔法师',em:'🔮',kind:'normal',pts:30,g:1.0,realm:'magic',
+   hp:0.9,atk:1.36,def:0.86,mp:1.28,fac:'human',desc:'元素为刃，魔法等级制',
+   skills:['s_fire','s_frost','s_barrier']},
+  {id:'xiuxian',name:'修仙者',em:'⛩️',kind:'normal',pts:30,g:1.0,realm:'xian',
+   hp:1.02,atk:1.2,def:1.04,mp:1.14,fac:'human',desc:'御剑凌空，境界自成一套',
+   skills:['s_sword','s_array','s_calm']},
+  {id:'xiexiu',name:'邪修',em:'🩸',kind:'normal',pts:30,g:1.0,realm:'xian',
+   hp:1.0,atk:1.3,def:0.9,mp:1.02,fac:'human',desc:'以血换力，噬魂夺魄',
+   skills:['s_blood','s_devour','s_shroud']},
+  {id:'demonkin',name:'魔族',em:'😈',kind:'normal',pts:30,g:1.05,realm:'demon',
+   hp:1.12,atk:1.28,def:1.04,mp:1.08,fac:'demon',desc:'魔气凝体，攻守皆凶',
+   skills:['s_claw','s_bloodmoon','s_morph']},
+  {id:'dragonkin',name:'龙人',em:'🐲',kind:'kin',pts:1000,g:1.35,realm:'dragon',
+   hp:1.25,atk:1.28,def:1.22,mp:1.1,fac:'dragon',desc:'龙血为骨，天资 1000',
+   skills:['s_breath','s_scale','s_might']},
+  {id:'dragmage',name:'龙族魔法师',em:'🐉',kind:'kin',pts:1000,g:1.32,realm:'magic',
+   hp:1.08,atk:1.42,def:1.06,mp:1.3,fac:'dragon',desc:'以龙语吟唱魔法，术威极高',
+   skills:['s_dragonword','s_storm','s_manafount']},
+  {id:'orc',name:'兽人',em:'🪓',kind:'normal',pts:30,g:1.06,realm:'orc',
+   hp:1.35,atk:1.2,def:1.18,mp:0.8,fac:'orc',desc:'蛮力无双，血厚耐打',
+   skills:['s_cleave','s_roar','s_rend']},
+  {id:'yao',name:'妖族',em:'🦊',kind:'normal',pts:30,g:1.04,realm:'yao',
+   hp:1.02,atk:1.22,def:0.98,mp:1.12,fac:'yao',desc:'妖丹化形，幻术摄魂',
+   skills:['s_foxfire','s_illusion','s_charm']},
+  {id:'otherhuman',name:'异界人类',em:'🌐',kind:'normal',pts:30,g:1.05,realm:'other',
+   hp:1.04,atk:1.24,def:1.02,mp:1.12,fac:'other',desc:'维度之力，来去无痕',
+   skills:['s_starblade','s_shift','s_starfall']},
+  {id:'otherdemon',name:'异界魔族',em:'👾',kind:'normal',pts:30,g:1.08,realm:'other',
+   hp:1.1,atk:1.34,def:0.96,mp:1.18,fac:'otherdemon',desc:'虚空撕裂，召唤异界之影',
+   skills:['s_void','s_summon','s_voidform']},
+  {id:'dati',name:'大体转世',em:'🪷',kind:'hidden',pts:10,bonus:990,g:1.65,realm:'xian',
+   hp:1.3,atk:1.3,def:1.3,mp:1.3,fac:'astral',desc:'觉者转世，佛光既疗亦杀',
+   skills:['s_buddha','s_palm','s_karma']},
+  {id:'moyuan',name:'魔能转世',em:'💥',kind:'hidden',pts:10,bonus:990,g:1.65,realm:'demon',
+   hp:1.18,atk:1.45,def:1.06,mp:1.3,fac:'demon',desc:'魔能灌注，爆发冠绝诸界',
+   skills:['s_burst','s_abyss','s_mshield']},
+  {id:'mozu',name:'魔族转世',em:'👺',kind:'hidden',pts:10,bonus:990,g:1.65,realm:'demon',
+   hp:1.22,atk:1.4,def:1.12,mp:1.26,fac:'demon',desc:'魔主血脉，招深渊之众',
+   skills:['s_abyss','s_devour','s_shroud']},
+  {id:'shuangsheng',name:'双圣者之主转世',em:'⚖️',kind:'neutral',pts:10,bonus:990,g:1.7,realm:'other',
+   hp:1.3,atk:1.35,def:1.28,mp:1.35,fac:'astral',desc:'中立至强，审判与恩泽并存',
+   skills:['s_twin','s_grace','s_karma']},
+  {id:'admin',name:'管理员',em:'👑',kind:'god',pts:1000,maxLv:110000,g:2.0,realm:'god',
+   hp:1.6,atk:1.7,def:1.6,mp:1.6,fac:'astral',desc:'天命 1/3.5e15，唯有密钥可入',
+   skills:['s_judge','s_create','s_oneness']}
+];
+var CLASS_MAP={}; CLASSES.forEach(function(c){CLASS_MAP[c.id]=c;});
+var FACTION_MAP={}; FACTIONS.forEach(function(f){FACTION_MAP[f.id]=f;});
+
+/* ---------------- 技能 ---------------- */
+var SKILLS={
+  s_shadow:{n:'影袭',mp:8,type:'atk',mult:2.3,d:'瞬身斩击，单体高伤'},
+  s_windstep:{n:'疾风步',mp:6,type:'buff',d:'3 回合闪避 +30%',buff:{dodge:30,turns:3}},
+  s_backstab:{n:'背刺',mp:14,type:'atk',mult:3.0,crit:25,d:'高倍暴击，背后一击'},
+  s_heal:{n:'回春术',mp:10,type:'heal',mult:0.35,d:'恢复 35% 气血'},
+  s_poison:{n:'淬毒',mp:8,type:'dot',mult:0.9,turns:5,d:'中毒 5 回合'},
+  s_needle:{n:'金针渡厄',mp:22,type:'heal',mult:0.7,d:'恢复 70% 气血'},
+  s_pierce:{n:'穿云箭',mp:8,type:'atk',mult:2.35,d:'破甲一箭'},
+  s_rain:{n:'箭雨',mp:18,type:'atk',mult:2.9,d:'覆盖式箭雨'},
+  s_eagle:{n:'鹰眼',mp:6,type:'buff',d:'3 回合暴击 +35%',buff:{crit:35,turns:3}},
+  s_gang:{n:'罡气斩',mp:9,type:'atk',mult:2.4,d:'罡气凝刃'},
+  s_windride:{n:'御风',mp:6,type:'buff',d:'3 回合闪避 +22%、伤害 +15%',buff:{dodge:22,dmg:15,turns:3}},
+  s_qiburst:{n:'气爆',mp:16,type:'atk',mult:3.2,d:'灵气炸裂'},
+  s_sword:{n:'御剑术',mp:10,type:'atk',mult:2.5,d:'飞剑千里'},
+  s_array:{n:'天罡剑阵',mp:20,type:'atk',mult:3.6,d:'三十六剑齐落'},
+  s_calm:{n:'静心诀',mp:8,type:'heal',mult:0.3,cleanse:true,d:'回气并驱散负面'},
+  s_blood:{n:'血祭',mp:0,type:'blood',mult:3.4,d:'消耗 12% 气血换取重击'},
+  s_devour:{n:'噬魂',mp:12,type:'atk',mult:2.6,lifesteal:0.45,d:'吸血 45%'},
+  s_shroud:{n:'魔气缠身',mp:10,type:'dot',mult:1.15,turns:4,d:'魔气侵蚀 4 回合'},
+  s_bind:{n:'束缚',mp:8,type:'stun',d:'令敌人 1 回合无法行动'},
+  s_lag:{n:'时滞',mp:12,type:'debuff',d:'降低敌人攻击 30%（3 回合）',debuff:{atk:-30,turns:3}},
+  s_domain:{n:'领域压制',mp:20,type:'atk',mult:2.2,d:'压制敌防并造成伤害',pierce:true},
+  s_beast:{n:'兽袭',mp:8,type:'atk',mult:2.25,d:'灵兽突袭'},
+  s_pack:{n:'兽群召唤',mp:18,type:'atk',mult:3.1,d:'群兽围攻'},
+  s_guard:{n:'灵兽护主',mp:10,type:'shield',mult:0.3,d:'获得 30% 气血护盾'},
+  s_breath:{n:'龙息',mp:14,type:'atk',mult:2.9,d:'焚尽一切的龙息'},
+  s_scale:{n:'龙鳞',mp:10,type:'buff',d:'3 回合减伤 35%',buff:{armor:35,turns:3}},
+  s_might:{n:'龙威',mp:20,type:'atk',mult:3.5,d:'龙威镇压'},
+  s_buddha:{n:'佛光普照',mp:15,type:'holy',mult:1.8,d:'伤敌并回血'},
+  s_palm:{n:'大悲掌',mp:12,type:'atk',mult:2.6,d:'一掌镇山河'},
+  s_karma:{n:'因果轮回',mp:25,type:'atk',mult:4.0,d:'了结因果，重创强敌'},
+  s_burst:{n:'魔能爆发',mp:14,type:'atk',mult:3.0,d:'魔能倾泻'},
+  s_abyss:{n:'深渊召唤',mp:22,type:'atk',mult:3.8,d:'唤出深渊之影'},
+  s_mshield:{n:'魔能护盾',mp:10,type:'shield',mult:0.32,d:'获得 32% 气血护盾'},
+  s_twin:{n:'双圣裁决',mp:18,type:'atk',mult:3.6,d:'光暗同裁'},
+  s_grace:{n:'双圣恩泽',mp:12,type:'heal',mult:0.45,shield:0.15,d:'回血并获得护盾'},
+  s_fire:{n:'火球术',mp:8,type:'atk',mult:2.35,d:'凝聚火元素轰击'},
+  s_frost:{n:'冰霜新星',mp:12,type:'atk',mult:2.15,crit:15,d:'寒霜爆开，附带冻伤'},
+  s_barrier:{n:'奥术屏障',mp:10,type:'shield',mult:0.3,d:'获得 30% 气血护盾'},
+  s_claw:{n:'魔爪',mp:8,type:'atk',mult:2.5,d:'魔气凝爪撕裂'},
+  s_bloodmoon:{n:'血月',mp:12,type:'dot',mult:1.2,turns:4,d:'血月笼罩，持续流血'},
+  s_morph:{n:'魔化',mp:10,type:'buff',d:'3 回合伤害 +30%、闪避 +15%',buff:{dmg:30,dodge:15,turns:3}},
+  s_cleave:{n:'蛮力斩',mp:9,type:'atk',mult:2.45,d:'全力一斩'},
+  s_roar:{n:'战吼',mp:8,type:'buff',d:'3 回合伤害 +25%、减伤 20%',buff:{dmg:25,armor:20,turns:3}},
+  s_rend:{n:'撕裂',mp:10,type:'dot',mult:1.05,turns:5,d:'伤口撕裂 5 回合'},
+  s_foxfire:{n:'妖火',mp:8,type:'atk',mult:2.4,d:'青丘妖火'},
+  s_illusion:{n:'幻形',mp:8,type:'buff',d:'3 回合闪避 +35%',buff:{dodge:35,turns:3}},
+  s_charm:{n:'摄魂',mp:14,type:'stun',d:'摄其魂魄，敌人 1 回合失神'},
+  s_starblade:{n:'星刃',mp:9,type:'atk',mult:2.5,d:'星光成刃'},
+  s_shift:{n:'维度跃迁',mp:10,type:'buff',d:'3 回合闪避 +25%、伤害 +20%',buff:{dodge:25,dmg:20,turns:3}},
+  s_starfall:{n:'星陨',mp:20,type:'atk',mult:3.35,d:'召来星辰坠落'},
+  s_void:{n:'虚空撕裂',mp:12,type:'atk',mult:3.0,pierce:true,d:'撕裂空间，无视部分防御'},
+  s_summon:{n:'异界召唤',mp:20,type:'atk',mult:3.4,d:'唤出界外之物'},
+  s_voidform:{n:'虚无法相',mp:12,type:'buff',d:'3 回合减伤 40%',buff:{armor:40,turns:3}},
+  s_dragonword:{n:'龙语魔法',mp:12,type:'atk',mult:2.95,d:'以龙语吟唱高阶魔法'},
+  s_storm:{n:'元素风暴',mp:22,type:'atk',mult:3.45,d:'四元素同时爆发'},
+  s_manafount:{n:'魔力涌泉',mp:0,type:'heal',mult:0.42,d:'回复 42% 气血'},
+  s_psy:{n:'念力冲击',mp:8,type:'atk',mult:2.4,d:'以精神力直击'},
+  s_psyfield:{n:'精神领域',mp:14,type:'stun',d:'展开精神领域，敌人 1 回合失神'},
+  s_surge:{n:'异能爆发',mp:20,type:'atk',mult:3.4,d:'异能全开'},
+  s_judge:{n:'天罚',mp:18,type:'atk',mult:4.6,d:'降下裁决之罚'},
+  s_create:{n:'创世',mp:20,type:'heal',mult:1.0,shield:0.4,d:'重铸血肉，满血并获得护盾'},
+  s_oneness:{n:'万界归一',mp:30,type:'atk',mult:6.5,d:'三十三重世界之力汇于一击'}
+};
+
+/* ---------------- 物品 ---------------- */
+var ITEMS={
+  herb:{n:'回春丹',ic:'🌿',r:1,d:'恢复 35% 气血',use:'hp35',price:30},
+  qi:{n:'聚气散',ic:'💠',r:1,d:'恢复 40% 灵力',use:'mp40',price:36},
+  meat:{n:'兽肉',ic:'🍖',r:1,d:'食材，可卖钱',price:14},
+  crystal:{n:'灵晶',ic:'💎',r:2,d:'稀有炼材',price:70},
+  key:{n:'秘境钥',ic:'🗝️',r:3,d:'在秘境前使用，开启试炼',price:150},
+  relic:{n:'古遗物',ic:'🏺',r:4,d:'价值连城',price:260},
+  talisman:{n:'转世符',ic:'📜',r:5,d:'使用后随机觉醒一门转世职业',use:'talisman',price:0},
+  talent:{n:'天赋石',ic:'🔮',r:4,d:'永久 +3 天资点',use:'talent',price:480},
+  reincPill:{n:'轮回丹',ic:'☯️',r:5,d:'服用后保留等级轮回，天赋上限大增',use:'reinc',price:12000}
+};
+
+/* ---------------- 魔物 ---------------- */
+var MONSTERS=[
+  {n:'荒野狼',em:'🐺',bio:[3,4,7]},
+  {n:'毒沼蟾',em:'🐸',bio:[8,4]},
+  {n:'石甲兽',em:'🦏',bio:[5,6,3]},
+  {n:'幽魂',em:'👻',bio:[4,7,8]},
+  {n:'赤炎魔',em:'🔥',bio:[6,9]},
+  {n:'霜狼',em:'🐺',bio:[7]},
+  {n:'沙蝎',em:'🦂',bio:[6]},
+  {n:'古树妖',em:'🌳',bio:[4]},
+  {n:'骷髅兵',em:'💀',bio:[8,5]},
+  {n:'蝠魔',em:'🦇',bio:[5,4]},
+  {n:'山魈',em:'🦍',bio:[5,3]},
+  {n:'水鬼',em:'🦑',bio:[2,8]}
+];
+
+/* ---------------- 地图要素 ---------------- */
+var POIDEF={
+  village:{em:'🏘️',n:'村庄',c:'#d8c58a'},
+  town:{em:'🏯',n:'城镇',c:'#e8b84a'},
+  city:{em:'🏛️',n:'城市',c:'#f0d894'},
+  nation:{em:'🏰',n:'国家',c:'#f0a060'},
+  forest:{em:'🌲',n:'魔物森林',c:'#7fc08a'},
+  shop:{em:'🏮',n:'神秘小店',c:'#e88a5a'},
+  merchant:{em:'🧙',n:'流浪商人',c:'#8ac8e8'},
+  secret:{em:'🌀',n:'秘境',c:'#b98ae8'},
+  vehicle:{em:'🛸',n:'神秘载具',c:'#7fe8d8'},
+  chest:{em:'🎁',n:'野生宝箱',c:'#e8c85a'},
+  portal:{em:'✳️',n:'传送阵',c:'#8ad8ff'},
+  gate:{em:'🚪',n:'天穹之门',c:'#d8b45a'},
+  fate:{em:'🔮',n:'命运之台',c:'#c58ae8'},
+  altar:{em:'⚔️',n:'天穹之柱',c:'#e8705a'},
+  /* ---- 室内 / 秘境 ---- */
+  npc:{em:'🧑',n:'居民',c:'#d8c58a'},
+  stairUp:{em:'⬆️',n:'上行阶梯',c:'#8ad8ff'},
+  stairDown:{em:'⬇️',n:'下行阶梯',c:'#8ad8ff'},
+  exitDoor:{em:'🚪',n:'门',c:'#d8b45a'},
+  chestI:{em:'🎁',n:'旧箱',c:'#e8c85a'},
+  bossGate:{em:'👁️',n:'深处',c:'#c58ae8'}
+};
+
+/* ---------------- 地形 ---------------- */
+var TILES=[
+  {n:'深海',c:'#08131f',walk:false},
+  {n:'浅海',c:'#0e2c44',walk:false},
+  {n:'沙滩',c:'#b9a87c',walk:true},
+  {n:'草原',c:'#3d6a3c',walk:true},
+  {n:'森林',c:'#22432a',walk:true},
+  {n:'山地',c:'#45474f',walk:false},
+  {n:'沙漠',c:'#a98f5a',walk:true},
+  {n:'雪原',c:'#b9c8d2',walk:true},
+  {n:'沼泽',c:'#33422f',walk:true},
+  {n:'熔岩',c:'#4d1a14',walk:false},
+  /* ---- 16 起为室内 / 秘境地形 ---- */
+  {n:'石墙',c:'#2f3644',walk:false},
+  {n:'地板',c:'#4b4338',walk:true},
+  {n:'织毯',c:'#5c3b45',walk:true},
+  {n:'庭院',c:'#39543a',walk:true},
+  {n:'虚空',c:'#04060a',walk:false},
+  {n:'池水',c:'#1e3246',walk:false},
+  {n:'阶梯',c:'#6b5a41',walk:true},
+  {n:'岩壁',c:'#1c1822',walk:false},
+  {n:'洞地',c:'#453a4e',walk:true},
+  {n:'祭坛地',c:'#43283a',walk:true}
+];
+
+
+
+
+
+/* ===================================================================
+   万界天穹 · 世界生成
+   =================================================================== */
+var TILE = 30;
+
+function makeLat(rng,n){var a=new Float32Array((n+1)*(n+1));for(var i=0;i<a.length;i++)a[i]=rng();return {n:n,a:a};}
+function sampLat(L,u,v){
+  var n=L.n, x=clamp(u,0,0.99999)*n, y=clamp(v,0,0.99999)*n;
+  var x0=Math.floor(x), y0=Math.floor(y), tx=x-x0, ty=y-y0;
+  tx=tx*tx*(3-2*tx); ty=ty*ty*(3-2*ty);
+  var a=L.a, i00=y0*(n+1)+x0, i10=i00+1, i01=i00+(n+1), i11=i01+1;
+  var top=a[i00]*(1-tx)+a[i10]*tx, bot=a[i01]*(1-tx)+a[i11]*tx;
+  return top*(1-ty)+bot*ty;
+}
+
+function genWorld(w){
+  var key=w.big+'-'+w.mid+'-'+w.small;
+  var seed=hashStr('wanjie-'+key);
+  var rng=mulberry32(seed);
+  var W=96,H=96;
+  var Lh=[makeLat(rng,6),makeLat(rng,13),makeLat(rng,26),makeLat(rng,50)];
+  var Lm=[makeLat(rng,5),makeLat(rng,11),makeLat(rng,22)];
+  var tier=tierOf(w);
+  var cold = (tier>60 && w.big%7===4) || (tier>100 && tier%97===0);   // 极寒世界
+  var hot  = (tier>100 && tier%89===0);                                // 熔火世界
+  var tiles=new Uint8Array(W*H);
+  for(var y=0;y<H;y++){
+    for(var x=0;x<W;x++){
+      var u=x/(W-1), v=y/(H-1);
+      var n=0.5*sampLat(Lh[0],u,v)+0.27*sampLat(Lh[1],u,v)+0.14*sampLat(Lh[2],u,v)+0.09*sampLat(Lh[3],u,v);
+      var m=0.55*sampLat(Lm[0],u,v)+0.3*sampLat(Lm[1],u,v)+0.15*sampLat(Lm[2],u,v);
+      var dx=(u-0.5)*2, dy=(v-0.5)*2;
+      var d=Math.sqrt(dx*dx+dy*dy*0.96);
+      var h=0.5+(n-0.5)*1.25+0.22-0.58*Math.pow(d,1.25);   // 中央洲：中心高原、外海深洋
+      var t;
+      if(h<0.30) t=0;
+      else if(h<0.365) t=1;
+      else if(h<0.405) t=2;
+      else if(h>0.795) t= hot?9:5;
+      else if(h>0.735) t= (hot?9:5);
+      else if(cold && h>0.55) t=7;
+      else if(m>0.63) t=4;
+      else if(m>0.54) t=3;
+      else if(m>0.45) t=8;
+      else t=6;
+      tiles[y*W+x]=t;
+    }
+  }
+  var map={W:W,H:H,tiles:tiles,w:w,tier:tier,pois:[],mobs:[],seed:seed,key:key,
+           npcSeed:seed^0x9e3779b9};
+  /* ---- 中央洲整平 ---- */
+  var cx=Math.floor(W/2), cy=Math.floor(H/2);
+  for(var yy=cy-2;yy<=cy+2;yy++)for(var xx=cx-2;xx<=cx+2;xx++){
+    var tt=tiles[yy*W+xx];
+    if(tt===5||tt===0||tt===1||tt===9) tiles[yy*W+xx]=3;
+  }
+  map.start={x:cx*TILE+TILE/2, y:(cy+2)*TILE+TILE/2};
+  placePOIs(map,rng,tier);
+  bakeMap(map);
+  return map;
+}
+
+function walkTileAt(map,px,py){
+  var tx=Math.floor(px/TILE), ty=Math.floor(py/TILE);
+  if(tx<0||ty<0||tx>=map.W||ty>=map.H) return -1;
+  return map.tiles[ty*map.W+tx];
+}
+function isWalkable(map,px,py){
+  var t=walkTileAt(map,px,py);
+  return t>=0 && TILES[t].walk;
+}
+
+/* ---------------- 地点布置 ---------------- */
+function placePOIs(map,rng,tier){
+  var W=map.W,H=map.H,cx=W/2,cy=H/2;
+  var used=[];
+  function far(x,y,min){
+    for(var i=0;i<used.length;i++){
+      var d=Math.hypot(used[i].x-x,used[i].y-y);
+      if(d<min) return false;
+    }
+    return true;
+  }
+  function put(type,tx,ty,extra){
+    var o={type:type,tx:tx,ty:ty,x:tx*TILE+TILE/2,y:ty*TILE+TILE/2,
+           id:type+'_'+tx+'_'+ty};
+    if(extra) for(var k in extra) o[k]=extra[k];
+    map.pois.push(o); used.push({x:tx,y:ty});
+    return o;
+  }
+  function findSpot(minDist,minCenter,types){
+    for(var i=0;i<400;i++){
+      var tx=ri(rng,3,W-4), ty=ri(rng,3,H-4);
+      var t=map.tiles[ty*W+tx];
+      if(types && types.indexOf(t)<0) continue;
+      if(!TILES[t].walk) continue;
+      if(Math.hypot(tx-cx,ty-cy)<minCenter) continue;
+      if(!far(tx,ty,minDist)) continue;
+      return {tx:tx,ty:ty};
+    }
+    return null;
+  }
+  /* 中央：新手村 + 传送阵 + 命运之台 + 天穹之门 + 天穹之柱 */
+  var s=map.start;
+  put('portal',Math.floor(cx),Math.floor(cy),{n:'中央传送阵'});
+  put('village',Math.floor(cx),Math.floor(cy)+2,{n:'中央洲·新手村',starter:true});
+  var sp=findSpot(4,14,[3,6,7]); if(sp) put('fate',sp.tx,sp.ty,{n:'命运之台'});
+  sp=findSpot(5,10,[3,6,7]); if(sp) put('gate',sp.tx,sp.ty,{n:'天穹之门'});
+  sp=findSpot(5,8,[3,6,7]); if(sp) put('altar',sp.tx,sp.ty,{n:'天穹之柱'});
+  /* 聚落 */
+  var nVil=3+ri(rng,0,2), nTown=2, nCity=1, nNation=(tier%10===0?1:0);
+  var i,t;
+  for(i=0;i<nVil;i++){ t=findSpot(5,7,[3,6,7,2]); if(t) put('village',t.tx,t.ty,{n:pick(rng,SMALL_NAMES)+'村'}); }
+  for(i=0;i<nTown;i++){ t=findSpot(6,9,[3,6,7]); if(t) put('town',t.tx,t.ty,{n:pick(rng,SMALL_NAMES)+'镇'}); }
+  for(i=0;i<nCity;i++){ t=findSpot(7,11,[3,6,7]); if(t) put('city',t.tx,t.ty,{n:pick(rng,SMALL_NAMES)+'城'}); }
+  for(i=0;i<nNation;i++){ t=findSpot(8,13,[3,6]); if(t) put('nation',t.tx,t.ty,{n:pick(rng,BIG_NAMES)+'王朝'}); }
+  /* 森林 / 秘境 / 商店 / 载具 / 宝箱 */
+  var nF=2+ri(rng,0,1);
+  for(i=0;i<nF;i++){ t=findSpot(6,8,[4,3]); if(t) put('forest',t.tx,t.ty,{n:pick(rng,SMALL_NAMES)+'魔物森林',lv:1+Math.floor(i*0.8)}); }
+  var nS=1+ri(rng,0,1);
+  for(i=0;i<nS;i++){ t=findSpot(6,10,[4,5,3,8]); if(t) put('secret',t.tx,t.ty,{n:pick(rng,SMALL_NAMES)+'秘境'}); }
+  t=findSpot(5,9,[3,4,6]); if(t) put('shop',t.tx,t.ty,{n:'神秘小店'});
+  t=findSpot(7,12,[3,4,6,7]); if(t) put('vehicle',t.tx,t.ty,{n:'神秘载具'});
+  /* 流浪商人（会移动） */
+  t=findSpot(4,6,[3,4,6,2]); if(t) put('merchant',t.tx,t.ty,{n:'流浪商人'});
+  var nC=3+ri(rng,0,2);
+  for(i=0;i<nC;i++){ t=findSpot(3,4,[3,4,6,7,2,8]); if(t) put('chest',t.tx,t.ty,{n:'野生宝箱',gone:false}); }
+  /* 魔物 */
+  spawnMobs(map,rng);
+}
+function biomesOf(map){
+  var set={};
+  for(var i=0;i<map.tiles.length;i++) set[map.tiles[i]]=1;
+  return Object.keys(set).map(Number).filter(function(t){return TILES[t].walk;});
+}
+
+function spawnMobs(map,rng){
+  rng=rng||mulberry32(map.seed^0x51ed);
+  map.mobs=[];
+  var bios=biomesOf(map);
+  var pool=MONSTERS.filter(function(m){return m.bio.some(function(b){return bios.indexOf(b)>=0;});});
+  if(!pool.length) pool=MONSTERS;
+  var n=14;
+  for(var i=0;i<n;i++){
+    var tx=ri(rng,2,map.W-3), ty=ri(rng,2,map.H-3);
+    if(!TILES[map.tiles[ty*map.W+tx]].walk) { i--; continue; }
+    if(Math.hypot(tx-map.W/2,ty-map.H/2)<3) { i--; continue; }
+    var mm=pick(rng,pool);
+    map.mobs.push({
+      kind:'mob',em:mm.em,name:mm.n,
+      x:tx*TILE+TILE/2,y:ty*TILE+TILE/2,
+      vx:0,vy:0,cd:rf(rng,0.5,3),
+      lv:Math.max(1,Math.round(1+map.tier*3.3+rf(rng,-2,3)))
+    });
+  }
+  /* 森林首领 */
+  map.pois.forEach(function(p){
+    if(p.type==='forest'){
+      map.mobs.push({kind:'boss',em:'👑',name:p.n.replace('魔物森林','')+'首领',
+        x:p.x+18,y:p.y+8,lv:Math.max(3,Math.round(4+map.tier*3.4)),vx:0,vy:0,cd:9,boss:true});
+    }
+  });
+}
+
+/* ---------------- 地图烘焙 ---------------- */
+function bakeMap(map){
+  var W=map.W,H=map.H;
+  var cv=document.createElement('canvas');
+  cv.width=W*TILE; cv.height=H*TILE;
+  var g=cv.getContext('2d');
+  var rng=mulberry32(map.seed^0x77);
+  for(var y=0;y<H;y++){
+    for(var x=0;x<W;x++){
+      var t=map.tiles[y*W+x], px=x*TILE, py=y*TILE;
+      var base=TILES[t].c;
+      g.fillStyle=base; g.fillRect(px,py,TILE,TILE);
+      var sh=(rng()-0.5)*11;
+      g.fillStyle='rgba('+(sh>0?'255,255,255':'0,0,0')+','+(Math.abs(sh)/150).toFixed(3)+')';
+      g.fillRect(px,py,TILE,TILE);
+      /* 细节装饰 */
+      if(t===0){ g.fillStyle='rgba(120,180,255,.05)'; g.fillRect(px,py+(y%2?6:16),TILE,3); }
+      else if(t===1){ g.fillStyle='rgba(150,210,255,.08)'; g.fillRect(px+3,py+8,TILE-6,2); g.fillRect(px+7,py+18,TILE-10,2); }
+      else if(t===2){ g.fillStyle='rgba(255,240,200,.35)'; for(var i=0;i<3;i++) g.fillRect(px+rng()*TILE,py+rng()*TILE,1.5,1.5); }
+      else if(t===3){
+        g.strokeStyle='rgba(140,200,120,.28)'; g.lineWidth=1.4;
+        for(var i=0;i<3;i++){ var gx=px+4+rng()*(TILE-8), gy=py+6+rng()*(TILE-12);
+          g.beginPath(); g.moveTo(gx,gy); g.lineTo(gx-2,gy-5); g.moveTo(gx,gy); g.lineTo(gx+2,gy-5); g.stroke(); }
+      }
+      else if(t===4){
+        var k=1+(rng()<0.45?1:0);
+        for(var i=0;i<k;i++){
+          var tx2=px+5+rng()*(TILE-12), ty2=py+8+rng()*(TILE-14);
+          g.fillStyle='rgba(30,60,35,.85)'; g.beginPath();
+          g.moveTo(tx2,ty2-8); g.lineTo(tx2-5.5,ty2+4); g.lineTo(tx2+5.5,ty2+4); g.closePath(); g.fill();
+          g.fillStyle='rgba(70,110,60,.55)'; g.beginPath();
+          g.moveTo(tx2,ty2-8); g.lineTo(tx2-3,ty2); g.lineTo(tx2+1,ty2); g.closePath(); g.fill();
+        }
+      }
+      else if(t===5){
+        g.fillStyle='rgba(28,30,36,.9)'; g.beginPath();
+        g.moveTo(px+TILE/2,py+3); g.lineTo(px+TILE-3,py+TILE-3); g.lineTo(px+3,py+TILE-3); g.closePath(); g.fill();
+        g.fillStyle='rgba(215,225,235,.75)'; g.beginPath();
+        g.moveTo(px+TILE/2,py+3); g.lineTo(px+TILE/2-4,py+10); g.lineTo(px+TILE/2+4,py+10); g.closePath(); g.fill();
+      }
+      else if(t===6){
+        g.strokeStyle='rgba(220,190,130,.4)'; g.lineWidth=1.6; g.beginPath();
+        g.arc(px+TILE/2,py+TILE/2+6,9,Math.PI*1.15,Math.PI*1.85); g.stroke();
+      }
+      else if(t===7){
+        g.fillStyle='rgba(255,255,255,.5)'; for(var i=0;i<3;i++) g.fillRect(px+rng()*TILE,py+rng()*TILE,1.6,1.6);
+      }
+      else if(t===8){
+        g.fillStyle='rgba(90,140,90,.4)'; g.beginPath();
+        g.ellipse(px+TILE/2,py+TILE/2,8,5,0,0,7); g.fill();
+      }
+      else if(t===9){
+        g.strokeStyle='rgba(255,120,40,.55)'; g.lineWidth=1.4;
+        g.beginPath(); g.moveTo(px+3,py+8); g.lineTo(px+14,py+18); g.lineTo(px+22,py+12); g.stroke();
+      }
+    }
+  }
+  /* 海岸描边 */
+  for(var y2=0;y2<H;y2++)for(var x2=0;x2<W;x2++){
+    var t2=map.tiles[y2*W+x2];
+    if(TILES[t2].walk && y2>0 && !TILES[map.tiles[(y2-1)*W+x2]].walk){
+      g.fillStyle='rgba(240,232,205,.25)'; g.fillRect(x2*TILE,y2*TILE,TILE,3);
+    }
+  }
+  map.canvas=cv;
+}
+
+
+/* ===================================================================
+   万界天穹 · 室内与秘境（可无限生成的立体空间）
+   -------------------------------------------------------------------
+   一栋建筑 = 一个种子 + 楼层号。每层独立生成，向上向下皆无上限，
+   每上一层/下一层都会重新生长出一整层房间与走廊，越深越大、越凶。
+   =================================================================== */
+var TI={WALL:10,FLOOR:11,RUG:12,YARD:13,VOID:14,WATER:15,STAIR:16,CAVE:17,CAVE_F:18,ALTAR:19};
+var WORLD_MAP=null;          /* 进入室内前的世界地图 */
+
+var INTERIOR_KIND={
+  village:{w:28,h:20,rooms:[6,9],floors:3,nm:'村舍'},
+  town:{w:34,h:24,rooms:[7,11],floors:6,nm:'镇阁'},
+  city:{w:42,h:30,rooms:[9,13],floors:10,nm:'城楼'},
+  nation:{w:52,h:38,rooms:[11,15],floors:20,nm:'王宫'},
+  shop:{w:22,h:16,rooms:[3,5],floors:3,nm:'小店'},
+  secret:{w:44,h:32,rooms:[7,11],floors:4,nm:'秘境'},
+  forest:{w:46,h:36,rooms:[8,12],floors:3,nm:'林窟'}
+};
+
+function interiorSeed(cfg){ return hashStr('int|'+cfg.ikey+'|'+(cfg.kind||'')+'|'+(cfg.floor|0)); }
+function floorName(cfg){
+  var f=cfg.floor|0;
+  if(cfg.kind==='secret'||cfg.kind==='forest') return '第 '+(f+1)+' 重';
+  return f<0?('地下 '+(-f)+' 层'):('第 '+(f+1)+' 层');
+}
+function isCaveMap(m){ return !!m&&(m.kind==='secret'||m.kind==='forest'); }
+
+/* ---------------- 房间与走廊 ---------------- */
+function genRooms(rng,W,H,count){
+  var rooms=[],tries=0;
+  while(rooms.length<count&&tries<420){
+    tries++;
+    var w=ri(rng,5,Math.min(10,W-8)), h=ri(rng,4,Math.min(8,H-8));
+    var x=ri(rng,2,Math.max(2,W-w-3)), y=ri(rng,2,Math.max(2,H-h-3));
+    var r={x:x,y:y,w:w,h:h}, bad=false;
+    for(var i=0;i<rooms.length;i++){
+      var o=rooms[i];
+      if(!(r.x+r.w+1<o.x||o.x+o.w+1<r.x||r.y+r.h+1<o.y||o.y+o.h+1<r.y)){ bad=true; break; }
+    }
+    if(bad) continue;
+    rooms.push(r);
+  }
+  if(!rooms.length) rooms.push({x:2,y:2,w:W-6,h:H-6});
+  return rooms;
+}
+function carveRect(map,r,t){
+  for(var y=r.y;y<r.y+r.h;y++)for(var x=r.x;x<r.x+r.w;x++){
+    if(x>0&&y>0&&x<map.W-1&&y<map.H-1) map.tiles[y*map.W+x]=t;
+  }
+}
+function carveCorr(map,x0,y0,x1,y1,t){
+  var x,y;
+  for(x=Math.min(x0,x1);x<=Math.max(x0,x1);x++){
+    if(x>0&&x<map.W-1){
+      if(y0>0&&y0<map.H-1) map.tiles[y0*map.W+x]=t;
+      if(y0+1>0&&y0+1<map.H-1) map.tiles[(y0+1)*map.W+x]=t;
+    }
+  }
+  for(y=Math.min(y0,y1);y<=Math.max(y0,y1);y++){
+    if(y>0&&y<map.H-1){
+      if(x1>0&&x1<map.W-1) map.tiles[y*map.W+x1]=t;
+      if(x1+1>0&&x1+1<map.W-1) map.tiles[y*map.W+x1+1]=t;
+    }
+  }
+}
+
+/* ---------------- 生成一层 ---------------- */
+function genInterior(cfg){
+  var K=INTERIOR_KIND[cfg.kind]||INTERIOR_KIND.village;
+  var floor=cfg.floor|0;
+  var cave=(cfg.kind==='secret'||cfg.kind==='forest');
+  var grow=Math.min(10,Math.abs(floor)+(cave?2:0));      /* 越深/越高，空间越大 */
+  var W=K.w+grow*2, H=K.h+grow*2;
+  var seed=interiorSeed(cfg);
+  var rng=mulberry32(seed);
+  var wallT=cave?TI.CAVE:TI.WALL;
+  var floorT=cave?TI.CAVE_F:TI.FLOOR;
+  var map={W:W,H:H,tiles:new Uint8Array(W*H),isInterior:true,
+    kind:cfg.kind,floor:floor,depth:cfg.depth|0,ikey:cfg.ikey,
+    iname:cfg.iname||K.nm,seed:seed,key:'int|'+cfg.ikey+'|'+floor,
+    tier:tierOf(S.world),pois:[],mobs:[]};
+  for(var i=0;i<map.tiles.length;i++) map.tiles[i]=wallT;
+
+  var rooms=genRooms(rng,W,H,K.rooms[0]+Math.min(7,Math.floor(grow*0.8)));
+  map.rooms=rooms;
+  rooms.forEach(function(r,idx){
+    carveRect(map,r,(!cave&&idx%3===0&&r.w>=6)?TI.RUG:floorT);
+  });
+  for(var j=1;j<rooms.length;j++){
+    var a=rooms[j-1], b=rooms[j];
+    carveCorr(map,a.x+((a.w/2)|0),a.y+((a.h/2)|0),b.x+((b.w/2)|0),b.y+((b.h/2)|0),floorT);
+  }
+
+  map.start={x:(rooms[0].x+1)*TILE, y:(rooms[0].y+1)*TILE};
+  map.pois=[]; map.mobs=[];
+
+  function addPoi(type,cx,cy,extra){
+    var p={type:type,tx:cx,ty:cy,x:cx*TILE+TILE/2,y:cy*TILE+TILE/2,id:type+'_'+cx+'_'+cy};
+    if(extra) for(var k in extra) p[k]=extra[k];
+    map.pois.push(p); return p;
+  }
+  var last=rooms[rooms.length-1], mid=rooms[Math.min(1,rooms.length-1)];
+  /* 出口：一层固定为大门，其余层为「阶梯下行」 */
+  addPoi('exitDoor',rooms[0].x+1,rooms[0].y+1,{n:floor===0?'走出 '+map.iname:'离开此楼'});
+  /* 上楼下楼 */
+  addPoi('stairUp',last.x+((last.w/2)|0),last.y+((last.h/2)|0),{n:'阶梯上行'});
+  var deepest=(map.depth>0&&floor>=map.depth-1);
+  if(deepest&&cave){
+    addPoi('bossGate',mid.x+((mid.w/2)|0),mid.y+((mid.h/2)|0),
+      {n:cfg.kind==='secret'?'秘境核心':'林窟深处'});
+  } else {
+    addPoi('stairDown',mid.x+((mid.w/2)|0),mid.y+((mid.h/2)|0),{n:'阶梯下行'});
+  }
+  /* 屋内 NPC */
+  if(!cave){
+    var roster=({village:['inn','shop'],
+      town:['inn','shop','smith','guild'],
+      city:['inn','shop','smith','guild','sage'],
+      nation:['inn','smith','guild','sage','throne'],
+      shop:['peddler']})[cfg.kind]||['inn'];
+    roster.forEach(function(role,idx){
+      var r=rooms[(idx+1)%rooms.length];
+      addPoi('npc',r.x+1+((idx*3)%Math.max(1,r.w-2)),r.y+1+((idx*2)%Math.max(1,r.h-2)),
+        {n:NPC_NAME[role]||'居民',role:role});
+    });
+  } else if(floor===0){
+    addPoi('npc',last.x+1,last.y+1,{n:'守门人',role:'hermit'});
+  }
+  /* 宝箱 */
+  var nChest=ri(rng,0,cave?2:1);
+  for(var c=0;c<nChest;c++){
+    var rr=rooms[ri(rng,0,rooms.length-1)];
+    addPoi('chestI',rr.x+ri(rng,1,Math.max(1,rr.w-2)),rr.y+ri(rng,1,Math.max(1,rr.h-2)),
+      {n:'旧箱',gone:false});
+  }
+  /* 怪物：洞窟全层，楼阁只在「超出楼高」与地下室 */
+  var hostile=cave||floor>=K.floors||floor<0;
+  if(hostile) spawnInteriorMobs(map,rng,cfg);
+
+  /* 已开启的箱子 */
+  var fl=S.flags[map.key];
+  if(fl) map.pois.forEach(function(p){ if(fl[p.id]) p.gone=true; });
+  bakeInterior(map);
+  return map;
+}
+
+var NPC_NAME={inn:'掌柜',shop:'货郎',smith:'铁匠',guild:'执事',sage:'智者',throne:'王座',peddler:'店主',hermit:'守门人'};
+
+function spawnInteriorMobs(map,rng,cfg){
+  var deep=Math.abs(map.floor);
+  var base=dangerLv()+deep*2.5+(map.kind==='secret'?4:map.kind==='forest'?3:0);
+  var lv=Math.max(1,Math.round(base));
+  var n=Math.min(11,3+deep);
+  var pool=MONSTERS;
+  var guard=0;
+  for(var i=0;i<n&&guard<n*40;){
+    guard++;
+    var tx=ri(rng,1,map.W-2), ty=ri(rng,1,map.H-2);
+    if(!TILES[map.tiles[ty*map.W+tx]].walk) continue;
+    var px=tx*TILE+TILE/2, py=ty*TILE+TILE/2;
+    if(Math.hypot(px-map.start.x,py-map.start.y)<TILE*3) continue;
+    var mm=pick(rng,pool);
+    map.mobs.push({kind:'mob',em:mm.em,name:mm.n,x:px,y:py,vx:0,vy:0,
+      cd:rf(rng,0.5,3),lv:lv+ri(rng,-2,3)});
+    i++;
+  }
+}
+
+/* ---------------- 烘焙室内画面 ---------------- */
+function bakeInterior(map){
+  var W=map.W,H=map.H;
+  var cv=document.createElement('canvas');
+  cv.width=W*TILE; cv.height=H*TILE;
+  var g=cv.getContext('2d');
+  var rng=mulberry32(map.seed^0x5bd1e995);
+  var cave=(map.kind==='secret'||map.kind==='forest');
+  for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+    var t=map.tiles[y*W+x], px=x*TILE, py=y*TILE;
+    g.fillStyle=TILES[t].c; g.fillRect(px,py,TILE,TILE);
+    var sh=(rng()-0.5)*12;
+    g.fillStyle='rgba('+(sh>0?'255,255,255':'0,0,0')+','+(Math.abs(sh)/170).toFixed(3)+')';
+    g.fillRect(px,py,TILE,TILE);
+    if(t===TI.WALL||t===TI.CAVE){
+      g.fillStyle='rgba(255,255,255,.055)'; g.fillRect(px,py,TILE,2);
+      g.fillStyle='rgba(0,0,0,.3)'; g.fillRect(px,py+TILE-4,TILE,4);
+      g.strokeStyle='rgba(0,0,0,.22)'; g.lineWidth=1;
+      g.strokeRect(px+.5,py+.5,TILE-1,TILE-1);
+      /* 墙面高光：让墙像有高度 */
+      g.fillStyle=t===TI.WALL?'rgba(150,175,220,.16)':'rgba(150,120,190,.14)';
+      g.fillRect(px,py,TILE,4);
+      g.fillStyle='rgba(255,255,255,.05)'; g.fillRect(px,py+4,TILE,1);
+      if(t===TI.CAVE&&rng()<0.3){
+        g.fillStyle='rgba(255,255,255,.06)';
+        g.beginPath(); g.arc(px+rng()*TILE,py+rng()*TILE,1.8,0,7); g.fill();
+      }
+    } else if(t===TI.FLOOR||t===TI.CAVE_F){
+      g.fillStyle='rgba(0,0,0,.10)';
+      for(var i=0;i<3;i++) g.fillRect(px+rng()*TILE,py+rng()*TILE,2,2);
+      g.fillStyle='rgba(255,255,255,.025)'; g.fillRect(px,py,TILE,1);
+      g.strokeStyle='rgba(0,0,0,.12)'; g.lineWidth=1;
+      g.beginPath(); g.moveTo(px,py+.5); g.lineTo(px+TILE,py+.5); g.stroke();
+      if(t===TI.CAVE_F&&rng()<0.18){
+        g.fillStyle='rgba(0,0,0,.18)';
+        g.beginPath(); g.ellipse(px+rng()*TILE,py+rng()*TILE,6,3,0,0,7); g.fill();
+      }
+    } else if(t===TI.RUG){
+      g.fillStyle='rgba(190,120,90,.10)'; g.fillRect(px+2,py+2,TILE-4,TILE-4);
+      g.strokeStyle='rgba(216,180,90,.12)'; g.lineWidth=1;
+      g.strokeRect(px+4.5,py+4.5,TILE-9,TILE-9);
+    } else if(t===TI.YARD){
+      g.strokeStyle='rgba(140,200,120,.25)'; g.lineWidth=1.2;
+      for(var k=0;k<2;k++){
+        var gx=px+5+rng()*(TILE-10), gy=py+7+rng()*(TILE-14);
+        g.beginPath(); g.moveTo(gx,gy); g.lineTo(gx-2,gy-4); g.moveTo(gx,gy); g.lineTo(gx+2,gy-4); g.stroke();
+      }
+    }
+  }
+  /* 墙体在地面上投下的阴影，让空间有厚度 */
+  for(var y2=1;y2<H;y2++)for(var x2=0;x2<W;x2++){
+    var t2=map.tiles[y2*W+x2];
+    if(TILES[t2].walk&&!TILES[map.tiles[(y2-1)*W+x2]].walk){
+      g.fillStyle='rgba(0,0,0,.22)'; g.fillRect(x2*TILE,y2*TILE,TILE,5);
+    }
+  }
+  /* 房间灯火：让每间屋子有光照中心，空间显厚 */
+  if(map.rooms){
+    map.rooms.forEach(function(r){
+      var cx=(r.x+r.w/2)*TILE, cy=(r.y+r.h/2)*TILE;
+      var rad=Math.max(r.w,r.h)*TILE*0.75;
+      var warm=cave?'rgba(158,116,190,':'rgba(255,205,130,';
+      var lg=g.createRadialGradient(cx,cy,4,cx,cy,rad);
+      lg.addColorStop(0,warm+'0.14)');
+      lg.addColorStop(1,warm+'0)');
+      g.fillStyle=lg; g.beginPath(); g.arc(cx,cy,rad,0,7); g.fill();
+    });
+  }
+  map.canvas=cv;
+}
+
+/* ---------------- 进出 ---------------- */
+function enterInterior(cfg){
+  if(!S) return;
+  if(!MAP.isInterior){ WORLD_MAP=MAP; S._wpx=S.px; S._wpy=S.py; }
+  MAP=genInterior(cfg);
+  if(!S.flags[MAP.key]) S.flags[MAP.key]={};
+  S.px=MAP.start.x; S.py=MAP.start.y;
+  cam.x=clamp(S.px-VW/2,0,Math.max(0,MAP.W*TILE-VW));
+  cam.y=clamp(S.py-VH/2,0,Math.max(0,MAP.H*TILE-VH));
+  closeModal();
+  renderHUD(); updateFloorChip();
+  toast(MAP.iname+' · '+floorName(MAP)+(MAP.kind==='secret'?'　越深越凶，慎入':''));
+  saveGame(true);
+}
+function exitInterior(){
+  if(!MAP||!MAP.isInterior) return;
+  MAP=WORLD_MAP||MAP; 
+  if(WORLD_MAP){ S.px=S._wpx; S.py=S._wpy; WORLD_MAP=null; }
+  cam.x=clamp(S.px-VW/2,0,Math.max(0,MAP.W*TILE-VW));
+  cam.y=clamp(S.py-VH/2,0,Math.max(0,MAP.H*TILE-VH));
+  closeModal(); renderHUD(); updateFloorChip();
+}
+function gotoFloor(f){
+  if(Math.abs(f)>60){ toast('太深了，气机不稳，先退回去'); return; }
+  var cfg={kind:MAP.kind,ikey:MAP.ikey,floor:f,depth:MAP.depth,iname:MAP.iname};
+  addDaily('floors',1);
+  enterInterior(cfg);
+}
+function updateFloorChip(){
+  var chip=el('chipFloor');
+  if(!chip) return;
+  if(MAP&&MAP.isInterior){
+    chip.classList.remove('hidden');
+    chip.textContent=floorName(MAP);
+    el('btnLeave').classList.remove('hidden');
+  } else {
+    chip.classList.add('hidden');
+    el('btnLeave').classList.add('hidden');
+  }
+}
+
+/* ---------------- 室内交互 ---------------- */
+function interactInterior(p){
+  var cave=isCaveMap(MAP);
+  switch(p.type){
+    case 'stairUp': gotoFloor(MAP.floor+(cave?-1:1)); return;
+    case 'stairDown': gotoFloor(MAP.floor+(cave?1:-1)); return;
+    case 'exitDoor': exitInterior(); return;
+    case 'npc': npcTalk(p); return;
+    case 'chestI': openInteriorChest(p); return;
+    case 'bossGate': openDungeonBoss(p); return;
+  }
+}
+
+function npcTalk(p){
+  var role=p.role, lv=S.level;
+  if(role==='inn'){
+    var cost=Math.round(8+lv*2);
+    openModal('客栈 · '+MAP.iname,
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">“客官里边请，热水已备下了。”</div>'+
+      '<div style="margin-top:10px;font-size:12.5px;color:#8b8fa0">歇息一夜：'+cost+' 灵石，气血灵力尽复。</div>',
+      [{t:'离开',fn:closeModal},{t:'歇息',cls:'primary',fn:function(){
+        if(S.stones<cost){ toast('灵石不足'); return; }
+        S.stones-=cost; var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+        closeModal(); toast('一夜好眠'); renderHUD(); renderChar();
+      }}]);
+    return;
+  }
+  if(role==='shop'||role==='peddler'){
+    var stock=['herb','qi','key','talent'];
+    var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2;margin-bottom:8px">柜台后的人抬眼看了看你。</div>';
+    stock.forEach(function(id){
+      var it=ITEMS[id];
+      body+='<div class="item"><div class="ic">'+it.ic+'</div><div class="nm"><b class="r'+it.r+'">'+it.n+
+        '</b><span>'+it.d+'</span></div><button class="btn sm" data-ibuy="'+id+'">'+it.price+'</button></div>';
+    });
+    openModal('货铺 · '+MAP.iname,body,[{t:'离开',fn:closeModal}]);
+    el('mBody').querySelectorAll('[data-ibuy]').forEach(function(b){
+      b.onclick=function(){ buyItem(b.dataset.ibuy,ITEMS[b.dataset.ibuy].price); };
+    });
+    return;
+  }
+  if(role==='smith'){
+    var cost=Math.round(160+lv*32);
+    openModal('铁匠铺',
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">炉火正旺，铁匠头也不抬：“要打什么？”</div>'+
+      '<div style="margin-top:10px;font-size:12.5px;color:#8b8fa0">花 '+cost+' 灵石，请铁匠随手打一件（越贵的城，出好东西的机会越大）。</div>',
+      [{t:'离开',fn:closeModal},{t:'打一件',cls:'primary',fn:function(){
+        if(S.stones<cost){ toast('灵石不足'); return; }
+        S.stones-=cost;
+        var q=({village:0.1,town:0.18,city:0.3,nation:0.4,shop:0.15})[MAP.kind]||0.15;
+        var e=genEquip(Math.max(1,S.level+Math.round(dangerLv()*0.5)),q);
+        S.equips.push(e);
+        openModal('铁匠递来一物','<div style="text-align:center;padding:10px 0">'+
+          '<div style="font-size:34px">'+(e.ic||'⚔️')+'</div>'+
+          '<div style="font-size:15px;color:#f0d894;margin-top:6px" class="r'+e.r+'">'+e.name+'</div>'+
+          '<div style="font-size:12px;color:#8b8fa0;margin-top:4px">'+equipDesc(e)+'</div></div>',
+          [{t:'收下',cls:'primary',fn:function(){ closeModal(); renderChar(); renderBag(); }}]);
+        renderHUD();
+      }}]);
+    return;
+  }
+  if(role==='guild'){
+    openModal('转职堂',
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">执事翻开名册：“十级以上，诸职皆可任选。<br>转世之职，需你先寻得转世符。”</div>',
+      [{t:'离开',fn:closeModal},{t:'查看诸职',cls:'primary',fn:function(){
+        closeModal(); switchTab('class'); el('side').classList.add('open');
+      }}]);
+    return;
+  }
+  if(role==='sage'){
+    openModal('智者',
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">“此楼共 '+((INTERIOR_KIND[MAP.kind]||{}).floors||3)+
+      ' 层，越往上越不是寻常地方。<br>再往上，便是云上楼阁了。”</div>'+
+      '<div style="margin-top:10px;font-size:12.5px;color:#8b8fa0">可请他为你观一次天命（100 灵石）。</div>',
+      [{t:'离开',fn:closeModal},{t:'观天命',cls:'primary',fn:function(){
+        closeModal(); doFateRoll(1); if(el('modal').classList.contains('hidden')) npcTalk(p);
+      }}]);
+    return;
+  }
+  if(role==='throne'){
+    openModal('王座',
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">殿上无人，只有一卷未启的王命。</div>',
+      [{t:'离开',fn:closeModal},{t:'领王命赏金',cls:'primary',fn:function(){
+        var key='bounty_'+MAP.ikey;
+        if(!S.flags[MAP.key]) S.flags[MAP.key]={};
+        if(S.flags[MAP.key][key]){ toast('此国王命已领'); return; }
+        var gain=Math.round(400+S.level*30);
+        S.flags[MAP.key][key]=1; S.stones+=gain;
+        closeModal(); toast('王命赏金 +'+num(gain)+' 灵石'); renderHUD(); renderChar();
+      }}]);
+    return;
+  }
+  if(role==='hermit'){
+    openModal('守门人',
+      '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">“里面有 '+(MAP.depth||3)+' 重天地，'+
+      '最深处的守关者不好惹。<br>走得越深，所获越厚。”</div>',
+      [{t:'知道了',fn:closeModal}]);
+    return;
+  }
+  openModal('居民','<div style="font-size:12.5px;color:#a9b2c4">“天穹之下，何处不是家呢。”</div>',[{t:'告辞',fn:closeModal}]);
+}
+
+function openInteriorChest(p){
+  if(p.gone){ toast('已经开过了'); return; }
+  var rng=mulberry32(hashStr('ic'+MAP.key+p.id));
+  var gold=Math.round((50+S.level*16)*(1+rng()*1.4));
+  var loot=[];
+  var r=rng();
+  if(r<0.4) loot.push(['herb',ri(rng,1,3)]);
+  else if(r<0.65) loot.push(['crystal',1]);
+  else if(r<0.85) loot.push(['key',1]);
+  else loot.push(['relic',1]);
+  S.stones+=gold;
+  loot.forEach(function(l){ S.items[l[0]]=(S.items[l[0]]||0)+l[1]; });
+  var e=null;
+  if(rng()<0.4){ e=genEquip(Math.max(1,S.level+12),0.3); S.equips.push(e); }
+  p.gone=true;
+  if(!S.flags[MAP.key]) S.flags[MAP.key]={};
+  S.flags[MAP.key][p.id]=1;
+  openModal('旧箱','<div style="text-align:center;padding:8px 0 14px"><div style="font-size:46px">🎁</div>'+
+    '<div style="color:#f0d894;font-size:15px;margin-top:8px">灵石 +'+num(gold)+'</div>'+
+    '<div style="color:#a9b2c4;font-size:13px;margin-top:6px">'+
+    loot.map(function(l){return ITEMS[l[0]].n+' ×'+l[1];}).join('　')+(e?'　'+e.name:'')+'</div></div>',
+    [{t:'收好',cls:'primary',fn:closeModal}]);
+  renderHUD(); renderChar(); saveGame(true);
+}
+
+/* ---------------- 秘境 / 林窟 深处 ---------------- */
+function openDungeonBoss(p){
+  var lv=Math.max(3,Math.round(dangerLv()+(MAP.depth||3)*6));
+  var nm=MAP.kind==='secret'?'秘境之主':'林窟之主';
+  var chain=[makeFoe(nm+' · 影','🌑',lv,true),makeFoe(nm,'👁️',Math.round(lv*1.15),true)];
+  openModal(p.n,
+    '<div style="font-size:12.5px;color:#a9b2c4;line-height:2">此处已无路可退，只有一重更比一重强的气息。<br>'+
+    '击败守关者，此间的机缘尽归于你。</div>',
+    [{t:'退回去',fn:closeModal},{t:'深入',cls:'primary',fn:function(){
+      closeModal();
+      startBattle({title:p.n,chain:chain,secret:true,dungeon:true});
+    }}]);
+}
+
+
+/* ===================================================================
+   万界天穹 · 每日内容（每天自动换一批）
+   -------------------------------------------------------------------
+   今日秘境、今日委托、每日天命，全部按自然日滚动，
+   无需重新下载文件——日子一过，里面的东西就是新的。
+   =================================================================== */
+function todayKey(){
+  var d=new Date();
+  return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function ensureDaily(){
+  if(!S) return;
+  var k=todayKey();
+  if(!S.daily||S.daily.d!==k){
+    S.daily={d:k,kills:0,floors:0,clears:0,claim:{}};
+  }
+}
+function addDaily(key,n){
+  if(!S) return;
+  ensureDaily();
+  S.daily[key]=(S.daily[key]||0)+(n||1);
+}
+
+var DAILY_TASKS=[
+  {id:'k1',n:'今日降妖 20 只',key:'kills',need:20,rew:{stones:900,exp:700}},
+  {id:'f1',n:'上下楼阁 5 次',key:'floors',need:5,rew:{stones:600,exp:500}},
+  {id:'c1',n:'通关一处秘境',key:'clears',need:1,rew:{stones:1800,exp:1500,pts:3}}
+];
+
+function openDaily(){
+  ensureDaily();
+  var d=S.daily;
+  var date=new Date();
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2;margin-bottom:10px">'+
+    '今日：<b style="color:#f0d894">'+date.getFullYear()+' 年 '+(date.getMonth()+1)+' 月 '+date.getDate()+' 日</b>'+
+    '<br><span style="color:#8b8fa0">每日委托与今日秘境在零点换新。</span></div>';
+  body+='<div class="sec"><h4>今日委托</h4>';
+  DAILY_TASKS.forEach(function(t){
+    var cur=Math.min(t.need,d[t.key]||0);
+    var done=cur>=t.need, got=d.claim[t.id];
+    var rew=[];
+    if(t.rew.stones) rew.push('灵石 +'+num(t.rew.stones));
+    if(t.rew.exp) rew.push('修为 +'+num(t.rew.exp));
+    if(t.rew.pts) rew.push('天资 +'+t.rew.pts);
+    body+='<div class="item"><div class="ic">'+(done?'✅':'▫️')+'</div>'+
+      '<div class="nm"><b>'+t.n+'</b><span>'+cur+' / '+t.need+'　'+rew.join('　')+'</span></div>'+
+      (got?'<span style="font-size:11px;color:#54d1a4">已领</span>':
+        '<button class="btn sm" data-claim="'+t.id+'" '+(done?'':'disabled')+'>领取</button>')+'</div>';
+  });
+  body+='</div>';
+  body+='<div class="sec"><h4>今日秘境</h4><div style="font-size:12.5px;color:#a9b2c4;line-height:1.9">'+
+    '界壁今日裂开一道口子。五重天地，守关者比寻常秘境更强，所获也更厚。<br>'+
+    '<span style="color:#8b8fa0">每日可入，不耗秘境钥。</span></div></div>';
+  openModal('今日 · 每日内容',body,[{t:'关掉',fn:closeModal},
+    {t:'进入今日秘境',cls:'primary',fn:function(){ closeModal(); enterDailyRift(); }}]);
+  el('mBody').querySelectorAll('[data-claim]').forEach(function(b){
+    b.onclick=function(){ claimDaily(b.dataset.claim); };
+  });
+}
+function claimDaily(id){
+  var t=null;
+  DAILY_TASKS.forEach(function(x){ if(x.id===id) t=x; });
+  if(!t) return;
+  ensureDaily();
+  if(S.daily.claim[id]){ toast('已经领过了'); return; }
+  if((S.daily[t.key]||0)<t.need){ toast('尚未完成'); return; }
+  S.daily.claim[id]=1;
+  if(t.rew.stones) S.stones+=t.rew.stones;
+  if(t.rew.exp){ S.exp+=t.rew.exp; }
+  if(t.rew.pts) S.pts+=t.rew.pts;
+  S.pts+=0;
+  checkLevelUp();
+  toast('领取成功');
+  renderHUD(); renderChar(); saveGame(true);
+  openDaily();
+}
+
+function enterDailyRift(){
+  var k=todayKey();
+  enterInterior({kind:'secret',ikey:'daily|'+k,floor:0,depth:5,iname:'今日秘境'});
+}
+
+
+/* ===================================================================
+   万界天穹 · 渲染层
+   =================================================================== */
+var cvs=null, ctx=null, dpr=1, VW=0, VH=0;
+var cam={x:0,y:0};
+var EMOJI_FONT='"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+
+function initCanvas(){
+  cvs=document.getElementById('cv');
+  ctx=cvs.getContext('2d');
+  resizeCanvas();
+  window.addEventListener('resize',resizeCanvas);
+  if(window.ResizeObserver){
+    var st=document.getElementById('stage');
+    new ResizeObserver(resizeCanvas).observe(st);
+  }
+}
+function resizeCanvas(){
+  if(!cvs) return;
+  var r=cvs.parentElement.getBoundingClientRect();
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  VW=Math.max(200,r.width); VH=Math.max(200,r.height);
+  cvs.width=Math.floor(VW*dpr); cvs.height=Math.floor(VH*dpr);
+  cvs.style.width=VW+'px'; cvs.style.height=VH+'px';
+}
+
+function drawEmoji(txt,x,y,size,alpha){
+  ctx.save();
+  if(alpha!=null) ctx.globalAlpha=alpha;
+  ctx.font=size+'px '+EMOJI_FONT;
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(txt,x,y);
+  ctx.restore();
+}
+function labelBox(txt,x,y,color){
+  ctx.save();
+  ctx.font='11px "Noto Serif SC","Microsoft YaHei",serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  var w=ctx.measureText(txt).width+12;
+  ctx.fillStyle='rgba(6,9,14,.72)';
+  ctx.beginPath();
+  var h=17,r=4,yy=y;
+  ctx.moveTo(x-w/2+r,yy-h/2);
+  ctx.lineTo(x+w/2-r,yy-h/2); ctx.quadraticCurveTo(x+w/2,yy-h/2,x+w/2,yy-h/2+r);
+  ctx.lineTo(x+w/2,yy+h/2-r); ctx.quadraticCurveTo(x+w/2,yy+h/2,x+w/2-r,yy+h/2);
+  ctx.lineTo(x-w/2+r,yy+h/2); ctx.quadraticCurveTo(x-w/2,yy+h/2,x-w/2,yy+h/2-r);
+  ctx.lineTo(x-w/2,yy-h/2+r); ctx.quadraticCurveTo(x-w/2,yy-h/2,x-w/2+r,yy-h/2);
+  ctx.fill();
+  ctx.fillStyle=color||'#cfd6e4';
+  ctx.fillText(txt,x,yy);
+  ctx.restore();
+}
+
+function render(dt){
+  if(!ctx||!MAP||!S) return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,VW,VH);
+  ctx.fillStyle='#05070c'; ctx.fillRect(0,0,VW,VH);
+
+  var mapPxW=MAP.W*TILE, mapPxH=MAP.H*TILE;
+  var tx=clamp(S.px-VW/2,0,Math.max(0,mapPxW-VW));
+  var ty=clamp(S.py-VH/2,0,Math.max(0,mapPxH-VH));
+  if(mapPxW<VW) tx=(mapPxW-VW)/2;
+  if(mapPxH<VH) ty=(mapPxH-VH)/2;
+  cam.x+=(tx-cam.x)*Math.min(1,dt*9);
+  cam.y+=(ty-cam.y)*Math.min(1,dt*9);
+
+  ctx.save();
+  ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
+
+  /* 地图 */
+  ctx.drawImage(MAP.canvas,0,0);
+
+  /* 世界边界光晕 */
+  ctx.strokeStyle='rgba(216,180,90,.12)';
+  ctx.lineWidth=6;
+  ctx.strokeRect(0,0,mapPxW,mapPxH);
+
+  var vx0=cam.x-80, vy0=cam.y-80, vx1=cam.x+VW+80, vy1=cam.y+VH+80;
+
+  /* 地点 */
+  var near=null, nearD=1e9;
+  for(var i=0;i<MAP.pois.length;i++){
+    var p=MAP.pois[i];
+    if(p.gone) continue;
+    if(p.x<vx0||p.x>vx1||p.y<vy0||p.y>vy1) continue;
+    var d=Math.hypot(p.x-S.px,p.y-S.py);
+    if(d<160 && d<nearD){ nearD=d; near=p; }
+    var def=POIDEF[p.type];
+    var pulse=0.5+0.5*Math.sin(performance.now()/620+p.tx);
+    /* 光晕 */
+    var grd=ctx.createRadialGradient(p.x,p.y,2,p.x,p.y,30);
+    grd.addColorStop(0,hexA(def.c,0.22+0.12*pulse));
+    grd.addColorStop(1,hexA(def.c,0));
+    ctx.fillStyle=grd; ctx.beginPath(); ctx.arc(p.x,p.y,30,0,7); ctx.fill();
+    /* 底座 */
+    ctx.fillStyle='rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(p.x,p.y+13,14,5,0,0,7); ctx.fill();
+    drawEmoji(def.em,p.x,p.y-2,p.type==='nation'||p.type==='city'?28:24);
+    if(d>42&&(d<230||p.starter)){
+      labelBox((p.n||def.n)+(p.type==='chest'&&p.gone?'':''),p.x,p.y-26,def.c);
+    }
+  }
+
+  /* 魔物 */
+  for(var j=0;j<MAP.mobs.length;j++){
+    var m=MAP.mobs[j];
+    if(m.dead) continue;
+    if(m.x<vx0||m.x>vx1||m.y<vy0||m.y>vy1) continue;
+    var bob=Math.sin(performance.now()/340+m.x)*2;
+    ctx.fillStyle='rgba(0,0,0,.4)';
+    ctx.beginPath(); ctx.ellipse(m.x,m.y+12,11,4,0,0,7); ctx.fill();
+    drawEmoji(m.em,m.x,m.y-4+bob,m.boss?30:22);
+    if(m.boss){
+      ctx.fillStyle='rgba(232,112,90,.9)';
+      ctx.font='10px "Noto Serif SC",serif'; ctx.textAlign='center';
+      ctx.fillText('★ 首领',m.x,m.y-28);
+    } else {
+      var dd=Math.hypot(m.x-S.px,m.y-S.py);
+      if(dd<200){
+        ctx.fillStyle='rgba(232,112,90,.85)';
+        ctx.font='10px "Noto Serif SC",serif'; ctx.textAlign='center';
+        ctx.fillText(m.name+' Lv.'+m.lv,m.x,m.y-22);
+      }
+    }
+  }
+
+  /* 玩家 */
+  var face=1;
+  if(S.face) face=S.face;
+  ctx.fillStyle='rgba(0,0,0,.45)';
+  ctx.beginPath(); ctx.ellipse(S.px,S.py+13,13,5,0,0,7); ctx.fill();
+  /* 玩家光环 */
+  var pg=ctx.createRadialGradient(S.px,S.py,2,S.px,S.py,34);
+  pg.addColorStop(0,'rgba(216,180,90,.35)');
+  pg.addColorStop(1,'rgba(216,180,90,0)');
+  ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(S.px,S.py,34,0,7); ctx.fill();
+  drawEmoji((CLASS_MAP[S.cls]||{}).em||'🧑',S.px,S.py-3+bob2(),24);
+  labelBox(S.name,S.px,S.py-30,'#f0d894');
+
+  /* 视野雾 */
+  var fg=ctx.createRadialGradient(S.px,S.py,120,S.px,S.py,640);
+  fg.addColorStop(0,'rgba(3,5,9,0)');
+  fg.addColorStop(0.62,'rgba(3,5,9,.16)');
+  fg.addColorStop(1,'rgba(3,5,9,.62)');
+  ctx.fillStyle=fg;
+  ctx.fillRect(cam.x,cam.y,VW,VH);
+
+  ctx.restore();
+
+  /* 小地图 */
+  drawMinimap();
+
+  /* 交互提示 */
+  updatePrompt(near);
+
+  /* 坐标 */
+  var nw=performance.now();
+  if(!render.t||nw-render.t>200){
+    render.t=nw;
+    var cd=document.getElementById('coords');
+    if(cd) cd.textContent='坐标 '+Math.floor(S.px/TILE)+','+Math.floor(S.py/TILE)+
+      ' · 危险 Lv.'+dangerLv()+' · 击杀 '+S.kills;
+  }
+
+  /* 导航箭头：指向最近的未探索要素（未在有交互目标时） */
+  if(!near) drawGuide();
+}
+function bob2(){ return Math.sin(performance.now()/300)*1.6; }
+function hexA(hex,a){
+  var h=hex.replace('#','');
+  var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+  return 'rgba('+r+','+g+','+b+','+a+')';
+}
+
+function drawMinimap(){
+  var size=Math.min(148,Math.round(Math.min(VW,VH)*0.26));
+  if(size<90) return;
+  var pad=14, x=VW-size-pad, y=VH-size-pad;
+  ctx.save();
+  ctx.globalAlpha=.92;
+  ctx.fillStyle='rgba(5,8,13,.8)';
+  roundRect(ctx,x-4,y-4,size+8,size+8,7); ctx.fill();
+  ctx.strokeStyle='rgba(216,180,90,.3)'; ctx.lineWidth=1; ctx.stroke();
+  var mw=MAP.W*TILE;
+  var sx=size/mw;
+  ctx.drawImage(MAP.canvas,x,y,size,size);
+  /* 玩家点 */
+  var px=x+S.px*sx, py=y+S.py*sx;
+  ctx.fillStyle='#f0d894';
+  ctx.beginPath(); ctx.arc(px,py,3,0,7); ctx.fill();
+  ctx.strokeStyle='rgba(240,216,148,.6)'; ctx.beginPath(); ctx.arc(px,py,6,0,7); ctx.stroke();
+  /* 地点点 */
+  MAP.pois.forEach(function(p){
+    if(p.gone) return;
+    ctx.fillStyle=POIDEF[p.type].c;
+    ctx.globalAlpha=.85;
+    ctx.fillRect(x+p.x*sx-1,y+p.y*sx-1,2,2);
+    ctx.globalAlpha=.92;
+  });
+  ctx.fillStyle='rgba(232,112,90,.9)';
+  MAP.mobs.forEach(function(m){ if(!m.dead) ctx.fillRect(x+m.x*sx-1,y+m.y*sx-1,2,2); });
+  ctx.restore();
+}
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();
+  c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h); c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+}
+
+var nearPoi=null;
+function updatePrompt(p){
+  nearPoi=p;
+  var el=document.getElementById('prompt');
+  if(!p){ el.classList.add('hidden'); return; }
+  var d=POIDEF[p.type];
+  var verb={village:'进入',town:'进入',city:'进入',nation:'进入',forest:'深入',shop:'进店',
+    merchant:'交谈',secret:'进入',vehicle:'查看',chest:'开启',portal:'使用',gate:'查看',
+    fate:'占卜',altar:'攀登',npc:'交谈',stairUp:'上楼',stairDown:'下楼',exitDoor:'走出',
+    chestI:'开启',bossGate:'深入'}[p.type]||'查看';
+  el.innerHTML='<kbd>E</kbd>'+verb+' '+(p.n||d.n);
+  el.classList.remove('hidden');
+}
+function drawGuide(){
+  /* 指向最近的非玩家所在地点，屏幕边缘箭头 */
+  var best=null,bd=1e9;
+  for(var i=0;i<MAP.pois.length;i++){
+    var p=MAP.pois[i]; if(p.gone) continue;
+    if(p.type==='portal'||p.type==='fate') continue;
+    var d=Math.hypot(p.x-S.px,p.y-S.py);
+    if(d<bd){ bd=d; best=p; }
+  }
+  if(!best||bd>1800) return;
+  var sx=best.x-cam.x, sy=best.y-cam.y;
+  if(sx>40&&sx<VW-40&&sy>40&&sy<VH-40) return;
+  var cx=VW/2, cy=VH/2;
+  var ang=Math.atan2(sy-cy,sx-cx);
+  var rx=Math.min(VW,VH)*0.36;
+  var ax=cx+Math.cos(ang)*rx, ay=cy+Math.sin(ang)*rx;
+  ctx.save();
+  ctx.translate(ax,ay); ctx.rotate(ang);
+  ctx.fillStyle='rgba(216,180,90,'+(0.35+0.25*Math.sin(performance.now()/400))+')';
+  ctx.beginPath(); ctx.moveTo(12,0); ctx.lineTo(-8,-7); ctx.lineTo(-8,7); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.fillStyle='rgba(216,180,90,.6)';
+  ctx.font='10px "Noto Serif SC",serif'; ctx.textAlign='center';
+  ctx.fillText('~'+POIDEF[best.type].n+' '+Math.round(bd/30)+'里', ax, ay+24);
+  ctx.restore();
+}
+
+
+/* ===================================================================
+   万界天穹 · 界面层
+   =================================================================== */
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+var toastTimer=null;
+function toast(msg){
+  var t=el('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},1800);
+}
+
+function renderHUD(){
+  if(!S) return;
+  if(MAP&&MAP.isInterior){
+    el('pathText').innerHTML='<b>'+esc(MAP.iname)+'</b> › '+floorName(MAP)+
+      ' <span style="color:#8b8fa0;font-size:11px">室内 · 可无限向上向下生成</span>';
+  } else {
+    el('pathText').innerHTML='<b>'+BIG_NAMES[S.world.big]+'大世界</b> › '+MID_NAMES[S.world.mid]+
+      ' › <b>'+SMALL_NAMES[(S.world.mid*10+S.world.small)%SMALL_NAMES.length]+'界</b> · 中央洲';
+  }
+  el('chipFaction').textContent=FACTION_MAP[S.faction]?FACTION_MAP[S.faction].name:'—';
+  var c=CLASS_MAP[S.cls]||CLASSES[0];
+  el('chipClass').textContent=c.name+(S.admin&&c.id!=='admin'?' · 管理员':'');
+  el('chipRealm').textContent=realmName(c,S.level);
+  el('chipLevel').textContent='Lv.'+S.level;
+  el('chipLevel').title='上限 Lv.'+maxLvOf(c);
+  updateFloorChip();
+}
+
+/* ---------------- 面板 ---------------- */
+function switchTab(name){
+  ['char','bag','class','codex'].forEach(function(k){
+    var p=el('pane-'+k); if(p) p.classList.toggle('hidden',k!==name);
+  });
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.tab===name);
+  });
+  if(name==='char') renderChar();
+  if(name==='bag') renderBag();
+  if(name==='class') renderClassPane();
+  if(name==='codex') renderCodex();
+}
+
+function renderChar(){
+  if(!S) return;
+  var st=stats();
+  var c=CLASS_MAP[S.cls]||CLASSES[0];
+  var cap=maxLvOf(c);
+  var expPct=Math.min(100,S.exp/expNeed(S.level)*100);
+  var bloodName={none:'凡人',demi:'半神',pure:'纯血种',admin:'管理员'}[S.blood]||'凡人';
+  var html='';
+  html+='<div class="sec"><h4>命格</h4>'+
+    '<div class="row"><span>道号</span><b>'+esc(S.name)+'</b></div>'+
+    '<div class="row"><span>阵营</span><b>'+(FACTION_MAP[S.faction]||{}).name+'</b></div>'+
+    '<div class="row"><span>职业</span><b>'+(c.em||'')+' '+c.name+'</b></div>'+
+    '<div class="row"><span>境界</span><b style="color:#f0d894">'+realmName(c,S.level)+
+      ' <span style="color:#8b8fa0;font-size:11px">'+realmStage(c,S.level)+'</span></b></div>'+
+    '<div class="row"><span>此境上限</span><b>Lv.'+num(cap)+'</b></div>'+
+    '<div class="row"><span>血脉</span><b style="color:'+(S.blood==='none'?'#cfd6e4':'#f0a060')+'">'+bloodName+'</b></div>'+
+    '</div>';
+  html+='<div class="sec"><h4>气机</h4>'+
+    '<div class="barrow"><span>气血</span><span>'+num(Math.round(S.hp))+' / '+num(st.hpMax)+'</span></div>'+
+    '<div class="bar hp"><i style="width:'+clamp(S.hp/st.hpMax*100,0,100)+'%"></i></div>'+
+    '<div class="barrow"><span>灵力</span><span>'+num(Math.round(S.mp))+' / '+num(st.mpMax)+'</span></div>'+
+    '<div class="bar mp"><i style="width:'+clamp(S.mp/st.mpMax*100,0,100)+'%"></i></div>'+
+    '<div class="barrow"><span>修为</span><span>'+num(S.exp)+' / '+num(expNeed(S.level))+'</span></div>'+
+    '<div class="bar exp"><i style="width:'+expPct+'%"></i></div>'+
+    '</div>';
+  html+='<div class="sec"><h4>属性 <span style="color:#8b8fa0;font-size:11px">可分配 '+S.pts+'</span></h4>';
+  var attrs=[['str','力','攻击'],['vit','体','气血·防御'],['agi','敏','暴击·闪避'],['wit','悟','灵力·术威']];
+  attrs.forEach(function(a){
+    html+='<div class="attr"><div><b>'+a[1]+'</b> '+S.attr[a[0]]+
+      ' <span style="color:#8b8fa0;font-size:11px">'+a[2]+'</span></div>'+
+      '<button class="plus" data-alloc="'+a[0]+'" '+(S.pts<=0?'disabled':'')+'>+</button></div>';
+  });
+  html+='</div>';
+  html+='<div class="sec"><h4>轮回</h4>'+
+    '<div class="row"><span>轮回次数</span><b>'+(S.reinc||0)+'</b></div>'+
+    '<div class="row"><span>天赋上限</span><b style="color:#f0d894">'+num(S.talentCap||0)+'</b></div>'+
+    '<div class="row"><span>每级天资</span><b>'+talentPerLevel()+' 点</b></div>'+
+    '<div class="row"><span>成帝资质</span><b style="color:#e8705a">'+num(S.emperor||0)+'</b></div>'+
+    '<div class="row"><span>轮回丹</span><b>'+(S.items.reincPill||0)+' 枚</b></div>'+
+    '<div style="margin-top:9px"><button class="btn wide" id="btnReinc">☯️ 轮回（Lv.'+REINC_LV+' 起）</button></div>'+
+    '</div>';
+  html+='<div class="sec"><h4>战力</h4>'+
+    '<div class="row"><span>攻击</span><b>'+num(st.atk)+'</b></div>'+
+    '<div class="row"><span>防御</span><b>'+num(st.def)+'</b></div>'+
+    '<div class="row"><span>暴击</span><b>'+st.crit.toFixed(1)+'%</b></div>'+
+    '<div class="row"><span>闪避</span><b>'+st.dodge.toFixed(1)+'%</b></div>'+
+    '<div class="row"><span>灵石</span><b style="color:#f0d894">'+num(S.stones)+'</b></div>'+
+    '</div>';
+  html+='<div class="sec"><h4>装备</h4>';
+  ['weapon','armor','charm'].forEach(function(slot){
+    var e=S.worn[slot];
+    var nm={weapon:'兵器',armor:'护体',charm:'灵宝'}[slot];
+    html+='<div class="item"><div class="ic">'+(e?(e.ic||'⚔️'):'▫️')+'</div>'+
+      '<div class="nm"><b class="'+(e?'r'+e.r:'')+'">'+(e?e.name:'未装备')+'</b>'+
+      '<span>'+nm+(e?(' · '+equipDesc(e)):'')+'</span></div></div>';
+  });
+  html+='</div>';
+  el('pane-char').innerHTML=html;
+  var rb=el('btnReinc');
+  if(rb) rb.onclick=openReincarn;
+}
+function equipDesc(e){
+  var a=[];
+  if(e.atk) a.push('攻+'+e.atk);
+  if(e.def) a.push('防+'+e.def);
+  if(e.hp) a.push('血+'+e.hp);
+  if(e.mp) a.push('灵+'+e.mp);
+  return a.join(' ');
+}
+
+function renderBag(){
+  if(!S) return;
+  var html='<div class="sec"><h4>消耗品</h4>';
+  var any=false;
+  for(var k in S.items){
+    if(!S.items[k]) continue;
+    var it=ITEMS[k]; if(!it) continue;
+    any=true;
+    html+='<div class="item"><div class="ic">'+it.ic+'</div>'+
+      '<div class="nm"><b class="r'+it.r+'">'+it.n+' ×'+S.items[k]+'</b><span>'+it.d+'</span></div>'+
+      (it.use?'<button class="btn sm" data-use="'+k+'">使用</button>':'')+
+      '<button class="btn sm" data-sell="'+k+'">卖 '+it.price+'</button></div>';
+  }
+  if(!any) html+='<div style="color:#8b8fa0;font-size:12px;padding:6px 0">空空如也</div>';
+  html+='</div>';
+  html+='<div class="sec"><h4>装备（'+S.equips.length+'）</h4>';
+  if(!S.equips.length) html+='<div style="color:#8b8fa0;font-size:12px;padding:6px 0">还没有战利品</div>';
+  S.equips.forEach(function(e,i){
+    html+='<div class="item"><div class="ic">'+(e.ic||'⚔️')+'</div>'+
+      '<div class="nm"><b class="r'+e.r+'">'+e.name+'</b><span>'+equipDesc(e)+'</span></div>'+
+      '<button class="btn sm" data-eq="'+i+'">装备</button>'+
+      '<button class="btn sm" data-uneq="'+i+'">卖</button></div>';
+  });
+  html+='</div>';
+  el('pane-bag').innerHTML=html;
+}
+
+function renderClassPane(){
+  if(!S) return;
+  var html='<div class="sec"><h4>已转职 · '+((CLASS_MAP[S.cls]||{}).name||'')+'</h4>'+
+    '<div style="font-size:11.5px;color:#8b8fa0;line-height:1.8;margin-bottom:8px">'+
+    '十级之后可自由转职，境界随职业体系各自计算。<br>转世职业需「转世符」觉醒，管理员唯有密钥可入。</div></div>';
+  html+='<div class="sec"><h4>诸职</h4>';
+  CLASSES.forEach(function(c){
+    if(c.kind==='god'&&!(ACCOUNT&&ACCOUNT.admin)) return;
+    var unlocked=canUseClass(c);
+    var isCur=S.cls===c.id;
+    var tagCls=(c.kind==='hidden'||c.kind==='neutral')?'hid':(c.kind==='god'?'god':'');
+    var need=S.level<10;
+    var tagTxt=c.kind==='neutral'?'中立':(c.kind==='god'?'管理员':'转世');
+    html+='<div class="ccard '+(isCur?'on':'')+((!unlocked)?' lock':'')+'" style="margin-bottom:8px">'+
+      ((c.kind!=='normal'&&c.kind!=='kin')?'<span class="tag '+tagCls+'">'+tagTxt+'</span>':'')+
+      '<div class="t"><span>'+c.em+' '+c.name+'</span><em>'+(isCur?'当前':'天资 '+c.pts+(c.bonus?'+'+c.bonus:'')+
+        ' · 上限 '+num(maxLvOf(c)))+'</em></div>'+
+      '<div class="d">'+c.desc+'<br><span style="color:#6f7789">境界：'+(REALMS[c.realm]||[]).join(' → ')+'</span></div>'+
+      (!isCur?('<div style="margin-top:7px"><button class="btn sm" data-switch="'+c.id+'" '+
+        ((!unlocked||need)?'disabled':'')+'>'+(unlocked?(need?'需 Lv.10':'转职'):'未觉醒')+'</button></div>'):'')+
+      '</div>';
+  });
+  html+='</div>';
+  el('pane-class').innerHTML=html;
+}
+
+function renderCodex(){
+  if(!S) return;
+  var c=CLASS_MAP[S.cls]||CLASSES[0];
+  var html='';
+  html+='<div class="sec"><h4>世界结构</h4><div style="font-size:12px;color:#a9b2c4;line-height:1.95">'+
+    '三十大世界 × 每界十中世界 × 每中十小世界 ＝ <b>3000 个小世界</b>。<br>'+
+    '每个世界都有自己的<b>中央洲</b>——传送阵、新手村、命运之台、天穹之门与天穹之柱皆立于洲心。<br>'+
+    '当前：<b>'+BIG_NAMES[S.world.big]+'大世界 · '+MID_NAMES[S.world.mid]+' · '+
+    SMALL_NAMES[(S.world.mid*10+S.world.small)%SMALL_NAMES.length]+'界</b>（危险 Lv.'+dangerLv()+'）</div></div>';
+  html+='<div class="sec"><h4>等级与境界</h4><div style="font-size:12px;color:#a9b2c4;line-height:1.95">'+
+    '各族各有各的境界：修仙者按炼气→筑基→金丹……魔法师按学徒→法神，兽人、妖族、异能者各成一套。<br>'+
+    '<b style="color:#f0d894">唯「普通人类」可修至 11 万级</b>，其余万族上限一万级。<br>'+
+    '小世界一万级者可登<b>天穹之柱</b>挑战世界最终 BOSS。</div></div>';
+  html+='<div class="sec"><h4>轮回</h4><div style="font-size:12px;color:#a9b2c4;line-height:1.95">'+
+    '<b style="color:#f0d894">Lv.'+REINC_LV+' 可轮回</b>：等级归 1、修为清零，天赋上限 +50（此后每级多得 1 点天资），天资立得 20 点。<br>'+
+    '若得<b style="color:#c58ae8">轮回丹</b>：<b>保留等级与境界</b>轮回，天赋上限 +200、天资 +80、成帝资质 +2。<br>'+
+    '<span style="color:#8b8fa0">成帝资质每点全属性 +2%，是通往帝境的凭据。</span><br>'+
+    '入口：角色面板「轮回」。轮回丹见诸秘境守关者、神秘小店。</div></div>';
+  html+='<div class="sec"><h4>天命概率</h4><div style="font-size:12px;color:#a9b2c4;line-height:2">'+
+    '半神血脉　<span style="color:#e8b84a">0.00031%</span><br>'+
+    '纯血种　　<span style="color:#c58ae8">0.000000001%</span><br>'+
+    '管理员天命　<span style="color:#e8705a">1 / 3,500,000,000,000,000</span><br>'+
+    '<span style="color:#8b8fa0;font-size:11px">已掷天命 '+num(S.rolls.total)+' 次 · 半神 '+S.rolls.demi+
+    ' · 纯血 '+S.rolls.pure+' · 管理员 '+S.rolls.admin+'</span></div></div>';
+  html+='<div class="sec"><h4>地图要素</h4><div style="font-size:11.5px;color:#a9b2c4;line-height:2">';
+  Object.keys(POIDEF).forEach(function(k){ html+=POIDEF[k].em+' '+POIDEF[k].n+'　'; });
+  html+='</div></div>';
+  html+='<div class="sec"><h4>操作</h4><div style="font-size:12px;color:#a9b2c4;line-height:2">'+
+    'WASD / 方向键移动　E 交互　Tab 切换面板<br>走到地点旁按 E 即可进入；红色为魔物，靠近即战。</div></div>';
+  el('pane-codex').innerHTML=html;
+}
+
+/* ---------------- 通用弹层 ---------------- */
+function openModal(title,body,footBtns){
+  el('mTitle').textContent=title;
+  el('mBody').innerHTML=body;
+  var f=el('mFoot');
+  f.innerHTML='';
+  if(footBtns&&footBtns.length){
+    footBtns.forEach(function(b){
+      var btn=document.createElement('button');
+      btn.className='btn '+(b.cls||'');
+      btn.textContent=b.t;
+      btn.onclick=b.fn;
+      f.appendChild(btn);
+    });
+  }
+  el('modal').classList.remove('hidden');
+}
+function closeModal(){ el('modal').classList.add('hidden'); }
+
+/* ---------------- 登录 / 注册 ---------------- */
+var ACC_KEY='wanjie_accounts_v1';
+function readAccounts(){
+  try{ return JSON.parse(localStorage.getItem(ACC_KEY)||'{}'); }catch(e){ return {}; }
+}
+function writeAccounts(a){
+  try{ localStorage.setItem(ACC_KEY,JSON.stringify(a)); }catch(e){ toast('本机无法保存账号'); }
+}
+function loginMsg(t,ok){
+  var m=el('loginMsg');
+  m.textContent=t; m.style.color=ok?'#54d1a4':'#e8705a';
+}
+function doRegister(){
+  var n=(el('accName').value||'').trim();
+  var p=el('accPwd').value||'';
+  if(n.length<2||n.length>12){ loginMsg('账号需 2-12 个字'); return; }
+  if(p.length<4){ loginMsg('密码至少 4 位'); return; }
+  var a=readAccounts();
+  if(a[n]){ loginMsg('该账号已存在，请直接登录'); return; }
+  var isAdmin=(p===ADMIN_PWD);
+  a[n]={pwd:p,admin:isAdmin,born:Date.now(),save:null};
+  writeAccounts(a);
+  loginMsg(isAdmin?'注册成功 · 你已被认定为管理员':'注册成功，正在进入……',true);
+  enterGame(n,a[n]);
+}
+function doLogin(){
+  var n=(el('accName').value||'').trim();
+  var p=el('accPwd').value||'';
+  var a=readAccounts();
+  if(!n||!p){ loginMsg('请填写账号与密码'); return; }
+  if(!a[n]){ loginMsg('账号不存在，请先注册'); return; }
+  if(a[n].pwd!==p){ loginMsg('密码不正确'); return; }
+  if(p===ADMIN_PWD&&!a[n].admin){ a[n].admin=true; writeAccounts(a); }
+  enterGame(n,a[n]);
+}
+function enterGame(name,acc){
+  ACCOUNT={name:name,admin:!!acc.admin};
+  el('login').classList.add('hidden');
+  if(acc.save){
+    S=acc.save;
+    S.items=S.items||{}; S.equips=S.equips||[]; S.worn=S.worn||{weapon:null,armor:null,charm:null};
+    S.rolls=S.rolls||{total:0,demi:0,pure:0,admin:0};
+    S.visited=S.visited||{}; S.flags=S.flags||{};
+    if(S.reinc==null) S.reinc=0;
+    if(S.talentCap==null) S.talentCap=0;
+    if(S.emperor==null) S.emperor=0;
+    if(ACCOUNT.admin) S.admin=true;
+    ensureDaily();
+    loadWorld(S.world);
+    if(!(S.px&&S.py&&canStand(S.px,S.py))){ S.px=MAP.start.x; S.py=MAP.start.y; }
+    var st=stats(); S.hp=clamp(S.hp,1,st.hpMax); S.mp=clamp(S.mp,0,st.mpMax);
+    renderHUD(); renderChar(); switchTab('char');
+    toast('欢迎回来，'+name+(ACCOUNT.admin?'（管理员）':''));
+  } else {
+    el('create').classList.remove('hidden');
+    buildCreate();
+  }
+}
+function logout(){
+  saveGame(true);
+  S=null; MAP=null; ACCOUNT=null;
+  el('login').classList.remove('hidden');
+  el('create').classList.add('hidden');
+}
+
+/* ---------------- 创建角色 ---------------- */
+var CREATE={faction:'human',cls:'assassin',name:'无名客'};
+function buildCreate(){
+  var fg=el('factionGrid');
+  fg.innerHTML='';
+  FACTIONS.forEach(function(f){
+    var d=document.createElement('div');
+    d.className='fcard'+(CREATE.faction===f.id?' on':'');
+    d.innerHTML='<span class="em">'+f.em+'</span><span class="nm">'+f.name+
+      '</span><span class="ds">'+f.desc+'</span>';
+    d.onclick=function(){
+      CREATE.faction=f.id;
+      var list=FACTION_MAP[f.id].classes;
+      CREATE.cls=list[0];
+      buildCreate();
+    };
+    fg.appendChild(d);
+  });
+  var cg=el('classGrid');
+  cg.innerHTML='';
+  var fac=FACTION_MAP[CREATE.faction];
+  var list=fac.classes.slice();
+  if(ACCOUNT&&ACCOUNT.admin) list=['admin'].concat(list);
+  list.forEach(function(id){
+    var c=CLASS_MAP[id];
+    if(!c) return;
+    var locked=(c.kind==='hidden'||c.kind==='neutral');
+    var d=document.createElement('div');
+    d.className='ccard'+(CREATE.cls===id?' on':'')+(locked?' lock':'');
+    var tag='';
+    if(c.kind==='kin') tag='<span class="tag">龙族</span>';
+    else if(c.kind==='hidden') tag='<span class="tag hid">转世</span>';
+    else if(c.kind==='neutral') tag='<span class="tag hid">中立</span>';
+    else if(c.kind==='god') tag='<span class="tag god">管理员</span>';
+    d.innerHTML=tag+
+      '<div class="t"><span>'+c.em+' '+c.name+'</span><em>'+num(c.pts)+(c.bonus?'+'+c.bonus:'')+' 点</em></div>'+
+      '<div class="d">'+c.desc+'</div>';
+    if(!locked){
+      d.onclick=function(){ CREATE.cls=id; buildCreate(); };
+    } else {
+      d.title='需在秘境 / 流浪商人处寻得「转世符」方可觉醒';
+    }
+    cg.appendChild(d);
+  });
+  var c=CLASS_MAP[CREATE.cls]||CLASSES[0];
+  el('rollBox').innerHTML=
+    '开局天资：<b>'+num(c.pts)+' 点</b>'+(c.bonus?'（觉醒时另有天命补偿 +'+c.bonus+'）':'')+
+    '　成长倍率 <b>×'+c.g+'</b>　境界上限 <b>Lv.'+num(maxLvOf(c))+'</b><br>'+
+    '境界：'+(REALMS[c.realm]||[]).join(' → ')+'<br>'+
+    '龙裔每有 0.00031% 机会觉醒<b>半神</b>、0.000000001% 觉醒<b>纯血种</b>；<br>'+
+    '任何人踏上天穹之柱并击败世界最终 BOSS，即可成为<b>管理员</b>（天命 1/3,500,000,000,000,000）。';
+}
+
+/* ---------------- 世界树 ---------------- */
+var TREE={big:0,mid:0,small:0};
+function openTree(){
+  if(MAP&&MAP.isInterior) exitInterior();
+  TREE.big=S.world.big; TREE.mid=S.world.mid; TREE.small=S.world.small;
+  buildTree(); el('tree').classList.remove('hidden');
+}
+function buildTree(){
+  var lb=el('listBig'),lm=el('listMid'),ls=el('listSmall');
+  lb.innerHTML=''; lm.innerHTML=''; ls.innerHTML='';
+  for(let i=0;i<30;i++){
+    let need=i*250, ok=S.admin||S.level>=need, idx=i;
+    lb.appendChild(treeItem(BIG_NAMES[i]+'大世界','Lv.'+need,TREE.big===i,!ok,function(){
+      if(!ok){ toast('需 Lv.'+need+' 方能踏入'); return; }
+      TREE.big=idx; buildTree();
+    }));
+  }
+  for(let m=0;m<10;m++){
+    let need=m*30, ok=S.admin||S.level>=need, idx=m;
+    lm.appendChild(treeItem(MID_NAMES[m],'Lv.'+need,TREE.mid===m,!ok,function(){
+      if(!ok){ toast('需 Lv.'+need+' 方能踏入'); return; }
+      TREE.mid=idx; buildTree();
+    }));
+  }
+  for(let s=0;s<10;s++){
+    let idx=s;
+    var nm=SMALL_NAMES[(TREE.mid*10+s)%SMALL_NAMES.length]+'界';
+    ls.appendChild(treeItem(nm,'#'+(s+1),TREE.small===s,false,function(){
+      TREE.small=idx; buildTree();
+    }));
+  }
+  var tier=TREE.big*100+TREE.mid*10+TREE.small;
+  var dl=Math.max(1,Math.round(1+tier*3.3));
+  el('treeInfo').innerHTML='目标：<b style="color:#f0d894">'+BIG_NAMES[TREE.big]+'大世界 · '+
+    MID_NAMES[TREE.mid]+' · '+SMALL_NAMES[(TREE.mid*10+TREE.small)%SMALL_NAMES.length]+'界</b><br>'+
+    '危险等级 Lv.'+dl+'　当前 Lv.'+S.level+
+    (dl>S.level+5?'　<span style="color:#e8705a">⚠ 危险度过高，建议先在低阶世界历练</span>':'');
+}
+function treeItem(name,sub,on,lock,fn){
+  var d=document.createElement('div');
+  d.className='titem'+(on?' on':'')+(lock?' lock':'');
+  d.innerHTML='<span>'+name+'</span><em>'+sub+'</em>';
+  d.onclick=fn;
+  return d;
+}
+
+
+/* ===================================================================
+   万界天穹 · 玩法层
+   =================================================================== */
+var keys={}, lastT=0, medCd=0;
+
+function expNeed(lv){ return Math.round(28*Math.pow(lv,1.42)); }
+function dangerLv(){ return Math.max(1,Math.round(1+tierOf(S.world)*3.3)); }
+function bloodMul(){ return ({none:1,demi:1.12,pure:1.35,admin:1.6})[S.blood]||1; }
+/* 轮回天赋：每级所得天资；成帝资质：每点全属性 +2% */
+function talentPerLevel(){ return 3+Math.min(20,Math.floor((S.talentCap||0)/50)); }
+function emperorMul(){ return 1+(S.emperor||0)*0.02; }
+
+function stats(){
+  var c=CLASS_MAP[S.cls]||CLASSES[0], lv=S.level, g=c.g;
+  var eqA=0,eqD=0,eqH=0,eqM=0;
+  ['weapon','armor','charm'].forEach(function(s){
+    var e=S.worn[s]; if(!e) return;
+    eqA+=e.atk||0; eqD+=e.def||0; eqH+=e.hp||0; eqM+=e.mp||0;
+  });
+  var bm=bloodMul()*emperorMul();
+  var hpMax=Math.round((60+S.attr.vit*9+lv*7*g*c.hp)*bm+eqH);
+  var mpMax=Math.round((30+S.attr.wit*5+lv*3*g*c.mp)*bm+eqM);
+  var atk=Math.round((8+S.attr.str*2.2+lv*1.25*g*c.atk)*bm+eqA);
+  var def=Math.round((2+S.attr.vit*1.3+lv*0.75*g*c.def)*bm+eqD);
+  var crit=Math.min(70,5+S.attr.agi*0.42);
+  var dodge=Math.min(40,S.attr.agi*0.16);
+  return {hpMax:hpMax,mpMax:mpMax,atk:atk,def:def,crit:crit,dodge:dodge,
+          power:Math.round(atk*2.2+def*1.6+hpMax*0.16)};
+}
+
+/* ---------------- 新档 ---------------- */
+function newGame(faction,clsId,name){
+  var c=CLASS_MAP[clsId];
+  S={
+    name:name||'无名客', faction:faction, cls:clsId,
+    level:1, exp:0,
+    attr:{str:10,vit:10,agi:10,wit:10},
+    pts:c.pts, stones:150,
+    hp:1,mp:1,
+    items:{herb:3,qi:2},
+    equips:[], worn:{weapon:null,armor:null,charm:null},
+    world:{big:0,mid:0,small:0},
+    px:0,py:0,
+    flags:{}, unlocked:{}, blood:'none',
+    kills:0, rolls:{total:0,demi:0,pure:0,admin:0},
+    visited:{}, admin:false, mount:false, ascended:0,
+    reinc:0, talentCap:0, emperor:0,
+    born:Date.now()
+  };
+  S.unlocked[clsId]=true;
+  if(c.kind==='god') S.admin=true;
+  if(ACCOUNT&&ACCOUNT.admin){ S.admin=true; S.blood='admin'; }
+  var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+  if(faction==='dragon') autoBloodRoll();
+  ensureDaily();
+  loadWorld(S.world);
+  saveGame(true);
+  renderHUD(); renderChar(); switchTab('char');
+  setTimeout(function(){
+    toast('天穹为你展开：先在中央洲·新手村歇脚');
+  },500);
+}
+
+function autoBloodRoll(){
+  var r=Math.random();
+  S.rolls.total++;
+  if(r<1e-9){ S.blood='pure'; S.rolls.pure++; toast('✦ 纯血种觉醒！龙血沸腾！'); }
+  else if(r<0.0000031){ S.blood='demi'; S.rolls.demi++; toast('✦ 半神血脉觉醒！'); }
+  else if(r<0.0000031+1/3.5e15){ S.blood='admin'; S.rolls.admin++; toast('✦ 管理员天命降临！'); }
+}
+
+/* ---------------- 世界装载 ---------------- */
+function loadWorld(w){
+  S.world={big:w.big,mid:w.mid,small:w.small};
+  MAP=genWorld(S.world);
+  var k=MAP.key;
+  if(!S.flags[k]) S.flags[k]={};
+  MAP.pois.forEach(function(p){
+    if(S.flags[k][p.id]) p.gone=true;
+  });
+  S.px=MAP.start.x; S.py=MAP.start.y;
+  cam.x=clamp(S.px-VW/2,0,Math.max(0,MAP.W*TILE-VW));
+  cam.y=clamp(S.py-VH/2,0,Math.max(0,MAP.H*TILE-VH));
+  var st=stats();
+  S.hp=clamp(S.hp,1,st.hpMax); S.mp=clamp(S.mp,0,st.mpMax);
+  renderHUD(); renderChar();
+}
+
+/* ---------------- 移动 ---------------- */
+function canStand(x,y){
+  return isWalkable(MAP,x,y-6)&&isWalkable(MAP,x-7,y)&&isWalkable(MAP,x+7,y)&&isWalkable(MAP,x,y+7);
+}
+function update(dt){
+  if(!S||!MAP) return;
+  if(el('battle').classList.contains('hidden')===false) return;
+  var sp=(S.mount?232:168);
+  if(S.admin) sp+=40;
+  var dx=0,dy=0;
+  if(keys['a']||keys['arrowleft']) dx-=1;
+  if(keys['d']||keys['arrowright']) dx+=1;
+  if(keys['w']||keys['arrowup']) dy-=1;
+  if(keys['s']||keys['arrowdown']) dy+=1;
+  if(dx&&dy){ dx*=0.7071; dy*=0.7071; }
+  if(dx||dy){
+    var nx=S.px+dx*sp*dt, ny=S.py+dy*sp*dt;
+    if(canStand(nx,S.py)) S.px=nx;
+    if(canStand(S.px,ny)) S.py=ny;
+  }
+  /* 魔物游走 */
+  var now=performance.now();
+  for(var i=0;i<MAP.mobs.length;i++){
+    var m=MAP.mobs[i];
+    if(m.dead) continue;
+    m.cd-=dt;
+    if(m.cd<=0){
+      m.cd=rf(Math.random,1.2,3.2);
+      var ang=Math.random()*Math.PI*2;
+      m.vx=Math.cos(ang)*(m.boss?6:16); m.vy=Math.sin(ang)*(m.boss?6:16);
+    }
+    var mx=m.x+m.vx*dt, my=m.y+m.vy*dt;
+    if(isWalkable(MAP,mx,my)){ m.x=mx; m.y=my; }
+    else { m.vx*=-1; m.vy*=-1; }
+    if(!BATTLE){
+      var d=Math.hypot(m.x-S.px,m.y-S.py);
+      if(d<(m.boss?30:26)){ startWildBattle(m); break; }
+    }
+  }
+  /* 流浪商人游走 */
+  for(var j=0;j<MAP.pois.length;j++){
+    var p=MAP.pois[j];
+    if(p.type!=='merchant'||p.gone) continue;
+    if(!p.tx0) { p.tx0=p.tx; p.ty0=p.ty; p.ph=Math.random()*6.28; }
+    var t2=now/1000*0.35+p.ph;
+    var ox=Math.cos(t2)*TILE*1.8, oy=Math.sin(t2*0.8)*TILE*1.4;
+    p.x=p.tx0*TILE+TILE/2+ox; p.y=p.ty0*TILE+TILE/2+oy;
+  }
+  /* 回复 */
+  var st=stats();
+  S.hp=Math.min(st.hpMax,S.hp+st.hpMax*0.006*dt);
+  S.mp=Math.min(st.mpMax,S.mp+st.mpMax*0.01*dt);
+  if(medCd>0) medCd-=dt;
+}
+
+/* ---------------- 交互 ---------------- */
+function interact(){
+  if(!S||!MAP) return;
+  if(!el('battle').classList.contains('hidden')) return;
+  if(!nearPoi){ toast('附近没有可交互的东西'); return; }
+  var p=nearPoi, d=POIDEF[p.type];
+  if(MAP.isInterior){ interactInterior(p); return; }
+  switch(p.type){
+    case 'village': openSettlement(p,'village'); break;
+    case 'town': openSettlement(p,'town'); break;
+    case 'city': openSettlement(p,'city'); break;
+    case 'nation': openSettlement(p,'nation'); break;
+    case 'forest': openForest(p); break;
+    case 'shop': openShop(p); break;
+    case 'merchant': openMerchant(p); break;
+    case 'secret': openSecret(p); break;
+    case 'vehicle': openVehicle(p); break;
+    case 'chest': openChest(p); break;
+    case 'portal': openTree(); break;
+    case 'gate': openGate(p); break;
+    case 'fate': openFate(p); break;
+    case 'altar': openAltar(p); break;
+    default: toast(d.n);
+  }
+}
+
+/* ---- 聚落 ---- */
+function openSettlement(p,kind){
+  var lv=S.level;
+  var restCost=Math.round(12+lv*3.5);
+  var shopGoods=[];
+  var rng=mulberry32(hashStr(p.id));
+  shopGoods.push('herb'); shopGoods.push('qi');
+  if(kind!=='village'){ shopGoods.push('key'); }
+  if(kind==='city'||kind==='nation'){ shopGoods.push('talent'); }
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2;margin-bottom:12px">'+
+    esc(p.n)+'　'+({village:'炊烟袅袅的小村，旅人可在此歇脚',town:'有转职堂与铁匠铺',city:'商旅云集的雄城，设有拍卖行',nation:'一国之都，王命在此颁布'}[kind])+'<br>'+
+    '<span style="color:#8b8fa0;font-size:11.5px">此处可<b style="color:#f0d894">走入其中</b>——屋内自成天地，向上向下皆无尽头。</span></div>';
+  body+='<div class="sec"><h4>服务</h4></div>';
+  var btns=[];
+  btns.push({t:'走进 '+({village:'村舍',town:'镇阁',city:'城楼',nation:'王宫'}[kind]),cls:'primary',fn:function(){
+    enterInterior({kind:kind,ikey:p.id,floor:0,depth:0,iname:p.n});
+  }});
+  btns.push({t:'歇息（'+restCost+' 灵石）',cls:'',fn:function(){
+    if(S.stones<restCost){ toast('灵石不足'); return; }
+    S.stones-=restCost; var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+    toast('一夜好眠，气机尽复'); closeModal(); renderChar(); renderHUD();
+  }});
+  if(kind!=='village'){
+    btns.push({t:'转职堂',fn:function(){ closeModal(); switchTab('class'); toast('在「职业」面板中择一新职业'); }});
+    btns.push({t:'铁匠铺（随机装备）',fn:function(){
+      var cost=Math.round(180+S.level*40);
+      if(S.stones<cost){ toast('灵石不足'); return; }
+      S.stones-=cost;
+      var e=genEquip(Math.max(1,S.level+Math.round(dangerLv()*0.4)),kind==='city'?0.35:0.15);
+      S.equips.push(e);
+      openModal(p.n,'<div style="font-size:13px;line-height:2">铁匠递来一物：<br><b class="r'+e.r+'" style="font-size:15px">'+
+        e.name+'</b><br><span style="color:#8b8fa0">'+equipDesc(e)+'</span></div>',
+        [{t:'收下',cls:'primary',fn:closeModal}]);
+      renderChar();
+    }});
+  }
+  if(kind==='city'||kind==='nation'){
+    btns.push({t:'拍卖行',fn:function(){ openAuction(p); }});
+  }
+  if(kind==='nation'){
+    btns.push({t:'领取王命赏金',fn:function(){
+      var key='bounty_'+MAP.key;
+      if(S.flags[MAP.key][key]){ toast('本界王命已领'); return; }
+      var gain=Math.round(200+S.level*22);
+      S.flags[MAP.key][key]=1; S.stones+=gain;
+      toast('王命赏金 +'+num(gain)+' 灵石'); closeModal(); renderHUD(); renderChar();
+    }});
+  }
+  openModal(p.n,body,[{t:'离开',fn:closeModal}].concat(btns));
+  /* 商品直接列出 */
+  var goods='<div class="sec" style="margin-top:14px"><h4>货架</h4>';
+  shopGoods.forEach(function(id){
+    var it=ITEMS[id];
+    goods+='<div class="item"><div class="ic">'+it.ic+'</div><div class="nm"><b class="r'+it.r+'">'+it.n+
+      '</b><span>'+it.d+'</span></div><button class="btn sm" data-buy="'+id+'" data-price="'+it.price+'">'+
+      it.price+' 灵石</button></div>';
+  });
+  goods+='</div>';
+  el('mBody').innerHTML=body+goods;
+  el('mBody').querySelectorAll('[data-buy]').forEach(function(b){
+    b.onclick=function(){ buyItem(b.dataset.buy,parseInt(b.dataset.price,10)); };
+  });
+}
+
+function buyItem(id,price){
+  if(S.stones<price){ toast('灵石不足'); return; }
+  S.stones-=price;
+  S.items[id]=(S.items[id]||0)+1;
+  toast('购得 '+ITEMS[id].n);
+  renderHUD(); renderChar(); renderBag();
+}
+
+function openAuction(p){
+  var rng=mulberry32(hashStr('auction'+p.id+S.level));
+  var list=[];
+  for(var i=0;i<3;i++){
+    var e=genEquip(Math.max(1,S.level+30),0.7);
+    e.price=Math.round((e.atk*10+e.def*10+e.hp*1.6+e.mp*2)*2.2+500);
+    list.push(e);
+  }
+  var body='<div style="font-size:12px;color:#8b8fa0;margin-bottom:10px">拍卖行只此一槌，价高者得。</div>';
+  list.forEach(function(e,i){
+    body+='<div class="item"><div class="ic">'+(e.ic||'⚔️')+'</div><div class="nm"><b class="r'+e.r+'">'+e.name+
+      '</b><span>'+equipDesc(e)+'</span></div><button class="btn sm" data-auc="'+i+'">'+num(e.price)+'</button></div>';
+  });
+  openModal('拍卖行 · '+p.n,body,[{t:'离开',fn:closeModal}]);
+  el('mBody').querySelectorAll('[data-auc]').forEach(function(b){
+    b.onclick=function(){
+      var e=list[parseInt(b.dataset.auc,10)];
+      if(S.stones<e.price){ toast('灵石不足'); return; }
+      S.stones-=e.price; S.equips.push(e);
+      toast('拍得 '+e.name); renderHUD(); renderChar();
+      b.disabled=true;
+    };
+  });
+}
+
+/* ---- 神秘小店 ---- */
+function openShop(p){
+  var rng=mulberry32(hashStr('shop'+p.id));
+  var stock=['herb','qi','key','talent','relic'];
+  if(rng()<0.34) stock.push('reincPill');
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2;margin-bottom:10px">'+
+    '店主是个蒙面人，柜上摆着说不清来历的东西。</div><div class="sec"><h4>货架</h4>';
+  stock.forEach(function(id){
+    var it=ITEMS[id];
+    var price=Math.round(it.price*(id==='relic'?1:1.1));
+    body+='<div class="item"><div class="ic">'+it.ic+'</div><div class="nm"><b class="r'+it.r+'">'+it.n+
+      '</b><span>'+it.d+'</span></div><button class="btn sm" data-buy="'+id+'" data-price="'+price+'">'+
+      price+' 灵石</button></div>';
+  });
+  body+='</div>';
+  body+='<div class="sec"><h4>奇异藏品</h4>';
+  var e1=genEquip(Math.max(1,S.level+20),0.6);
+  e1.price=Math.round((e1.atk*8+e1.def*8+e1.hp*1.2+e1.mp*1.5)*2+400);
+  body+='<div class="item"><div class="ic">'+(e1.ic||'⚔️')+'</div><div class="nm"><b class="r'+e1.r+'">'+e1.name+
+    '</b><span>'+equipDesc(e1)+'</span></div><button class="btn sm" data-shopEq="1">'+num(e1.price)+'</button></div>';
+  body+='</div>';
+  openModal('神秘小店',body,[{t:'离开',fn:closeModal},
+    {t:'走进店内',cls:'primary',fn:function(){ enterInterior({kind:'shop',ikey:p.id,floor:0,depth:0,iname:'神秘小店'}); }}]);
+  el('mBody').querySelectorAll('[data-buy]').forEach(function(b){
+    b.onclick=function(){ buyItem(b.dataset.buy,parseInt(b.dataset.price,10)); };
+  });
+  var eb=el('mBody').querySelector('[data-shopEq]');
+  if(eb) eb.onclick=function(){
+    if(S.stones<e1.price){ toast('灵石不足'); return; }
+    S.stones-=e1.price; S.equips.push(e1); eb.disabled=true;
+    toast('购得 '+e1.name); renderHUD(); renderChar();
+  };
+}
+
+/* ---- 流浪商人 ---- */
+function openMerchant(p){
+  var rng=mulberry32(hashStr('mer_'+p.id+'_'+Math.floor(S.kills/5)));
+  var hasTalisman=rng()<0.55;
+  var tPrice=Math.round(2400+S.level*120);
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2;margin-bottom:10px">'+
+    '“天穹之大，无奇不有。客官，看看这个？”</div>';
+  body+='<div class="item"><div class="ic">🌿</div><div class="nm"><b class="r1">回春丹</b><span>恢复 35% 气血</span></div>'+
+    '<button class="btn sm" data-buy="herb" data-price="40">40 灵石</button></div>';
+  body+='<div class="item"><div class="ic">🔮</div><div class="nm"><b class="r4">天赋石</b><span>永久 +3 天资点</span></div>'+
+    '<button class="btn sm" data-buy="talent" data-price="600">600 灵石</button></div>';
+  if(hasTalisman){
+    body+='<div class="item"><div class="ic">📜</div><div class="nm"><b class="r5">转世符</b>'+
+      '<span>随机觉醒一门转世职业</span></div><button class="btn sm" id="buyTalisman">'+num(tPrice)+'</button></div>';
+  }
+  var e=genEquip(Math.max(1,S.level+35),0.5);
+  e.price=Math.round((e.atk*9+e.def*9+e.hp*1.3+e.mp*1.6)*1.8+600);
+  body+='<div class="item"><div class="ic">'+(e.ic||'⚔️')+'</div><div class="nm"><b class="r'+e.r+'">'+e.name+
+    '</b><span>'+equipDesc(e)+'</span></div><button class="btn sm" id="buyMerEq">'+num(e.price)+'</button></div>';
+  openModal('流浪商人',body,[{t:'送客',fn:closeModal}]);
+  el('mBody').querySelectorAll('[data-buy]').forEach(function(b){
+    b.onclick=function(){ buyItem(b.dataset.buy,parseInt(b.dataset.price,10)); };
+  });
+  var bt=el('buyTalisman');
+  if(bt) bt.onclick=function(){
+    if(S.stones<tPrice){ toast('灵石不足'); return; }
+    S.stones-=tPrice; S.items.talisman=(S.items.talisman||0)+1;
+    bt.disabled=true; toast('得到 转世符'); renderHUD(); renderBag();
+  };
+  var be=el('buyMerEq');
+  if(be) be.onclick=function(){
+    if(S.stones<e.price){ toast('灵石不足'); return; }
+    S.stones-=e.price; S.equips.push(e); be.disabled=true;
+    toast('购得 '+e.name); renderHUD(); renderChar();
+  };
+}
+
+/* ---- 宝箱 ---- */
+function openChest(p){
+  var rng=mulberry32(hashStr('chest'+p.id));
+  var gold=Math.round((60+S.level*18)*(1+Math.random()));
+  var loot=[];
+  var r=rng();
+  if(r<0.35) loot.push(['herb',ri(Math.random,2,4)]);
+  else if(r<0.6) loot.push(['crystal',1]);
+  else if(r<0.78) loot.push(['key',1]);
+  else loot.push(['relic',1]);
+  S.stones+=gold;
+  loot.forEach(function(l){ S.items[l[0]]=(S.items[l[0]]||0)+l[1]; });
+  var body='<div style="text-align:center;padding:10px 0 18px"><div style="font-size:52px">🎁</div>'+
+    '<div style="color:#f0d894;font-size:15px;margin-top:8px">灵石 +'+num(gold)+'</div>'+
+    '<div style="color:#a9b2c4;font-size:13px;margin-top:6px">'+
+    loot.map(function(l){return ITEMS[l[0]].n+' ×'+l[1];}).join('　')+'</div></div>';
+  var dropEq=rng()<0.35;
+  var e=null;
+  if(dropEq){ e=genEquip(Math.max(1,S.level+10),0.25); S.equips.push(e);
+    body+='<div style="text-align:center;font-size:13px;color:#c58ae8">装备：'+e.name+'（'+equipDesc(e)+'）</div>';
+  }
+  p.gone=true;
+  S.flags[MAP.key][p.id]=1;
+  openModal('野生宝箱',body,[{t:'收好',cls:'primary',fn:closeModal}]);
+  renderHUD(); renderChar(); saveGame(true);
+}
+
+/* ---- 秘境 ---- */
+function openSecret(p){
+  var hasKey=(S.items.key||0)>0;
+  var cost=Math.round(120+S.level*8);
+  var depth=3+ri(Math.random,1,3);
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2">'+
+    esc(p.n)+'　界壁如水，内有 <b style="color:#c58ae8">'+depth+'</b> 重天地，可一层层往下走。<br>'+
+    '越深越凶，最深处的守关者一倒，此间机缘尽归你所有。</div>'+
+    '<div style="margin-top:12px;font-size:12.5px;color:#8b8fa0">消耗：秘境钥 ×1 或 '+num(cost)+' 灵石</div>';
+  var btns=[{t:'离开',fn:closeModal}];
+  btns.push({t:hasKey?'用秘境钥进入':'付灵石进入',cls:'primary',fn:function(){
+    if(hasKey){ S.items.key--; }
+    else if(S.stones>=cost){ S.stones-=cost; }
+    else { toast('灵石不足'); return; }
+    enterInterior({kind:'secret',ikey:p.id,floor:0,depth:depth,iname:p.n});
+    renderHUD();
+  }});
+  openModal(p.n,body,btns);
+}
+
+/* ---- 魔物森林 ---- */
+function openForest(p){
+  var depth=3+ri(Math.random,1,2);
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2">'+
+    esc(p.n||'魔物森林')+'　林子里树影重合，看不见出路。<br>'+
+    '内有 <b style="color:#7fc08a">'+depth+'</b> 重林窟，兽群盘踞，深处有一头首领守着猎场。</div>';
+  openModal('魔物森林',body,[{t:'退出去',fn:closeModal},
+    {t:'踏入林中',cls:'primary',fn:function(){
+      enterInterior({kind:'forest',ikey:p.id,floor:0,depth:depth,iname:p.n||'魔物森林'});
+    }}]);
+}
+
+/* ---- 载具 ---- */
+function openVehicle(p){
+  var body='<div style="text-align:center;padding:6px 0 14px"><div style="font-size:52px">🛸</div></div>'+
+    '<div style="font-size:12.5px;color:#a9b2c4;line-height:2;text-align:center">'+
+    '一架不知何人所造的浮空之物，静静悬在草上。<br>坐上去，脚程可快上三成。</div>';
+  var btns=[{t:'离开',fn:closeModal}];
+  btns.push({t:'进入舱内',cls:'primary',fn:function(){
+    enterInterior({kind:'shop',ikey:p.id,floor:0,depth:0,iname:'载具舱内'});
+  }});
+  if(!S.mount){
+    btns.push({t:'乘上载具',cls:'primary',fn:function(){
+      S.mount=true; closeModal(); toast('获得载具：脚程提升，可跨中世界'); renderHUD(); saveGame(true);
+    }});
+  } else {
+    btns.push({t:'已驾驭',fn:closeModal});
+  }
+  openModal('神秘载具',body,btns);
+}
+
+/* ---- 天穹之门 ---- */
+function openGate(p){
+  var body='<div style="text-align:center;padding:6px 0 14px"><div style="font-size:52px">🚪</div></div>'+
+    '<div style="font-size:12.5px;color:#a9b2c4;line-height:2;text-align:center">'+
+    '门后是层层叠叠的世界。<br>越往深处，魔物越强，机缘也越重。</div>';
+  openModal('天穹之门',body,[{t:'离开',fn:closeModal},
+    {t:'推开此门',cls:'primary',fn:function(){ closeModal(); openTree(); }}]);
+}
+
+/* ---- 命运之台 ---- */
+function openFate(p){
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2">'+
+    '石台上刻着三行小字，据说是天穹立下时就有的：<br>'+
+    '<span style="color:#e8b84a">半神血脉　0.00031%</span><br>'+
+    '<span style="color:#c58ae8">纯血种　　0.000000001%</span><br>'+
+    '<span style="color:#e8705a">管理员天命　1 / 3,500,000,000,000,000</span></div>'+
+    '<div style="margin-top:14px;font-size:12.5px;color:#8b8fa0">已掷天命 <b style="color:#f0d894">'+num(S.rolls.total)+
+    '</b> 次　每次 100 灵石</div>'+
+    '<div style="margin-top:10px;font-size:12px;color:#8b8fa0">当前血脉：'+
+    ({none:'凡人',demi:'半神',pure:'纯血种',admin:'管理员'})[S.blood]+'</div>';
+  var btns=[{t:'离开',fn:closeModal},
+    {t:'掷 1 次',fn:function(){ doFateRoll(1); }},
+    {t:'掷 100 次',fn:function(){ doFateRoll(100); }},
+    {t:'掷 100000 次',cls:'primary',fn:function(){ doFateRoll(100000); }}];
+  openModal('命运之台',body,btns);
+}
+function doFateRoll(times){
+  var cost=times*100;
+  if(S.stones<cost){ toast('灵石不足（需 '+num(cost)+'）'); return; }
+  S.stones-=cost;
+  var hit='';
+  for(var i=0;i<times;i++){
+    S.rolls.total++;
+    var r=Math.random();
+    if(r<1e-9){ S.blood='pure'; S.rolls.pure++; hit='pure'; break; }
+    else if(r<0.0000031){ S.blood='demi'; S.rolls.demi++; hit='demi'; break; }
+    else if(r<0.0000031+1/3.5e15){ S.blood='admin'; S.rolls.admin++; hit='admin'; break; }
+  }
+  var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+  if(hit){
+    var nm={pure:'纯血种',demi:'半神',admin:'管理员'}[hit];
+    openModal('天命已定','<div style="text-align:center;padding:20px 0;font-size:18px;color:#f0a060">'+
+      '✦ 血脉觉醒：'+nm+' ✦</div><div style="text-align:center;color:#a9b2c4;font-size:13px">'+
+      '你掷了 '+num(S.rolls.total)+' 次，天穹终于回应。</div>',
+      [{t:'领受',cls:'primary',fn:function(){closeModal();renderHUD();renderChar();}}]);
+  } else {
+    toast('掷 '+num(times)+' 次，天命未至');
+    renderHUD(); renderChar();
+    if(el('modal').classList.contains('hidden')===false) openFate({n:'命运之台'});
+  }
+}
+
+/* ---- 天穹之柱 ---- */
+function openAltar(p){
+  if(S.level<10000){
+    openModal('天穹之柱','<div style="font-size:13px;color:#a9b2c4;line-height:2.1">'+
+      '柱身没入云层，柱上刻着一行字：<br><br>'+
+      '<span style="color:#f0d894">“欲登此柱者，须尽此界之极——一万级。”</span><br><br>'+
+      '你当前 Lv.'+S.level+'，还差 '+num(10000-S.level)+' 级。</div>',
+      [{t:'退下',fn:closeModal}]);
+    return;
+  }
+  openModal('天穹之柱','<div style="font-size:13px;color:#a9b2c4;line-height:2.1">'+
+    '柱顶有光。世界最终 BOSS 正在等你。<br>胜者，即为新的管理员。</div>',
+    [{t:'再等等',fn:closeModal},{t:'登柱挑战',cls:'primary',fn:function(){
+      closeModal();
+      var lv=dangerLv()+800;
+      startBattle({title:'世界终末 · 天穹之主',chain:[makeFoe('天穹之主','🌑',lv,true)],final:true});
+    }}]);
+}
+
+/* ---------------- 战斗 ---------------- */
+function makeFoe(name,em,lv,boss){
+  var k=boss?1:1;
+  var hp=Math.round((25+lv*14)*(boss?5.2:1));
+  return {name:name,em:em,lv:lv,
+    hp:hp,hpMax:hp,
+    atk:Math.round((5+lv*2.0)*(boss?1.45:1)),
+    def:Math.round(lv*0.9*(boss?1.35:1)),
+    boss:!!boss,
+    exp:Math.round((10+lv*11)*(boss?4.5:1)),
+    stones:Math.round((6+lv*3)*(boss?7:1))};
+}
+function startWildBattle(m){
+  var f=makeFoe(m.name,m.em,m.lv,!!m.boss);
+  startBattle({title:m.boss?'首领战':'遭遇战',chain:[f],mob:m});
+}
+function startBattle(opts){
+  BATTLE={
+    title:opts.title||'战斗',
+    chain:opts.chain, idx:0, total:opts.chain.length,
+    foe:opts.chain[0], round:1, busy:false, over:false,
+    log:[], shield:0, pbuff:null, fbuff:null, dot:null, fstun:0,
+    mob:opts.mob||null, final:!!opts.final, secret:!!opts.secret, dungeon:!!opts.dungeon
+  };
+  el('bTitle').textContent=BATTLE.title+(BATTLE.total>1?'（1/'+BATTLE.total+'）':'');
+  el('bRound').textContent='第 1 回合';
+  el('uPlayer').querySelector('.avatar').textContent=(CLASS_MAP[S.cls]||{}).em||'🧑';
+  el('uFoe').querySelector('.avatar').textContent=BATTLE.foe.em;
+  el('blog').innerHTML='';
+  addLog('（遭遇 '+BATTLE.foe.name+' Lv.'+BATTLE.foe.lv+'）','sys');
+  el('battle').classList.remove('hidden');
+  renderSkills(); updateBars();
+  if(BATTLE.foe.boss) addLog('强敌气息压得人喘不过气。','foe');
+}
+
+function renderSkills(){
+  var c=CLASS_MAP[S.cls];
+  var bar=el('skillBar');
+  bar.innerHTML='';
+  c.skills.forEach(function(id){
+    var sk=SKILLS[id];
+    var b=document.createElement('button');
+    b.className='skill';
+    b.innerHTML='<span class="mp">'+sk.mp+' 灵</span><b>'+sk.n+'</b><span>'+sk.d+'</span>';
+    b.onclick=function(){ playerAct('skill',id); };
+    b.dataset.skill=id;
+    bar.appendChild(b);
+  });
+  var atkBtn=document.createElement('button');
+  atkBtn.className='skill';
+  atkBtn.innerHTML='<b>普通攻击</b><span>不耗灵力</span>';
+  atkBtn.onclick=function(){ playerAct('normal'); };
+  bar.appendChild(atkBtn);
+  var flee=document.createElement('button');
+  flee.className='skill';
+  flee.innerHTML='<b>撤退</b><span>首领战无法脱身</span>';
+  flee.onclick=function(){ playerAct('flee'); };
+  bar.appendChild(flee);
+  refreshSkillState();
+}
+function refreshSkillState(){
+  var st=stats();
+  el('skillBar').querySelectorAll('.skill').forEach(function(b){
+    var id=b.dataset.skill;
+    if(!id) return;
+    b.disabled=BATTLE.busy||BATTLE.over||SKILLS[id].mp>S.mp;
+  });
+}
+function addLog(txt,cls){
+  var d=document.createElement('div');
+  d.className=cls||'';
+  d.innerHTML=txt;
+  var log=el('blog');
+  log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+}
+function updateBars(){
+  var st=stats();
+  el('uhpB').style.width=clamp(S.hp/st.hpMax*100,0,100)+'%';
+  el('uhpT').textContent=num(Math.max(0,Math.round(S.hp)))+' / '+num(st.hpMax)+(BATTLE&&BATTLE.shield>0?('　盾 '+num(BATTLE.shield)):'');
+  el('unPlayer').textContent=S.name+' Lv.'+S.level;
+  if(BATTLE){
+    var f=BATTLE.foe;
+    el('fhpB').style.width=clamp(f.hp/f.hpMax*100,0,100)+'%';
+    el('fhpT').textContent=num(Math.max(0,Math.round(f.hp)))+' / '+num(f.hpMax);
+    el('unFoe').textContent=f.name+' Lv.'+f.lv;
+  }
+}
+function floatOn(sel,txt,color){
+  var host=el('stage');
+  var gr=host.getBoundingClientRect();
+  var sp=document.createElement('div');
+  sp.className='float';
+  sp.textContent=txt;
+  sp.style.color=color;
+  sp.style.left=(gr.width/2+(Math.random()*80-40))+'px';
+  sp.style.top=(gr.height/2+(Math.random()*60-30))+'px';
+  host.appendChild(sp);
+  setTimeout(function(){ sp.remove(); },950);
+}
+
+function calcDmg(atk,mult,def,extra){
+  var base=atk*mult-def*0.55;
+  base=Math.max(atk*0.18,base);
+  var v=base*(0.88+Math.random()*0.24);
+  var crit=Math.random()*100<((extra&&extra.crit)||0);
+  if(crit) v*=1.85;
+  return {v:Math.max(1,Math.round(v)),crit:crit};
+}
+
+function playerAct(kind,skillId){
+  if(!BATTLE||BATTLE.busy||BATTLE.over) return;
+  var st=stats(), f=BATTLE.foe, sk=skillId?SKILLS[skillId]:null;
+  BATTLE.busy=true; refreshSkillState();
+  var dmgMul=(BATTLE.pbuff&&BATTLE.pbuff.dmg)?1+BATTLE.pbuff.dmg/100:1;
+
+  if(kind==='flee'){
+    if(f.boss){ addLog('首领战无处可退！','sys'); BATTLE.busy=false; refreshSkillState(); return; }
+    if(Math.random()<0.55){
+      addLog('你退出了战斗。','sys');
+      endBattle(false,true); return;
+    }
+    addLog('撤退失败！','foe');
+    setTimeout(enemyTurn,600); return;
+  }
+  if(kind==='normal'){
+    var r=calcDmg(st.atk*dmgMul,1,f.def,{crit:st.crit});
+    f.hp-=r.v;
+    addLog('你挥出一击，造成 <span class="dmg">'+num(r.v)+'</span>'+(r.crit?'（暴击！）':''),'dmg');
+    floatOn('','-'+num(r.v),'#ef8a7c');
+    updateBars();
+    afterPlayer();
+    return;
+  }
+  /* 技能 */
+  if(sk.mp>S.mp){ addLog('灵力不足。','sys'); BATTLE.busy=false; refreshSkillState(); return; }
+  S.mp-=sk.mp;
+  addLog('【'+sk.n+'】','sys');
+  if(sk.type==='atk'||sk.type==='blood'){
+    if(sk.type==='blood'){
+      var cost=Math.round(st.hpMax*0.12);
+      S.hp=Math.max(1,S.hp-cost);
+      addLog('以 '+num(cost)+' 气血为祭。','foe');
+    }
+    var mult=sk.mult*dmgMul;
+    var defUse=sk.pierce?f.def*0.35:f.def;
+    var rr=calcDmg(st.atk,mult,defUse,{crit:st.crit+(sk.crit||0)});
+    f.hp-=rr.v;
+    addLog('造成 <span class="dmg">'+num(rr.v)+'</span> 伤害'+(rr.crit?'（暴击！）':''),'dmg');
+    floatOn('','-'+num(rr.v),'#ef8a7c');
+    if(sk.lifesteal){
+      var heal=Math.round(rr.v*sk.lifesteal);
+      S.hp=Math.min(st.hpMax,S.hp+heal);
+      addLog('噬取 <span class="heal">'+num(heal)+'</span> 气血。','heal');
+    }
+  } else if(sk.type==='heal'){
+    var h=Math.round(st.hpMax*sk.mult);
+    S.hp=Math.min(st.hpMax,S.hp+h);
+    addLog('恢复 <span class="heal">'+num(h)+'</span> 气血。','heal');
+    floatOn('','+'+num(h),'#7fd8a8');
+    if(sk.shield){ BATTLE.shield=Math.round(st.hpMax*sk.shield); }
+    if(sk.cleanse){ BATTLE.dot=null; }
+  } else if(sk.type==='holy'){
+    var r3=calcDmg(st.atk,sk.mult*dmgMul,f.def,{crit:st.crit});
+    f.hp-=r3.v;
+    var h3=Math.round(r3.v*0.35);
+    S.hp=Math.min(st.hpMax,S.hp+h3);
+    addLog('佛光伤敌 <span class="dmg">'+num(r3.v)+'</span>，自身回血 <span class="heal">'+num(h3)+'</span>','dmg');
+    floatOn('','-'+num(r3.v),'#ef8a7c');
+  } else if(sk.type==='dot'){
+    var r4=calcDmg(st.atk,sk.mult*dmgMul,f.def,{crit:0});
+    f.hp-=r4.v;
+    BATTLE.dot={dmg:Math.max(1,Math.round(st.atk*0.35)),turns:sk.turns};
+    addLog('造成 '+num(r4.v)+' 伤害并使其中毒 '+sk.turns+' 回合。','dmg');
+    floatOn('','-'+num(r4.v),'#ef8a7c');
+  } else if(sk.type==='buff'){
+    BATTLE.pbuff={dodge:sk.buff.dodge||0,crit:sk.buff.crit||0,dmg:sk.buff.dmg||0,
+      armor:sk.buff.armor||0,turns:sk.buff.turns};
+    addLog('状态提升：'+sk.d,'heal');
+  } else if(sk.type==='shield'){
+    BATTLE.shield=Math.round(st.hpMax*sk.mult);
+    addLog('获得 '+num(BATTLE.shield)+' 点护盾。','heal');
+  } else if(sk.type==='stun'){
+    BATTLE.fstun=1;
+    addLog('敌人被缚，下一回合无法行动。','sys');
+  } else if(sk.type==='debuff'){
+    BATTLE.fbuff={atk:sk.debuff.atk,turns:sk.debuff.turns};
+    addLog('敌人攻击被削弱。','sys');
+  }
+  updateBars();
+  afterPlayer();
+}
+
+function afterPlayer(){
+  var f=BATTLE.foe;
+  if(f.hp<=0){ winRound(); return; }
+  setTimeout(enemyTurn,620);
+}
+
+function enemyTurn(){
+  if(!BATTLE||BATTLE.over) return;
+  var st=stats(), f=BATTLE.foe;
+  /* 中毒结算 */
+  if(BATTLE.dot&&BATTLE.dot.turns>0){
+    f.hp-=BATTLE.dot.dmg; BATTLE.dot.turns--;
+    addLog('毒性发作，'+f.name+' 损失 '+num(BATTLE.dot.dmg)+' 气血。','dmg');
+    if(f.hp<=0){ updateBars(); winRound(); return; }
+    if(BATTLE.dot.turns<=0) BATTLE.dot=null;
+  }
+  if(BATTLE.fstun>0){
+    BATTLE.fstun--;
+    addLog(f.name+' 被束缚，动弹不得。','sys');
+    nextRound(); return;
+  }
+  var atkMul=1;
+  if(BATTLE.fbuff&&BATTLE.fbuff.turns>0){ atkMul=1+BATTLE.fbuff.atk/100; BATTLE.fbuff.turns--; }
+  var dodge=st.dodge+(BATTLE.pbuff?BATTLE.pbuff.dodge:0);
+  if(Math.random()*100<dodge){
+    addLog('你侧身避开了攻击。','heal');
+    nextRound(); return;
+  }
+  var d=calcDmg(f.atk*atkMul,1,st.def,{crit:8});
+  var armor=BATTLE.pbuff?BATTLE.pbuff.armor:0;
+  if(armor) d.v=Math.round(d.v*(1-armor/100));
+  if(BATTLE.shield>0){
+    var ab=Math.min(BATTLE.shield,d.v);
+    BATTLE.shield-=ab; d.v-=ab;
+    addLog('护盾抵去 '+num(ab)+' 点伤害。','sys');
+  }
+  S.hp-=d.v;
+  var u=el('uPlayer'); u.classList.add('hit');
+  setTimeout(function(){ u.classList.remove('hit'); },160);
+  addLog(f.name+' 攻来，你受到 <span class="dmg">'+num(d.v)+'</span> 伤害'+(d.crit?'（暴击）':''),'foe');
+  floatOn('','-'+num(d.v),'#e8705a');
+  updateBars(); renderChar();
+  if(S.hp<=0){ loseBattle(); return; }
+  nextRound();
+}
+
+function nextRound(){
+  if(!BATTLE||BATTLE.over) return;
+  BATTLE.round++;
+  if(BATTLE.pbuff){ BATTLE.pbuff.turns--; if(BATTLE.pbuff.turns<=0) BATTLE.pbuff=null; }
+  el('bRound').textContent='第 '+BATTLE.round+' 回合';
+  BATTLE.busy=false;
+  refreshSkillState();
+}
+
+function winRound(){
+  if(!BATTLE) return;
+  var f=BATTLE.foe;
+  f.hp=0; updateBars();
+  addLog('★ 击破 '+f.name+'！','sys');
+  if(BATTLE.idx<BATTLE.total-1){
+    BATTLE.busy=true; refreshSkillState();
+    addLog('（下一重试炼将至……）','sys');
+    setTimeout(function(){
+      BATTLE.idx++;
+      BATTLE.foe=BATTLE.chain[BATTLE.idx];
+      BATTLE.total=BATTLE.chain.length;
+      BATTLE.fstun=0; BATTLE.dot=null; BATTLE.fbuff=null; BATTLE.round=1;
+      el('bTitle').textContent=BATTLE.title+(BATTLE.total>1?('（'+(BATTLE.idx+1)+'/'+BATTLE.total+'）'):'');
+      el('bRound').textContent='第 1 回合';
+      el('uFoe').querySelector('.avatar').textContent=BATTLE.foe.em;
+      addLog('（遭遇 '+BATTLE.foe.name+' Lv.'+BATTLE.foe.lv+'）','sys');
+      updateBars(); BATTLE.busy=false; refreshSkillState();
+    },800);
+    return;
+  }
+  BATTLE.over=true; BATTLE.busy=true;
+  /* 奖励 */
+  var exp=0,stones=0;
+  BATTLE.chain.forEach(function(x){ exp+=x.exp; stones+=x.stones; });
+  S.exp+=exp; S.stones+=stones; S.kills++;
+  var lines=['修为 +'+num(exp),'灵石 +'+num(stones)];
+  var drops=[];
+  var dropChance=BATTLE.secret?1:(f.boss?1:0.28);
+  if(Math.random()<dropChance){
+    var e=genEquip(Math.max(1,S.level+8),BATTLE.secret?0.4:(f.boss?0.5:0.1));
+    S.equips.push(e); drops.push(e);
+    lines.push('装备：'+e.name);
+  }
+  if(Math.random()<(BATTLE.secret?0.3:0.05)){
+    S.items.talisman=(S.items.talisman||0)+1;
+    lines.push('✦ 转世符 ×1');
+  }
+  if(BATTLE.dungeon&&Math.random()<0.3){
+    S.items.reincPill=(S.items.reincPill||0)+1;
+    lines.push('☯️ 轮回丹 ×1');
+  }
+  if(BATTLE.secret){ S.items.crystal=(S.items.crystal||0)+2; lines.push('灵晶 ×2'); }
+  if(BATTLE.mob){ BATTLE.mob.dead=true; }
+  addDaily('kills',1);
+  if(BATTLE.dungeon) addDaily('clears',1);
+  var body='<div style="text-align:center;padding:6px 0 14px;font-size:46px">'+
+    (BATTLE.final?'🌑':'🏆')+'</div>'+
+    '<div style="text-align:center;font-size:14px;color:#f0d894;line-height:2">'+
+    lines.join('<br>')+'</div>';
+  if(drops.length){
+    body+='<div style="text-align:center;margin-top:10px;font-size:12.5px;color:#c58ae8">'+
+      drops.map(function(d){return d.name+'（'+equipDesc(d)+'）';}).join('<br>')+'</div>';
+  }
+  var wasFinal=BATTLE.final, wasDungeon=!!BATTLE.dungeon;
+  el('battle').classList.add('hidden');
+  checkLevelUp();
+  BATTLE=null;
+  renderHUD(); renderChar(); renderBag();
+  saveGame(true);
+  openModal(wasFinal?'世界已终':(wasDungeon?'秘境已通':'胜'),body,[{t:'继续',cls:'primary',fn:function(){
+    closeModal();
+    if(wasFinal) ascend();
+    else if(wasDungeon){ toast('守关者已倒，此间机缘尽归你'); exitInterior(); }
+  }}]);
+}
+
+function endBattle(win,fled){
+  el('battle').classList.add('hidden');
+  BATTLE=null;
+  renderHUD(); renderChar();
+}
+function loseBattle(){
+  var lost=Math.round(S.stones*0.1);
+  S.stones=Math.max(0,S.stones-lost);
+  var st=stats();
+  S.hp=Math.round(st.hpMax*0.4); S.mp=Math.round(st.mpMax*0.4);
+  el('battle').classList.add('hidden');
+  BATTLE=null;
+  var inside=MAP.isInterior;
+  if(inside) exitInterior();
+  S.px=MAP.start.x; S.py=MAP.start.y;
+  openModal('力竭','<div style="text-align:center;padding:10px 0;font-size:15px;color:#e8705a">'+
+    '你倒在野地里。</div><div style="text-align:center;color:#a9b2c4;font-size:13px;line-height:2">'+
+    (inside?'醒来时，人已被抬出那栋建筑。<br>':'再睁眼时，人已回到中央洲。<br>')+
+    '散落灵石 '+num(lost)+'。</div>',
+    [{t:'起身',cls:'primary',fn:closeModal}]);
+  renderHUD(); renderChar();
+}
+
+/* ---------------- 升级 ---------------- */
+var __pendingFinal2=false;
+function checkLevelUp(){
+  var ups=0;
+  var cls=CLASS_MAP[S.cls]||CLASSES[0];
+  var cap=maxLvOf(cls);
+  var lastRealm=realmName(cls,S.level);
+  while(S.level<cap&&S.exp>=expNeed(S.level)){
+    S.exp-=expNeed(S.level);
+    S.level++; S.pts+=talentPerLevel(); ups++;
+    var rn=realmName(cls,S.level);
+    if(rn!==lastRealm){ toast('★ 境界突破：'+rn); lastRealm=rn; }
+  }
+  if(S.level>=cap){ S.exp=0; }
+  if(ups>0){
+    var st=stats();
+    S.hp=st.hpMax; S.mp=st.mpMax;
+    toast('修为精进 Lv.'+S.level+'（'+realmName(cls,S.level)+'）　天资 +'+(ups*talentPerLevel()));
+  }
+  var st2=stats();
+  S.hp=Math.min(S.hp,st2.hpMax); S.mp=Math.min(S.mp,st2.mpMax);
+}
+
+/* ---------------- 物品 ------------- */
+function useItem(id){
+  var it=ITEMS[id]; if(!it||!it.use) return;
+  if(!S.items[id]) return;
+  var st=stats();
+  if(it.use==='hp35'){ S.hp=Math.min(st.hpMax,S.hp+st.hpMax*0.35); toast('气血回复'); }
+  if(it.use==='mp40'){ S.mp=Math.min(st.mpMax,S.mp+st.mpMax*0.4); toast('灵力回复'); }
+  if(it.use==='talent'){ S.pts+=3; toast('天资 +3'); }
+  if(it.use==='reinc'){ askReincarn(true); return; }
+  if(it.use==='talisman'){
+    var locked=CLASSES.filter(function(c){return (c.kind==='hidden'||c.kind==='neutral')&&!S.unlocked[c.id];});
+    if(!locked.length){ toast('所有转世职业皆已觉醒'); return; }
+    var c=pick(Math.random,locked);
+    S.unlocked[c.id]=true; S.pts+=c.bonus||0;
+    S.items[id]--;
+    openModal('转世觉醒','<div style="text-align:center;padding:14px 0"><div style="font-size:46px">'+c.em+'</div>'+
+      '<div style="font-size:16px;color:#c58ae8;margin-top:8px">'+c.name+'</div>'+
+      '<div style="font-size:12.5px;color:#a9b2c4;margin-top:8px">'+c.desc+'<br>天资补偿 +'+(c.bonus||0)+
+      '（初始 '+c.pts+' 点，合计 '+(c.pts+(c.bonus||0))+'）</div></div>',
+      [{t:'领受',cls:'primary',fn:function(){ closeModal(); renderChar(); renderClassPane(); }}]);
+    renderHUD(); renderChar(); saveGame(true);
+    return;
+  }
+  S.items[id]--;
+  if(S.items[id]<=0) delete S.items[id];
+  renderBag(); renderChar(); renderHUD();
+}
+function sellItem(id){
+  var it=ITEMS[id];
+  if(!S.items[id]) return;
+  S.items[id]--; S.stones+=it.price;
+  if(S.items[id]<=0) delete S.items[id];
+  toast('卖出 '+it.n+' +'+it.price); renderBag(); renderHUD(); renderChar();
+}
+function equipItem(i){
+  var e=S.equips[i]; if(!e) return;
+  var old=S.worn[e.slot];
+  S.equips.splice(i,1);
+  if(old) S.equips.push(old);
+  S.worn[e.slot]=e;
+  var st=stats(); S.hp=Math.min(S.hp,st.hpMax); S.mp=Math.min(S.mp,st.mpMax);
+  toast('已装备 '+e.name);
+  renderChar(); renderBag(); renderHUD();
+}
+function sellEquip(i){
+  var e=S.equips[i]; if(!e) return;
+  var price=Math.round((e.atk*10+e.def*10+e.hp*1.6+e.mp*2)+120);
+  S.equips.splice(i,1); S.stones+=price;
+  toast('卖出 +'+num(price)); renderBag(); renderHUD(); renderChar();
+}
+function allocAttr(k){
+  if(S.pts<=0) return;
+  S.pts--; S.attr[k]++;
+  var st=stats();
+  S.hp=Math.min(S.hp,st.hpMax); S.mp=Math.min(S.mp,st.mpMax);
+  renderChar(); renderHUD();
+}
+
+/* ---------------- 装备生成 ---------------- */
+var EQ_BASE={
+  weapon:['青锋剑','裂云刀','落星弓','玄铁杖','流风扇','断岳枪'],
+  armor:['云纹衣','鳞甲','玄羽袍','铁骨铠'],
+  charm:['凝玉佩','灵纹符','念珠','古铜铃']
+};
+var EQ_ICON={weapon:'⚔️',armor:'🥋',charm:'🧿'};
+var RAR_PRE=['','精炼·','灵纹·','天工·','传说·','神话·'];
+function genEquip(ilvl,rb){
+  rb=rb||0;
+  var roll=Math.random();
+  var r=0;
+  if(roll<0.012+rb*0.1) r=5;
+  else if(roll<0.05+rb*0.2) r=4;
+  else if(roll<0.16+rb*0.35) r=3;
+  else if(roll<0.38+rb*0.4) r=2;
+  else if(roll<0.7) r=1;
+  var slot=pick(Math.random,['weapon','armor','charm']);
+  var mult=[1,1.3,1.7,2.2,3.0,4.2][r];
+  var base=Math.max(1,Math.round(ilvl*1.7*mult));
+  var e={slot:slot,r:r,ic:EQ_ICON[slot],
+    name:RAR_PRE[r]+pick(Math.random,EQ_BASE[slot])};
+  if(slot==='weapon') e.atk=base;
+  if(slot==='armor'){ e.def=Math.round(base*0.8); e.hp=Math.round(base*6); }
+  if(slot==='charm'){ e.hp=Math.round(base*4); e.mp=Math.round(base*2); e.atk=Math.round(base*0.3); }
+  return e;
+}
+
+/* ---------------- 成为管理员 ---------------- */
+function ascend(){
+  S.admin=true; S.blood='admin'; S.ascended=(S.ascended||0)+1;
+  S.pts+=500;
+  var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+  openModal('管理员','<div style="text-align:center;padding:16px 0"><div style="font-size:52px">👑</div>'+
+    '<div style="font-size:17px;color:#e8705a;margin-top:10px">你成为了新的管理员</div>'+
+    '<div style="font-size:12.5px;color:#a9b2c4;line-height:2.2;margin-top:12px">'+
+    '全属性 +60%　天资 +500 点<br>三十三重世界向你敞开<br>此后，你便是他人眼中的最终 BOSS</div></div>',
+    [{t:'受命',cls:'primary',fn:closeModal}]);
+  renderHUD(); renderChar(); saveGame(true);
+}
+
+/* ---------------- 轮回 ---------------- */
+function openReincarn(){
+  var cap=S.talentCap||0, em=S.emperor||0, rc=S.reinc||0;
+  var okLv=S.level>=REINC_LV;
+  var pills=S.items.reincPill||0;
+  var body='<div style="font-size:12.5px;color:#a9b2c4;line-height:2">'+
+    '轮回者，舍此身而入下一世。<br>'+
+    '<span style="color:#8b8fa0">Lv.'+REINC_LV+' 之后可自行轮回；若得<b style="color:#c58ae8">轮回丹</b>，则可带级而轮，天赋暴涨。</span></div>';
+  body+='<div class="sec" style="margin-top:12px"><h4>此世</h4>'+
+    '<div class="row"><span>当前等级</span><b>Lv.'+S.level+'</b></div>'+
+    '<div class="row"><span>已轮回</span><b>'+rc+' 次</b></div>'+
+    '<div class="row"><span>天赋上限</span><b style="color:#f0d894">'+num(cap)+'</b></div>'+
+    '<div class="row"><span>每级天资</span><b>'+talentPerLevel()+' 点</b></div>'+
+    '<div class="row"><span>成帝资质</span><b style="color:#e8705a">'+num(em)+
+      '（全属性 +'+Math.round((emperorMul()-1)*100)+'%）</b></div>'+
+    '<div class="row"><span>轮回丹</span><b>'+pills+' 枚</b></div></div>';
+  var btns=[{t:'不轮回了',fn:closeModal}];
+  btns.push({t:okLv?'轮回（清空等级）':('需 Lv.'+REINC_LV),fn:function(){
+    if(!okLv){ toast('Lv.'+REINC_LV+' 方可轮回'); return; }
+    askReincarn(false);
+  }});
+  btns.push({t:'服轮回丹轮回（'+pills+'）',cls:'primary',fn:function(){
+    if(pills<1){ toast('没有轮回丹'); return; }
+    askReincarn(true);
+  }});
+  openModal('轮回',body,btns);
+}
+function askReincarn(pill){
+  var body=pill?
+    ('<div style="font-size:13px;color:#a9b2c4;line-height:2.1">服下轮回丹，<b style="color:#f0d894">保留当前等级与境界</b>，'+
+     '天赋上限 <b style="color:#f0d894">+200</b>，天资立得 <b>80</b> 点，成帝资质 <b style="color:#e8705a">+2</b>。</div>')
+    :
+    ('<div style="font-size:13px;color:#a9b2c4;line-height:2.1">舍去此身：<b style="color:#e8705a">等级归 1、修为清零</b>，'+
+     '天赋上限 <b style="color:#f0d894">+50</b>（此后每级多得 1 点天资），天资立得 <b>20</b> 点。<br>'+
+     '<span style="color:#8b8fa0">已分配的属性、装备、灵石、轮回次数都不会丢。</span></div>');
+  openModal(pill?'服轮回丹':'确认轮回',body,[
+    {t:'再想想',fn:function(){ closeModal(); openReincarn(); }},
+    {t:pill?'服下':'确认轮回',cls:'primary',fn:function(){ closeModal(); doReincarn(pill); }}
+  ]);
+}
+function doReincarn(pill){
+  if(pill){
+    if(!(S.items.reincPill>0)){ toast('没有轮回丹'); return; }
+    S.items.reincPill--;
+    if(S.items.reincPill<=0) delete S.items.reincPill;
+    S.talentCap=(S.talentCap||0)+200;
+    S.pts+=80; S.emperor=(S.emperor||0)+2;
+  } else {
+    if(S.level<REINC_LV){ toast('Lv.'+REINC_LV+' 方可轮回'); return; }
+    S.level=1; S.exp=0;
+    S.talentCap=(S.talentCap||0)+50;
+    S.pts+=20;
+  }
+  S.reinc=(S.reinc||0)+1;
+  var st=stats(); S.hp=st.hpMax; S.mp=st.mpMax;
+  openModal(pill?'换世不换身':'一世已尽',
+    '<div style="text-align:center;padding:16px 0"><div style="font-size:50px">☯️</div>'+
+    '<div style="font-size:16px;color:#f0d894;margin-top:8px">第 '+S.reinc+' 次轮回</div>'+
+    '<div style="font-size:12.5px;color:#a9b2c4;line-height:2.2;margin-top:10px">'+
+    '天赋上限 '+num(S.talentCap)+'　每级天资 '+talentPerLevel()+' 点<br>'+
+    (pill?'成帝资质 '+num(S.emperor||0)+'（全属性 +'+Math.round((emperorMul()-1)*100)+'%）':('当前等级 Lv.'+S.level))+
+    '</div></div>',
+    [{t:'重入此世',cls:'primary',fn:closeModal}]);
+  renderHUD(); renderChar(); renderBag(); saveGame(true);
+}
+
+
+/* ---------------- 存档 ---------------- */
+var SAVE_KEY='wanjie_save_v1';
+function saveGame(silent){
+  if(!S) return;
+  try{
+    var data=S;
+    if(MAP&&MAP.isInterior&&S._wpx!=null){
+      data={};
+      for(var kk in S) data[kk]=S[kk];
+      data.px=S._wpx; data.py=S._wpy;
+    }
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+    if(ACCOUNT){
+      var a=readAccounts();
+      if(a[ACCOUNT.name]){ a[ACCOUNT.name].save=data; writeAccounts(a); }
+    }
+    if(!silent) toast('已存档');
+  }catch(e){ if(!silent) toast('存档失败'); }
+}
+function loadGame(){
+  try{
+    if(!ACCOUNT) return false;
+    var a=readAccounts();
+    var acc=a[ACCOUNT.name];
+    if(!acc||!acc.save) return false;
+    enterGame(ACCOUNT.name,acc);
+    return true;
+  }catch(e){ console.error(e); return false; }
+}
+
+/* ---------------- 世界穿越 ---------------- */
+function travelTo(){
+  var w={big:TREE.big,mid:TREE.mid,small:TREE.small};
+  var need=TREE.big*250;
+  if(!S.admin&&S.level<need){ toast('需 Lv.'+need); return; }
+  var need2=TREE.mid*30;
+  if(!S.admin&&S.level<need2){ toast('需 Lv.'+need2); return; }
+  el('tree').classList.add('hidden');
+  if(MAP&&MAP.isInterior){ WORLD_MAP=null; }
+  loadWorld(w);
+  var k=MAP.key;
+  if(!S.visited[k]) S.visited[k]=1;
+  saveGame(true);
+  toast('已抵达 '+worldName(w));
+  renderChar();
+}
+
+/* ---------------- 主循环 ---------------- */
+function loop(t){
+  if(!lastT) lastT=t;
+  var dt=Math.min(0.05,(t-lastT)/1000);
+  lastT=t;
+  try{
+    if(S&&MAP){
+      update(dt);
+      render(dt);
+    }
+  }catch(err){
+    if(window.console) console.error(err);
+    var cd=document.getElementById('coords');
+    if(cd) cd.textContent='ERR: '+err.message;
+  }
+  requestAnimationFrame(loop);
+}
+
+/* ---------------- 事件绑定 ---------------- */
+function bindUI(){
+  document.addEventListener('keydown',function(e){
+    var k=e.key.toLowerCase();
+    keys[k]=true;
+    if(k==='escape'){
+      if(!el('modal').classList.contains('hidden')) closeModal();
+      if(!el('tree').classList.contains('hidden')) el('tree').classList.add('hidden');
+    }
+    if(k==='e'){
+      if(!S) return;
+      if(!el('battle').classList.contains('hidden')) return;
+      if(document.activeElement&&document.activeElement.tagName==='INPUT') return;
+      if(!el('modal').classList.contains('hidden')) { closeModal(); return; }
+      if(!el('tree').classList.contains('hidden')) { el('tree').classList.add('hidden'); return; }
+      interact();
+    }
+    if(k==='tab'){
+      e.preventDefault();
+      var order=['char','bag','class','codex'];
+      var cur=document.querySelector('.tabs button.on').dataset.tab;
+      switchTab(order[(order.indexOf(cur)+1)%4]);
+    }
+    if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k)>=0) e.preventDefault();
+  });
+  document.addEventListener('keyup',function(e){ keys[e.key.toLowerCase()]=false; });
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.onclick=function(){ switchTab(b.dataset.tab); };
+  });
+  el('btnAct').onclick=function(){
+    if(!el('modal').classList.contains('hidden')) { closeModal(); return; }
+    interact();
+  };
+  el('btnMeditate').onclick=function(){
+    if(medCd>0){ toast('调息未毕'); return; }
+    medCd=2.5;
+    var st=stats();
+    S.hp=Math.min(st.hpMax,S.hp+st.hpMax*0.3);
+    S.mp=Math.min(st.mpMax,S.mp+st.mpMax*0.4);
+    toast('打坐调息，气血灵力渐复');
+    renderChar(); renderHUD();
+  };
+  el('btnTree').onclick=function(){ if(S) openTree(); };
+  el('btnDaily').onclick=function(){ if(S) openDaily(); };
+  el('btnLeave').onclick=function(){
+    if(!S) return;
+    if(MAP&&MAP.isInterior){ exitInterior(); toast('已走出此地'); }
+  };
+  el('btnBagQuick').onclick=function(){ switchTab('bag'); el('side').classList.add('open'); };
+  el('btnSave').onclick=function(){ saveGame(false); };
+  el('btnHelp').onclick=function(){ switchTab('codex'); el('side').classList.add('open'); };
+  el('btnSide').onclick=function(){ el('side').classList.toggle('open'); };
+  el('btnTravel').onclick=travelTo;
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.onclick=function(){ el(b.dataset.close).classList.add('hidden'); };
+  });
+  /* 面板事件委托 */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.dataset&&t.dataset.alloc){ allocAttr(t.dataset.alloc); return; }
+    if(t.dataset&&t.dataset.use){ useItem(t.dataset.use); return; }
+    if(t.dataset&&t.dataset.sell){ sellItem(t.dataset.sell); return; }
+    if(t.dataset&&t.dataset.eq){ equipItem(parseInt(t.dataset.eq,10)); return; }
+    if(t.dataset&&t.dataset.uneq){ sellEquip(parseInt(t.dataset.uneq,10)); return; }
+    if(t.dataset&&t.dataset.switch){ doSwitchClass(t.dataset.switch); return; }
+  });
+  /* 创建界面 */
+  el('inpName').oninput=function(){ CREATE.name=this.value.trim()||'无名客'; };
+  el('btnRandomName').onclick=function(){
+    var a=['云','墨','玄','青','白','孤','苏','燕','赵','洛','沈','裴','萧','司徒','南宫'];
+    var b=['寒','尘','衣','川','山','野','舟','声','澜','夜','戈','沙','鹤','霜'];
+    var n=pick(Math.random,a)+pick(Math.random,b);
+    el('inpName').value=n; CREATE.name=n;
+  };
+  el('btnStart').onclick=function(){
+    var nm=(el('inpName').value||'').trim()||'无名客';
+    el('create').classList.add('hidden');
+    newGame(CREATE.faction,CREATE.cls,nm);
+  };
+  el('btnLoad').onclick=function(){
+    if(!loadGame()){ toast('本账号暂无存档'); return; }
+    el('create').classList.add('hidden');
+  };
+  /* 通行证 */
+  el('btnLogin').onclick=doLogin;
+  el('btnReg').onclick=doRegister;
+  el('accPwd').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+  el('accName').addEventListener('keydown',function(e){ if(e.key==='Enter') el('accPwd').focus(); });
+}
+
+function canUseClass(c){
+  if(!c) return false;
+  if(c.kind==='normal'||c.kind==='kin') return true;
+  if(S&&S.unlocked&&S.unlocked[c.id]) return true;
+  return false;
+}
+
+function doSwitchClass(id){
+  if(S.level<10){ toast('十级之后方可转职'); return; }
+  var c=CLASS_MAP[id];
+  if(!canUseClass(c)){ toast('尚未觉醒此职业'); return; }
+  if(S.cls===id) return;
+  S.cls=id;
+  var st=stats();
+  S.hp=Math.min(S.hp,st.hpMax); S.mp=Math.min(S.mp,st.mpMax);
+  toast('转职：'+c.name+'（'+realmName(c,S.level)+'）');
+  renderHUD(); renderChar(); renderClassPane(); saveGame(true);
+}
+
+/* ---------------- 启动 ---------------- */
+function boot(){
+  initCanvas();
+  buildCreate();
+  bindUI();
+  renderHUD();
+  requestAnimationFrame(loop);
+  el('login').classList.remove('hidden');
+  el('accName').focus();
+}
+window.addEventListener('load',boot);
+
+/* 调试接口（控制台可用）：查看与推进游戏状态 */
+window.__WJ={
+  get S(){return S;}, get MAP(){return MAP;}, get B(){return BATTLE;},
+  tick:function(n){ n=n||1;
+    for(var i=0;i<n;i++){ update(0.05); }
+    if(ctx&&MAP&&S) render(0.05);
+    return {x:S&&S.px,y:S&&S.py,lv:S&&S.level,hp:S&&S.hp};
+  },
+  here:function(){ if(!S||!MAP) return null;
+    return {world:S.world,pois:MAP.pois.map(function(p){return p.type+':'+p.tx+','+p.ty;})};
+  },
+  tp:function(tx,ty){ if(!S) return; S.px=tx*TILE+TILE/2; S.py=ty*TILE+TILE/2; render(0.05); },
+  enter:function(cfg){ enterInterior(cfg); return MAP; },
+  exit:function(){ exitInterior(); return MAP; },
+  lvup:function(){ checkLevelUp(); return {lv:S.level,pts:S.pts}; },
+  reinc:function(pill){ doReincarn(!!pill); return {lv:S.level,cap:S.talentCap,em:S.emperor}; }
+};
+
+
+})();
+</script>
+</body>
+</html>

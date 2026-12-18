@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倒霉转盘 · 恶搞版</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:clamp(14px,3vmin,40px);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:#f1e9ee;
+    background:
+      radial-gradient(900px 600px at 15% 0%,rgba(120,20,40,.55),transparent 65%),
+      radial-gradient(700px 600px at 90% 100%,rgba(90,20,110,.5),transparent 65%),
+      #121016;
+    overflow-x:hidden;
+  }
+  .app{display:flex;gap:clamp(16px,3vw,44px);align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:1100px;}
+
+  .stage{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vmin,16px);}
+  .title{text-align:center;line-height:1.25;}
+  .title h1{margin:0;font-size:clamp(20px,3.6vmin,30px);letter-spacing:.06em;color:#ffdde9;}
+  .title p{margin:6px 0 0;font-size:12px;color:#a68f9c;letter-spacing:.06em;}
+
+  .wheel-wrap{position:relative;width:min(74vmin,520px);aspect-ratio:1/1;filter:drop-shadow(0 26px 50px rgba(0,0,0,.55));}
+  #wheel{width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform;}
+  .pointer{
+    position:absolute;top:-4%;left:50%;transform:translateX(-50%);
+    width:9%;height:12%;z-index:3;
+    background:linear-gradient(180deg,#ffe9f2,#ff4d7d 40%,#c0123c);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.6));
+  }
+  .spin-btn{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:26%;aspect-ratio:1;border-radius:50%;border:none;cursor:pointer;
+    background:radial-gradient(circle at 34% 26%,#fff3f7,#ff6b96 42%,#c9154a 84%);
+    color:#fff3f8;font-weight:900;letter-spacing:.06em;
+    font-size:clamp(14px,2.4vmin,22px);font-family:inherit;
+    box-shadow:0 0 0 7px rgba(255,90,140,.16),0 12px 26px rgba(0,0,0,.5),inset 0 -7px 14px rgba(90,0,30,.5);
+    transition:transform .16s ease,box-shadow .2s;
+    z-index:4;
+  }
+  .spin-btn:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06);}
+  .spin-btn:active:not(:disabled){transform:translate(-50%,-50%) scale(.96);}
+  .spin-btn:disabled{cursor:default;filter:saturate(.6) brightness(.85);}
+
+  .ticker{
+    min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:clamp(13px,2vmin,17px);color:#d9bcc9;font-weight:600;transition:opacity .2s;
+  }
+
+  .panel{
+    width:min(92vw,330px);max-height:min(84vh,720px);display:flex;flex-direction:column;gap:11px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,120,160,.18);
+    border-radius:22px;padding:18px;backdrop-filter:blur(14px);
+    box-shadow:0 24px 48px rgba(0,0,0,.4);
+  }
+  .panel-head{display:flex;align-items:center;justify-content:space-between;}
+  .panel-head h2{margin:0;font-size:14px;letter-spacing:.12em;color:#f3c9d9;font-weight:700;}
+  .count{font-size:12px;color:#b399a5;background:rgba(255,255,255,.08);padding:3px 9px;border-radius:999px;}
+
+  .list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:32vh;padding-right:2px;margin-right:-4px;}
+  .list::-webkit-scrollbar{width:5px;}
+  .list::-webkit-scrollbar-thumb{background:rgba(255,120,160,.28);border-radius:9px;}
+  .item-row{display:flex;align-items:center;gap:7px;}
+  .idx{width:19px;flex:0 0 19px;text-align:center;font-size:11px;color:#8d7884;font-variant-numeric:tabular-nums;}
+  .item-row input{
+    flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+    border-radius:10px;color:#f7eef3;padding:8px 10px;font-size:13.5px;font-family:inherit;outline:none;
+    transition:border-color .18s,background .18s;
+  }
+  .item-row input:focus{border-color:rgba(255,90,140,.6);background:rgba(255,255,255,.1);}
+  .del{flex:0 0 26px;width:26px;height:26px;border-radius:9px;border:none;cursor:pointer;background:transparent;color:#8d7884;font-size:13px;transition:background .18s,color .18s;}
+  .del:hover{background:rgba(255,80,80,.2);color:#ff9a9a;}
+
+  .add-row{display:flex;gap:8px;}
+  .add-row input{flex:1;min-width:0;background:rgba(0,0,0,.25);border:1px dashed rgba(255,255,255,.2);border-radius:10px;color:#f7eef3;padding:9px 11px;font-size:13px;font-family:inherit;outline:none;}
+  .add-row input::placeholder{color:#8b7682;}
+  .icon-btn{flex:0 0 38px;width:38px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(140deg,#ff6b96,#c9154a);color:#fff;font-size:17px;font-weight:700;transition:filter .18s,transform .12s;}
+  .icon-btn:hover{filter:brightness(1.1);}
+  .icon-btn:active{transform:scale(.95);}
+
+  .divider{height:1px;background:rgba(255,120,160,.14);}
+
+  .switch{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#cbb0bc;cursor:pointer;user-select:none;}
+  .switch input{appearance:none;-webkit-appearance:none;margin:0;width:38px;height:21px;border-radius:999px;background:rgba(255,255,255,.16);position:relative;cursor:pointer;transition:background .2s;flex:0 0 38px;}
+  .switch input::after{content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;}
+  .switch input:checked{background:linear-gradient(90deg,#ff5b86,#c9154a);}
+  .switch input:checked::after{transform:translateX(17px);}
+
+  .row{display:flex;gap:8px;}
+  .ghost{flex:1;padding:9px 0;border-radius:10px;cursor:pointer;font-family:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#d7c0cb;font-size:12.5px;transition:background .18s,color .18s;}
+  .ghost:hover{background:rgba(255,255,255,.12);color:#fff;}
+
+  .stat{font-size:12px;color:#a68f9c;line-height:1.7;}
+  .stat b{color:#ff8faf;}
+  .fine{font-size:10.5px;color:#6f5f68;line-height:1.6;}
+
+  .verdict{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(10,6,12,.72);backdrop-filter:blur(6px);padding:20px;}
+  .verdict.on{display:flex;}
+  .card{
+    position:relative;width:min(92vw,420px);padding:26px 22px 20px;border-radius:24px;text-align:center;
+    background:linear-gradient(160deg,#2a1420,#1b1120 60%);
+    border:1px solid rgba(255,90,140,.35);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+    animation:pop .32s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.88);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .card .emoji{font-size:44px;line-height:1;margin-bottom:8px;display:block;}
+  .card .big{margin:0 0 6px;font-size:clamp(18px,3vmin,24px);font-weight:900;color:#ffe3ed;letter-spacing:.03em;}
+  .card .sub{margin:0 0 18px;font-size:13px;color:#bfa6b3;line-height:1.7;white-space:pre-line;}
+  .card button{width:100%;padding:12px 0;border-radius:12px;border:none;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#ff7097,#c9154a);color:#fff;font-weight:800;font-size:14px;letter-spacing:.05em;}
+  .card button:hover{filter:brightness(1.08);}
+
+  @media (max-width:860px){
+    .app{flex-direction:column-reverse;gap:16px;}
+    .panel{width:min(94vw,420px);max-height:none;}
+    .list{max-height:24vh;}
+    .wheel-wrap{width:min(88vw,430px);}
+  }
+</style>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+<div class="app">
+  <main class="stage">
+    <div class="title">
+      <h1>倒霉转盘 · 恶搞版</h1>
+      <p>每一次转动，都是一次社会性死亡的机会</p>
+    </div>
+
+    <div class="wheel-wrap">
+      <canvas id="wheel"></canvas>
+      <div class="pointer"></div>
+      <button class="spin-btn" id="spinBtn">开转</button>
+    </div>
+
+    <div class="ticker" id="ticker">准备好了吗？反正你没得选。</div>
+  </main>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <h2>倒霉选项</h2>
+      <span class="count" id="count">0 项</span>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="add-row">
+      <input id="newItem" type="text" maxlength="20" placeholder="加一条更惨的，回车">
+      <button class="icon-btn" id="addBtn" aria-label="添加">＋</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <label class="switch">
+      <input type="checkbox" id="rigged" checked>
+      <span>暗箱模式（结果听我的）</span>
+    </label>
+
+    <div class="row">
+      <button class="ghost" id="resetBtn">恶搞预设</button>
+      <button class="ghost" id="clearBtn">清空</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="stat">已被套路 <b id="spinCount">0</b> 次 · 命中率 <b>137%</b></div>
+    <div class="fine">概率由量子力学保证，四舍五入后刚好等于 100%。</div>
+  </aside>
+</div>
+
+<div class="verdict" id="verdict">
+  <div class="card">
+    <span class="emoji" id="vEmoji">😈</span>
+    <h3 class="big" id="vTitle">恭喜你抽中了大奖</h3>
+    <p class="sub" id="vSub">（并没有）</p>
+    <button id="vClose">我认了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "prank-wheel-v1";
+  var DEFAULT_ITEMS = [
+    "免加班一天（真的）",
+    "老板@你改第18稿",
+    "手机只剩1%电",
+    "外卖还没到就洒了",
+    "打团WiFi掉线",
+    "地铁刚关门",
+    "群里@全体成员",
+    "中了个寂寞"
+  ];
+  var PALETTE = ["#5FBF8A","#B2384F","#8E3B62","#6B3AA0","#A03550","#4C3B7A","#8C2E4A","#3F3359"];
+  var SIZE = 560;
+
+  var state = {
+    items: load(),
+    rotation: 0,
+    spinning: false,
+    highlight: -1,
+    spins: 0
+  };
+
+  var canvas = document.getElementById("wheel");
+  var ctx = canvas.getContext("2d");
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+  var newItemEl = document.getElementById("newItem");
+  var addBtn = document.getElementById("addBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var riggedEl = document.getElementById("rigged");
+  var spinBtn = document.getElementById("spinBtn");
+  var ticker = document.getElementById("ticker");
+  var spinCountEl = document.getElementById("spinCount");
+  var verdict = document.getElementById("verdict");
+  var vEmoji = document.getElementById("vEmoji");
+  var vTitle = document.getElementById("vTitle");
+  var vSub = document.getElementById("vSub");
+  var vClose = document.getElementById("vClose");
+  var dpr = 1;
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var arr = JSON.parse(raw);
+        if(Array.isArray(arr) && arr.length) return arr.slice(0,36).map(function(x){ return String(x).slice(0,20); });
+      }
+    }catch(e){}
+    return DEFAULT_ITEMS.slice();
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.items)); }catch(e){}
+  }
+
+  function resizeCanvas(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(SIZE * dpr);
+    canvas.height = Math.round(SIZE * dpr);
+  }
+
+  function fontOf(px, weight){
+    return (weight || 700) + " " + px + 'px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  }
+  function fitText(text, maxW, px){
+    ctx.font = fontOf(px, 700);
+    if(ctx.measureText(text).width <= maxW) return text;
+    var chars = Array.from(text);
+    while(chars.length > 1 && ctx.measureText(chars.join("") + "…").width > maxW) chars.pop();
+    return chars.join("") + "…";
+  }
+
+  function draw(){
+    var n = state.items.length;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    var cx = SIZE / 2, cy = SIZE / 2, R = SIZE / 2 - 14;
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + 5, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(10,7,12,.92)";
+    ctx.fill();
+
+    if(n === 0){
+      ctx.beginPath();
+      ctx.setLineDash([8, 10]);
+      ctx.arc(cx, cy, R - 6, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,255,255,.16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#8b7682";
+      ctx.font = fontOf(19, 500);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("先加点倒霉事吧", cx, cy - R * 0.32);
+      return;
+    }
+
+    var step = Math.PI * 2 / n;
+    var dim = state.highlight >= 0 && !state.spinning;
+
+    for(var i = 0; i < n; i++){
+      var a0 = -Math.PI / 2 + i * step;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a0 + step);
+      ctx.closePath();
+      ctx.globalAlpha = (dim && i !== state.highlight) ? 0.35 : 1;
+      ctx.fillStyle = PALETTE[i % PALETTE.length];
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(8,6,10,.8)";
+      ctx.stroke();
+    }
+
+    if(state.highlight >= 0){
+      var h0 = -Math.PI / 2 + state.highlight * step;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, h0, h0 + step);
+      ctx.closePath();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#FFE9F1";
+      ctx.stroke();
+    }
+
+    var fs = n <= 3 ? 24 : n <= 5 ? 22 : n <= 8 ? 19 : n <= 11 ? 16 : n <= 15 ? 13 : 11;
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#FFF4F8";
+
+    for(var j = 0; j < n; j++){
+      var text = (state.items[j] || "").trim() || ("选项" + (j + 1));
+      var mid = -Math.PI / 2 + (j + 0.5) * step;
+      var labelR = R - 26;
+      var chord = 2 * Math.sin(step / 2) * labelR * 0.86;
+      var shown = fitText(text, Math.max(chord, fs * 1.2), fs);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      if(Math.cos(mid) < 0){
+        ctx.rotate(Math.PI);
+        ctx.textAlign = "left";
+        ctx.fillText(shown, -labelR, 0);
+      }else{
+        ctx.textAlign = "right";
+        ctx.fillText(shown, labelR, 0);
+      }
+      ctx.restore();
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.12, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  function mod360(x){ return ((x % 360) + 360) % 360; }
+
+  function rotationFor(idx, minRotation){
+    var n = Math.max(state.items.length, 1);
+    var step = 360 / n;
+    var a = idx * step + step / 2 + (Math.random() - 0.5) * step * 0.5;
+    var m = mod360(360 - a);
+    var k = Math.ceil((minRotation - m) / 360);
+    return 360 * k + m;
+  }
+
+  function animateTo(from, to, dur, done){
+    var t0 = performance.now();
+    function frame(now){
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 5);
+      var val = from + (to - from) * e;
+      canvas.style.transform = "rotate(" + val + "deg)";
+      if(t < 1) requestAnimationFrame(frame); else done();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function spin(){
+    if(state.spinning) return;
+    var n = state.items.length;
+    if(n < 2) return;
+
+    state.spinning = true;
+    state.highlight = -1;
+    draw();
+    spinBtn.disabled = true;
+    spinBtn.textContent = "转着";
+
+    var rigged = riggedEl.checked;
+    var realIdx, decoyIdx;
+    if(rigged){
+      decoyIdx = 0;
+      realIdx = (state.spins >= 5) ? 0 : n - 1;
+    }else{
+      decoyIdx = -1;
+      realIdx = Math.floor(Math.random() * n);
+    }
+
+    var t1 = rigged ? rotationFor(decoyIdx, state.rotation + 360 * 3) : 0;
+    var t2 = rigged ? rotationFor(realIdx, t1 + 360 * 1.6) : rotationFor(realIdx, state.rotation + 360 * 4);
+
+    ticker.textContent = "转起来了……看你运气如何。";
+
+    if(rigged){
+      animateTo(state.rotation, t1, 2900, function(){
+        /* 假停：先装作中了免加班 */
+        state.rotation = t1;
+        state.highlight = decoyIdx;
+        draw();
+        ticker.textContent = "等等，好像中了「免加班一天」？";
+        spinBtn.textContent = "差一点";
+        setTimeout(function(){
+          ticker.textContent = "……手滑了，再滚两格。";
+          animateTo(t1, t2, 1500, function(){
+            state.rotation = t2;
+            finish(realIdx);
+          });
+        }, 620);
+      });
+    }else{
+      animateTo(state.rotation, t2, 4600, function(){
+        state.rotation = t2;
+        finish(realIdx);
+      });
+    }
+  }
+
+  var LINES = [
+    {e:"😈", t:"恭喜你抽中了大奖", s:"（并没有）"},
+    {e:"🫠", t:"命运已经安排好了", s:"你只是负责把手点下去。"},
+    {e:"🎲", t:"这次真随机了", s:"随机数生成器说他站我这边。"},
+    {e:"🧧", t:"差一点点就中了", s:"差的是整整一圈。"},
+    {e:"📉", t:"你的运气已跌停", s:"建议反向操作。"}
+  ];
+
+  function finish(idx){
+    state.spinning = false;
+    state.spins += 1;
+    spinCountEl.textContent = String(state.spins);
+    state.highlight = idx;
+    draw();
+
+    var item = (state.items[idx] || "").trim() || ("选项" + (idx + 1));
+    var line = LINES[(state.spins - 1) % LINES.length];
+
+    var sub;
+    if(state.spins === 1){
+      sub = "奖品是「" + item + "」。请签收。";
+    }else if(state.spins <= 3){
+      sub = "又是「" + item + "」。你已经开始习惯了吧。";
+    }else if(state.spins <= 5){
+      sub = "第 " + state.spins + " 次了，还是「" + item + "」。我建议你换个玄学。";
+    }else{
+      sub = "好吧，破例给你一次：「" + item + "」。仅此一次，别再点了。";
+    }
+
+    vEmoji.textContent = line.e;
+    vTitle.textContent = line.t;
+    vSub.textContent = sub + "\n" + line.s;
+    verdict.classList.add("on");
+
+    spinBtn.textContent = "再来";
+    spinBtn.disabled = false;
+  }
+
+  function renderList(){
+    listEl.innerHTML = "";
+    state.items.forEach(function(value, i){
+      var row = document.createElement("div");
+      row.className = "item-row";
+
+      var num = document.createElement("span");
+      num.className = "idx";
+      num.textContent = String(i + 1);
+
+      var input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 20;
+      input.value = value;
+      input.addEventListener("input", function(){
+        state.items[i] = input.value;
+        state.highlight = -1;
+        save(); draw(); updateSpinBtn();
+      });
+      input.addEventListener("keydown", function(ev){
+        if(ev.key === "Enter"){ ev.preventDefault(); newItemEl.focus(); }
+      });
+
+      var del = document.createElement("button");
+      del.className = "del";
+      del.type = "button";
+      del.textContent = "✕";
+      del.title = "删除";
+      del.addEventListener("click", function(){
+        state.items.splice(i, 1);
+        afterChange();
+      });
+
+      row.appendChild(num);
+      row.appendChild(input);
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+  }
+
+  function updateCount(){ countEl.textContent = state.items.length + " 项"; }
+  function updateSpinBtn(){ spinBtn.disabled = state.spinning || state.items.length < 2; }
+
+  function afterChange(){
+    save(); renderList(); updateCount(); updateSpinBtn();
+    if(state.highlight >= state.items.length) state.highlight = -1;
+    draw();
+  }
+
+  function addItem(){
+    var v = newItemEl.value.trim();
+    if(!v){ newItemEl.focus(); return; }
+    if(state.items.length >= 36) return;
+    state.items.push(v.slice(0, 20));
+    newItemEl.value = "";
+    afterChange();
+    listEl.scrollTop = listEl.scrollHeight;
+    newItemEl.focus();
+  }
+
+  spinBtn.addEventListener("click", spin);
+  addBtn.addEventListener("click", addItem);
+  newItemEl.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); addItem(); }
+  });
+  resetBtn.addEventListener("click", function(){
+    state.items = DEFAULT_ITEMS.slice();
+    state.highlight = -1;
+    afterChange();
+    ticker.textContent = "预设回来了，继续挨宰吧。";
+  });
+  clearBtn.addEventListener("click", function(){
+    state.items = [];
+    state.highlight = -1;
+    afterChange();
+    ticker.textContent = "清空了。但你逃不掉的。";
+  });
+  vClose.addEventListener("click", function(){
+    verdict.classList.remove("on");
+    ticker.textContent = "不服？那就再来一次。";
+  });
+  verdict.addEventListener("click", function(ev){
+    if(ev.target === verdict) verdict.classList.remove("on");
+  });
+  window.addEventListener("resize", function(){
+    var old = dpr;
+    resizeCanvas();
+    if(old !== dpr) draw();
+  });
+
+  resizeCanvas();
+  renderList();
+  updateCount();
+  updateSpinBtn();
+  draw();
+})();
+</script>
+<div id="dyUserBar" style="position:fixed;left:12px;top:12px;z-index:16;display:none;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:rgba(8,8,16,.5);border:1px solid rgba(255,255,255,.18);color:#d3cdee;backdrop-filter:blur(8px);pointer-events:none;user-select:none;">👤 <b id="dyUserBarName" style="color:#ffd489;font-weight:700"></b><span style="color:#8d88a8">· 同步登录</span></div>
+<script>
+(function(){ "use strict";
+  function qs(k){ var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search); return m?decodeURIComponent(m[1]):""; }
+  var u=qs("u");
+  if(!u){ try{ var s=JSON.parse(localStorage.getItem("dy_sess")||"null"); if(s&&s.user) u=s.user; }catch(e){} }
+  if(!u) return;
+  document.getElementById("dyUserBarName").textContent=u;
+  document.getElementById("dyUserBar").style.display="flex";
+})();
+</script>
+</body>
+</html>

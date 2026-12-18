@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>究极飞机大战-大运工作室 - Ultimate V7.9</title>
+<style>
+/* ========== 样式（精简合并重复规则） ========== */
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;-webkit-user-select:none;font-family:'Consolas','微软雅黑',monospace}
+body{background:#000;overflow:hidden;color:#fff}
+canvas{display:block;margin:0 auto;border:2px solid #0ff;box-shadow:0 0 30px rgba(0,255,255,.4)}
+.panel{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;z-index:100}
+.box{background:rgba(0,15,30,.97);border:2px solid #0ff;border-radius:12px;padding:24px;max-width:90vw;max-height:85vh;overflow-y:auto;box-shadow:0 0 40px rgba(0,255,255,.3);position:relative}
+.box h1{color:#0ff;text-align:center;margin-bottom:8px;font-size:24px;text-shadow:0 0 10px #0ff}
+.box h2{color:#ff0;text-align:center;margin-bottom:12px;font-size:17px}
+.btn{display:block;width:220px;margin:6px auto;padding:10px;background:transparent;border:2px solid #0ff;color:#0ff;border-radius:8px;font-size:14px;cursor:pointer;transition:.2s;text-align:center}
+.btn:hover{background:#0ff;color:#000;transform:translateY(-2px)}
+.btn.gold{border-color:#fd0;color:#fd0}.btn.gold:hover{background:#fd0;color:#000}
+.btn.admin{border-color:#f0f;color:#f0f}.btn.admin:hover{background:#f0f;color:#000}
+.btn.red{border-color:#f44;color:#f44}.btn.red:hover{background:#f44;color:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+input{padding:8px 12px;border:2px solid #0aa;border-radius:6px;background:#001830;color:#0ff;font-size:14px;outline:none;width:200px;text-align:center}
+#hud{position:absolute;top:8px;left:8px;font-size:12px;line-height:1.8;background:rgba(0,10,20,.85);padding:10px 14px;border-radius:8px;border:1px solid #0aa;pointer-events:none;min-width:190px;z-index:90}
+#hud .playerName{font-size:13px;font-weight:bold;margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #333}
+#hud .adminTag{color:#f0f;font-size:10px;background:rgba(255,0,255,.15);padding:1px 6px;border-radius:3px;margin-left:4px}
+#hud .levelTag{color:#ff0;font-size:10px;background:rgba(255,255,0,.15);padding:1px 6px;border-radius:3px;margin-left:4px}
+#hud b{color:#ff0}
+.bar{width:100%;height:10px;background:#222;border-radius:5px;overflow:hidden;margin:4px 0}
+#hpFill{height:100%;background:linear-gradient(90deg,#0f0,#ff0,#f00);transition:width .3s}
+#expFill{height:100%;background:linear-gradient(90deg,#0af,#0ff);transition:width .3s}
+#backBtn{position:absolute;top:8px;right:8px;width:36px;height:36px;border:2px solid #f44;border-radius:8px;background:rgba(255,0,0,.15);color:#f44;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:95;transition:.2s}
+#backBtn:hover{background:rgba(255,0,0,.4);transform:scale(1.1)}
+#confirmOverlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;z-index:300;justify-content:center;align-items:center}
+#confirmBox{background:rgba(20,0,0,.95);border:2px solid #f44;border-radius:12px;padding:24px;text-align:center;max-width:320px}
+#confirmBox p{color:#fff;font-size:15px;margin-bottom:16px}
+#confirmBox .btn-row{display:flex;gap:10px;justify-content:center}
+#confirmBox .btn{width:100px;margin:0;padding:8px;font-size:13px}
+#bossBar{position:absolute;top:55px;left:50%;transform:translateX(-50%);width:520px;height:22px;background:#111;border:2px solid #f00;border-radius:11px;overflow:hidden;display:none;z-index:85}
+#bossHp{height:100%;background:linear-gradient(90deg,#f00,#f80,#ff0);transition:width .2s}
+#bossName{position:absolute;top:-24px;left:50%;transform:translateX(-50%);color:#ff0;font-size:14px;white-space:nowrap;font-weight:bold}
+#skills{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:90}
+.sk{width:52px;height:56px;border:2px solid #444;border-radius:10px;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;transition:.15s}
+.sk:hover{border-color:#0ff;transform:scale(1.1)}
+.sk .ic{font-size:16px}.sk .nm{font-size:7px;color:#888;margin-top:1px}.sk .ky{font-size:8px;color:#ff0;font-weight:bold;position:absolute;top:1px;right:3px}
+.sk .cd{position:absolute;inset:0;background:rgba(0,0,0,.95);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;display:none}
+.sk .st{position:absolute;top:-5px;right:-5px;background:#f00;color:#fff;font-size:8px;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center}
+#btBar{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:120px;height:4px;background:#222;border-radius:2px;overflow:hidden;display:none}
+#btFill{height:100%;background:linear-gradient(90deg,#a0f,#f0f)}
+#nrgBar{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);width:200px;height:5px;background:#222;border-radius:3px;overflow:hidden;display:none}
+#nrgFill{height:100%;background:linear-gradient(90deg,#0af,#0ff)}
+#toast{position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.95);color:#ff0;padding:12px 24px;border-radius:8px;border:2px solid #ff0;display:none;font-size:14px;z-index:999}
+#spamEgg{position:fixed;top:30%;left:50%;transform:translate(-50%,-50%);background:rgba(20,0,30,.95);color:#f0f;border:2px solid #f0f;border-radius:10px;padding:14px 24px;font-size:15px;text-align:center;display:none;z-index:999}
+#secretEgg{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
+#secretEgg .eggText{color:#fff;font-size:17px;line-height:2.2;text-align:center;max-width:540px}
+#secretEgg .eggBtn{margin-top:28px;padding:8px 24px;border:1px solid #555;background:transparent;color:#666;font-size:13px;border-radius:4px;cursor:pointer}
+#secretEgg .eggBtn:hover{border-color:#888;color:#fff}
+#plotOverlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:200;justify-content:center;align-items:flex-end;padding-bottom:60px}
+#plotBox{background:rgba(0,20,40,.95);border:2px solid #0ff;border-radius:12px;padding:20px 28px;max-width:700px;width:90%;min-height:140px;box-shadow:0 0 30px rgba(0,0,255,.3)}
+#plotSpeaker{color:#0ff;font-size:16px;font-weight:bold;margin-bottom:8px}
+#plotText{color:#ddd;font-size:14px;line-height:1.8;min-height:60px}
+#plotChoices{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.plotChoice{padding:8px 16px;border:1px solid #0aa;border-radius:6px;background:transparent;color:#0ff;cursor:pointer;font-size:13px;transition:.15s;text-align:left}
+.plotChoice:hover{background:#0aa;color:#000}
+#plotNext{margin-top:10px;padding:6px 20px;background:transparent;border:1px solid #ff0;color:#ff0;border-radius:6px;cursor:pointer;font-size:12px;float:right}
+#plotNext:hover{background:#ff0;color:#000}
+#plotSkip{margin-top:10px;padding:6px 14px;background:transparent;border:1px solid #555;color:#888;border-radius:6px;cursor:pointer;font-size:12px;float:left}
+#plotSkip:hover{border-color:#aaa;color:#ccc}
+@keyframes plotIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+#plotBox{animation:plotIn .22s ease-out}
+#plotOverlay{backdrop-filter:blur(2px)}
+#stageBanner{position:absolute;top:80px;left:50%;transform:translateX(-50%);background:rgba(0,20,40,.92);border:1px solid #0ff;border-radius:8px;padding:10px 24px;text-align:center;display:none;z-index:80}
+#stageBanner .ch{color:#0ff;font-size:14px;font-weight:bold}
+#stageBanner .desc{color:#ccc;font-size:12px;margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.card{background:rgba(0,30,60,.7);border:2px solid #444;border-radius:8px;padding:8px;text-align:center;cursor:pointer;transition:.2s}
+.card:hover{border-color:#0ff;transform:translateY(-3px)}.card.owned{border-color:#0f0}.card.eq{border-color:#ff0;box-shadow:0 0 8px #ff0}
+.card .ic{font-size:20px;margin-bottom:2px}.card .nm{font-weight:bold;font-size:11px}.card .ds{color:#aaa;font-size:9px;margin:2px 0}.card .pr{color:#ff0;font-size:10px}
+.diff-row{display:flex;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.diff-btn{padding:5px 14px;border:2px solid #555;border-radius:6px;background:transparent;color:#aaa;cursor:pointer;font-size:12px;transition:.2s}
+.diff-btn:hover{border-color:#0ff;color:#0ff}.diff-btn.selected{border-color:#ff0;background:#ff0;color:#000;font-weight:bold}
+.credit-line{text-align:center;margin:2px 0;font-size:11px}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:rgba(0,0,0,.3)}::-webkit-scrollbar-thumb{background:#0ff;border-radius:3px}
+</style>
+<script src="perf.js"></script>
+<script src="net.js"></script><script src="pvp.js"></script><script src="duel.js"></script></head>
+<body>
+
+<canvas id="cv" width="900" height="700"></canvas>
+<div id="backBtn" onclick="confirmBack()">⬅️</div>
+<div id="confirmOverlay"><div id="confirmBox"><p>确定要返回主菜单吗？<br>当前进度将丢失！</p><div class="btn-row"><button class="btn" style="border-color:#f44;color:#f44" onclick="doBack()">确定</button><button class="btn" onclick="closeConfirm()">取消</button></div></div></div>
+
+<div id="hud" style="display:none">
+    <div class="playerName" id="hudName">🎮 玩家</div>
+    <div class="bar"><div id="hpFill"></div></div>
+    <div style="font-size:10px;color:#aaa">❤️ HP: <b id="uLv">3</b>/<b id="uMx">3</b></div>
+    <div class="bar" style="height:4px;margin:2px 0"><div id="expFill"></div></div>
+    <div style="font-size:10px;color:#aaa">⭐ Lv.<b id="uLvNum">1</b> EXP:<b id="uExp">0</b>/<b id="uExpMax">100</b></div>
+    <div style="margin-top:4px">⚡火力<b id="uPo">1</b> | 🪙<b id="uCn">0</b></div>
+    <div>🔥<b id="uCm">0</b>连 | 🏆<b id="uSc">0</b> | ☠️<b id="uDth">0</b></div>
+    <div id="buffDisplay" style="margin-top:4px;font-size:10px;"></div>
+</div>
+
+<div id="skills" style="display:none">
+<div class="sk" onclick="act('laser')"><span class="ky">Q</span><span class="ic">🔫</span><span class="nm">激光</span><div class="cd" id="cd_Q"></div></div>
+<div class="sk" onclick="act('missile')"><span class="ky">U</span><span class="ic">🚀</span><span class="nm">导弹</span><div class="cd" id="cd_U"></div><div class="st" id="st_missile"></div></div>
+<div class="sk" onclick="act('shield')"><span class="ky">I</span><span class="ic">🛡️</span><span class="nm">护盾</span><div class="cd" id="cd_I"></div></div>
+<div class="sk" onclick="act('bomb')"><span class="ky">O</span><span class="ic">💣</span><span class="nm">核爆</span><div class="cd" id="cd_O"></div><div class="st" id="st_bomb"></div></div>
+<div class="sk" onclick="act('emp')"><span class="ky">P</span><span class="ic">⚡</span><span class="nm">EMP</span><div class="cd" id="cd_P"></div><div class="st" id="st_emp"></div></div>
+<div class="sk" onclick="act('timewarp')"><span class="ky">L</span><span class="ic">⏰</span><span class="nm">时空</span><div class="cd" id="cd_L"></div></div>
+</div>
+
+<div id="btBar"><div id="btFill"></div></div>
+<div id="nrgBar"><div id="nrgFill"></div></div>
+<div id="bossBar"><div id="bossHp"></div><div id="bossName"></div></div>
+<div id="toast"></div>
+<div id="spamEgg"><div id="spamText"></div></div>
+<div id="secretEgg"><div class="eggText">"难道他们真的有错吗？"<br><br>"是他们错了，还是我错了？"</div><button class="eggBtn" onclick="closeSecretEgg()">……</button></div>
+<div id="stageBanner"><div class="ch" id="stageCh"></div><div class="desc" id="stageDesc"></div></div>
+<div id="plotOverlay" onclick="if(event.target===this)plotNext()"><div id="plotBox"><div id="plotSpeaker"></div><div id="plotText"></div><div id="plotChoices"></div><button id="plotSkip" onclick="plotSkip()" title="跳过本章剩余对话">跳过 ▸▸</button><button id="plotNext" onclick="plotNext()">继续 ▶</button></div></div>
+
+<div class="panel" id="menu"><div class="box" style="text-align:center;max-width:520px">
+<h1>🚀 究极飞机大战 V7.9</h1>
+<p style="color:#0aa;font-size:12px;margin-bottom:6px">关卡模式 · 全新剧情 · 等级1000</p>
+<p class="credit-line" style="color:#f0f;text-shadow:0 0 5px #f0f">🎮 大运工作室制造</p>
+<p class="credit-line" style="color:#ff0;text-shadow:0 0 5px #ff0">👑 制作人：大运</p>
+<p class="credit-line" style="color:#0f0;text-shadow:0 0 5px #0f0">🎯 胃袋</p>
+<div class="diff-row">
+<div class="diff-btn selected" onclick="setDiff('easy',this)">😊 简单</div>
+<div class="diff-btn" onclick="setDiff('normal',this)">😐 普通</div>
+<div class="diff-btn" onclick="setDiff('hard',this)">😈 困难</div>
+<div class="diff-btn locked" id="deathDiffBtn" onclick="tryDeathDiff(this)">☠️ 死难度</div>
+</div>
+<button class="btn" id="plotBtn" onclick="checkLoginThen('plot')">📜 剧情模式</button>
+<button class="btn" onclick="checkLoginThen('stage')">🗡️ 关卡模式</button>
+<button class="btn" onclick="checkLoginThen('free')">⚡ 自由模式</button>
+<button class="btn" onclick="checkLoginThen('endless')">♾️ 无尽模式</button>
+<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+<button class="btn" style="width:100px;padding:6px;font-size:11px" onclick="checkLoginThen('skin')">🎨 皮肤</button>
+<button class="btn" style="width:100px;padding:6px;font-size:11px" onclick="checkLoginThen('shop')">🛒 商城</button>
+<button class="btn" style="width:100px;padding:6px;font-size:11px" onclick="checkLoginThen('ach')">🏆 成就</button>
+<button class="btn" style="width:100px;padding:6px;font-size:11px" onclick="checkLoginThen('lb')">🏅 排行</button>
+</div>
+<div id="loginArea" style="margin-top:12px;border-top:1px solid #333;padding-top:10px">
+<div class="row">
+<input id="lgUser" placeholder="用户名" maxlength="12">
+<input id="lgPass" type="password" placeholder="密码" maxlength="16">
+</div>
+<div class="row">
+<button class="btn" style="width:90px;padding:5px;font-size:12px" onclick="doReg()">注册</button>
+<button class="btn" style="width:90px;padding:5px;font-size:12px" onclick="doLogin()">登录</button>
+</div>
+<p id="msg" style="color:#0f0;margin-top:4px;font-size:11px"></p>
+</div>
+<div id="cdKeyArea" style="display:none;margin-top:12px;border-top:1px solid #444;padding-top:10px">
+<div style="font-size:11px;color:#888;margin-bottom:4px">🎁 礼包兑换</div>
+<div class="row">
+<input id="cdKeyInput" placeholder="输入兑换码" maxlength="20" style="width:140px;padding:5px 8px;font-size:12px">
+<button class="btn" style="width:70px;padding:5px;font-size:12px" onclick="redeemCdKey()">兑换</button>
+</div>
+<p id="cdKeyMsg" style="color:#ff0;margin-top:4px;font-size:11px"></p>
+</div>
+<div style="margin-top:8px"><button class="btn admin" style="width:160px;padding:5px;font-size:11px" onclick="showAdminLogin()">🔐 管理员通道</button></div>
+</div></div>
+
+<div class="panel" id="adminLoginPanel" style="display:none;background:rgba(20,0,30,.95)">
+<div class="box" style="text-align:center;max-width:340px;border-color:#f0f">
+<h2 style="color:#f0f">🔐 管理员认证</h2>
+<input id="adUser" placeholder="管理员账号" maxlength="12" style="margin-bottom:8px;padding:8px;border:2px solid #f0f;border-radius:6px;background:#001;color:#f0f;width:180px;text-align:center"><br>
+<input id="adPass" type="password" placeholder="密码" maxlength="16" style="margin-bottom:12px;padding:8px;border:2px solid #f0f;border-radius:6px;background:#001;color:#f0f;width:180px;text-align:center"><br>
+<div class="row">
+<button class="btn admin" style="width:90px;padding:5px;font-size:12px" onclick="doAdminLogin()">验证</button>
+<button class="btn" style="width:90px;padding:5px;font-size:12px" onclick="closeAdminLogin()">取消</button>
+</div>
+<p id="adMsg" style="color:#f44;margin-top:8px;font-size:11px"></p>
+</div></div>
+
+<div class="panel" id="pausePanel" style="display:none;background:rgba(0,0,0,.85)">
+<div class="box" style="text-align:center"><h2>⏸️ 已暂停</h2>
+<button class="btn" onclick="togglePause()">▶️ 继续</button>
+<button class="btn" onclick="backToMenu()">🏠 主菜单</button>
+</div></div>
+<div class="panel" id="gameOverPanel" style="display:none;background:rgba(0,0,0,.9)">
+<div class="box" style="text-align:center;max-width:380px">
+<h2>💥 游戏结束</h2>
+<p id="goStats" style="color:#ccc;line-height:2;margin:12px 0"></p>
+<button class="btn" onclick="retryMode()">🔄 重来</button>
+<button class="btn" onclick="backToMenu()">🏠 主菜单</button>
+</div></div>
+<div class="panel" id="skinPanel" style="display:none"><div class="box" style="width:660px"><h2>🎨 皮肤中心</h2><div class="grid" id="skinGrid"></div></div></div>
+<div class="panel" id="shopPanel" style="display:none"><div class="box" style="width:680px"><h2>🛒 商城升级</h2><div class="grid" id="shopGrid"></div></div></div>
+<div class="panel" id="achPanel" style="display:none"><div class="box" style="width:720px"><h2>🏆 成就殿堂</h2><div class="grid" id="achGrid"></div></div></div>
+<div class="panel" id="lbPanel" style="display:none"><div class="box" style="width:420px"><h2>🏅 排行榜</h2><div class="grid" id="lbGrid" style="grid-template-columns:1fr"></div></div></div>
+
+<script>
+// ============================================================
+// 究极飞机大战 V7.9 - 完整优化版
+// ============================================================
+
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => Math.random() * (b - a) + a;
+const dst = (x1, y1, x2, y2) => Math.hypot(x2 - x1, y2 - y1);
+
+// ========== 配置中心 ==========
+const C = {
+    W: 900, H: 700,
+    PSP: 5, BS: 12, BOSS_HP: 2500,
+    MAX_LEVEL: 1000, SPAWN_RATE: 0.035,
+    SKILL_COST: { laser: 20, missile: 30, shield: 40, bomb: 100, emp: 60, timewarp: 80 },
+    CD_KEY: { ADMIN: 60 * 1000, SUPER: 30 * 60 * 1000 },
+    STORE: { USERS: 'pg_users', CLEAR: 'pg_clearCount' },
+};
+
+const DIFF = {
+    easy:   { hp:.5, atk:.5, spd:.7, coin:2.0, life:7 },
+    normal: { hp:1.0, atk:1.0, spd:1.0, coin:1.0, life:3 },
+    hard:   { hp:1.8, atk:1.5, spd:1.3, coin:.7, life:1 },
+    death:  { hp:2.5, atk:2.0, spd:1.5, coin:.5, life:1 },
+};
+
+// ========== 全局状态 ==========
+let diff='normal', user=null, S=null, _lastMode='free';
+let loggedIn=false, isAdmin=false;
+let gcc = parseInt(localStorage.getItem(C.STORE.CLEAR)||'0');
+let spamCnt=0, spamWin=0, spamCD=0;
+let eqSkin='default', tmpAdmin=0, supShot=0;
+let skinUnlocked=['default'];
+
+// ========== localStorage 安全封装 ==========
+const Store = {
+    get users() { try{return JSON.parse(localStorage.getItem(C.STORE.USERS)||'{}')}catch{return{}} },
+    set users(v) { localStorage.setItem(C.STORE.USERS, JSON.stringify(v)) },
+};
+
+// ========== 消息提示 ==========
+let _toastT;
+function toast(m){ $('toast').textContent=m; $('toast').style.display='block'; clearTimeout(_toastT); _toastT=setTimeout(()=>$('toast').style.display='none',2200); }
+function msg(id,t,c){ const el=$(id); el.style.color=c; el.textContent=t; }
+function flt(x,y,t,c){ S.floats.push({x,y,t,c:c||'#ff0',life:1.2,ml:1.2}); }
+
+// ========== 礼包兑换 ==========
+function redeemCdKey(){
+    if(!loggedIn){msg('cdKeyMsg','⚠️ 请先登录','#f44');return}
+    const code=$('cdKeyInput').value.trim();
+    if(!code){msg('cdKeyMsg','⚠️ 请输入兑换码','#f44');return}
+    const now=Date.now();
+    if(code==='大运牛逼666'){
+        if(tmpAdmin>now){msg('cdKeyMsg','⚠️ 已激活','#f44');return}
+        tmpAdmin=now+C.CD_KEY.ADMIN;
+        if(S&&S.started) _applyAdmin();
+        toast('🎁 临时管理员 1 分钟！');
+        msg('cdKeyMsg','✅ 临时管理员已激活','#0f0'); $('cdKeyInput').value=''; return;
+    }
+    if(code==='女2778'){
+        if(supShot>now){msg('cdKeyMsg','⚠️ 已激活','#f44');return}
+        supShot=now+C.CD_KEY.SUPER;
+        toast('🎁 50发霰弹 30 分钟！');
+        msg('cdKeyMsg','✅ 50发霰弹已激活','#0f0'); $('cdKeyInput').value=''; return;
+    }
+    msg('cdKeyMsg','❌ 兑换码无效','#f44'); $('cdKeyInput').value='';
+}
+
+// ========== 皮肤 ==========
+const SKINS={
+    default:{nm:"标准战机",c:"#0ff",cost:0,bullet:"#ff0",draw:drawDef},
+    flame:{nm:"烈焰战机",c:"#f44",cost:500,bullet:"#f80",draw:drawFlame},
+    toxic:{nm:"毒刺战机",c:"#0f0",cost:500,bullet:"#afa",draw:drawToxic},
+    plasma:{nm:"等离子战机",c:"#a0f",cost:800,bullet:"#f0f",draw:drawPlasma},
+    gold:{nm:"黄金圣战机",c:"#fd0",cost:2000,bullet:"#fff",draw:drawGold},
+    admin:{nm:"👑 管理战机",c:"#ff0",cost:0,admin:true,bullet:"#f0f",draw:drawAdmin},
+};
+function drawDef(cx){cx.fillStyle=this.c||'#0ff';cx.beginPath();cx.moveTo(0,-22);cx.lineTo(-18,16);cx.lineTo(-6,10);cx.lineTo(0,14);cx.lineTo(6,10);cx.lineTo(18,16);cx.closePath();cx.fill();cx.fillStyle='#555';cx.fillRect(-3,8,6,8);}
+function drawFlame(cx){cx.fillStyle='#f44';cx.beginPath();cx.moveTo(0,-24);cx.lineTo(-16,14);cx.quadraticCurveTo(0,20,16,14);cx.closePath();cx.fill();cx.fillStyle='#ff0';cx.beginPath();cx.moveTo(0,-10);cx.lineTo(-8,12);cx.lineTo(8,12);cx.closePath();cx.fill();}
+function drawToxic(cx){cx.fillStyle='#0f0';cx.beginPath();cx.moveTo(0,-22);cx.lineTo(-14,4);cx.lineTo(-20,16);cx.lineTo(20,16);cx.lineTo(14,4);cx.closePath();cx.fill();cx.fillStyle='#0aa';cx.fillRect(-4,6,8,10);}
+function drawPlasma(cx){cx.fillStyle='#a0f';cx.beginPath();cx.arc(0,0,18,Math.PI,0);cx.lineTo(14,16);cx.lineTo(-14,16);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(0,-4,5,0,7);cx.fill();}
+function drawGold(cx){cx.fillStyle='#fd0';cx.beginPath();cx.moveTo(0,-24);cx.lineTo(-20,8);cx.lineTo(-12,18);cx.lineTo(12,18);cx.lineTo(20,8);cx.closePath();cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();}
+function drawAdmin(cx){cx.fillStyle='#ff0';cx.beginPath();cx.moveTo(0,-26);cx.lineTo(-22,12);cx.lineTo(-10,8);cx.lineTo(0,18);cx.lineTo(10,8);cx.lineTo(22,12);cx.closePath();cx.fill();cx.fillStyle='#f0f';cx.fillRect(-4,10,8,8);}
+
+// ========== 游戏状态工厂 ==========
+function newState(){
+    return {
+        started:false,running:true,paused:false,
+        stageMode:false,plotMode:false,endlessMode:false,
+        endlessWave:1,stageStart:0,chapter:1,stage:1,st:1,
+        level:1,exp:0,expNeed:100,
+        p:{x:450,y:620,l:10,mx:10,po:1,en:100,mxEn:100,sh:0,iv:0},
+        sht:false,FR:.18,ls:0,
+        sk:{laser:{cd:0,on:false,dur:0},missile:{cd:0,st:3},shield:{cd:0},bomb:{cd:0,st:1},emp:{cd:0,st:1},timewarp:{cd:0,on:false,dur:0}},
+        bt:{act:false,rem:0,energy:100},
+        kills:0,need:12,coins:500,cm:0,cmT:0,cmMax:0,score:0,deaths:0,bossKills:0,
+        bul:[],ebul:[],ene:[],bos:[],par:[],stars:[],floats:[],
+        keys:{},dt:0,lt:0,upgrades:{po:0,sp:0,df:0,en:0},skin:eqSkin,
+        flash:0,shake:0,plotFlags:{},plotStep:0,
+    };
+}
+function resetState(){ S=newState(); }
+
+// ========== 难度 & 彩蛋 ==========
+function setDiff(d,el){ diff=d; document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('selected')); el.classList.add('selected'); }
+function tryDeathDiff(el){ gcc>=18?setDiff('death',el):toast('🔒 通关18次解锁！当前'+gcc+'/18'); }
+
+function triggerSpamEgg(){
+    const p=['🤪 瞎鸡巴乱射是吧！','🤯 别光站着突突啊！','😂 你当这是加特林庆典？','🤪 手不累吗兄弟？','😜 乱射一通啥也没打着！'];
+    $('spamText').textContent=p[Math.floor(Math.random()*p.length)];
+    $('spamEgg').style.display='block'; S.p.en=Math.min(S.p.mxEn,S.p.en+50);
+    clearTimeout(spamCD); spamCD=setTimeout(()=>$('spamEgg').style.display='none',2500);
+}
+function closeSecretEgg(){ $('secretEgg').style.display='none'; if(S) S.paused=false; }
+
+// ========== 登录 ==========
+function updHUDName(){
+    if(!loggedIn||!S)return;
+    const tag=isAdmin?'<span class="adminTag">管理员</span>':'';
+    $('hudName').innerHTML=`🎮 ${user}${tag}<span class="levelTag">Lv.${S.level}</span>`;
+}
+function checkLoginThen(a){
+    if(!loggedIn){toast('⚠️ 请先登录！');return;}
+    const pm={skin:'skinPanel',shop:'shopPanel',ach:'achPanel',lb:'lbPanel'};
+    pm[a]?showPanel(pm[a]):startMode(a);
+}
+function doReg(){
+    const u=$('lgUser').value.trim(),p=$('lgPass').value;
+    if(!u||!p){msg('msg','请输入','#f44');return;}
+    const users=Store.users;
+    if(users[u]){msg('msg','已存在','#f44');return;}
+    users[u]={pwd:p,coins:500}; Store.users=users; msg('msg','✅ 注册成功','#0f0');
+}
+function doLogin(){
+    const u=$('lgUser').value.trim(),p=$('lgPass').value;
+    if(!u||!p){msg('msg','请输入','#f44');return;}
+    const users=Store.users;
+    if(!users[u]){users[u]={pwd:p,coins:500};Store.users=users;}
+    if(users[u].pwd!==p){msg('msg','密码错误','#f44');return;}
+    user=u;loggedIn=true;isAdmin=false; msg('msg','✅ 登录成功！','#0f0'); updLoginUI(); toast('✅ 欢迎 '+u);
+}
+function doAdminLogin(){
+    const u=$('adUser').value.trim(),p=$('adPass').value;
+    const adm=[{u:'wcj',p:'686923qq'},{u:'不处13',p:'jojo666！'},{u:'处14',p:'9178'}];
+    if(adm.some(a=>a.u===u&&a.p===p)){
+        user=u;loggedIn=true;isAdmin=true; closeAdminLogin(); updLoginUI(); toast('👑 管理员：'+u+' 认证成功！');
+    }else{$('adMsg').textContent='❌ 凭证错误';}
+}
+function updLoginUI(){
+    $('deathDiffBtn').classList.toggle('locked',gcc<18);
+    $('deathDiffBtn').textContent=gcc>=18?'☠️ 死难度':'☠️ 死难度 🔒';
+    $('loginArea').style.display=loggedIn?'none':'block';
+    $('cdKeyArea').style.display=loggedIn?'block':'none';
+    if($('plotBtn'))$('plotBtn').textContent='📜 剧情模式 · 第'+plotLoadCh()+'章';
+}
+function showAdminLogin(){$('adminLoginPanel').style.display='flex';}
+function closeAdminLogin(){$('adminLoginPanel').style.display='none';}
+
+function _applyAdmin(){
+    S.level=500;S.p.l=getLvHp(500);S.p.mx=getLvHp(500);
+    S.p.en=9999;S.p.mxEn=9999;S.coins=Math.max(S.coins,999999);S.isAdmin=true;
+}
+
+// ========== 等级 ==========
+function getLvHp(lv){return Math.min(10+lv*10,10000);}
+function getLvDmg(lv){return 10+lv*2;}
+function addExp(a){
+    if(!S)return; S.exp+=a;
+    while(S.exp>=S.expNeed){
+        S.exp-=S.expNeed;S.level++;
+        if(S.level>C.MAX_LEVEL){S.level=C.MAX_LEVEL;S.exp=S.expNeed;break;}
+        S.expNeed=Math.floor(100*Math.pow(1.1,S.level-1));
+        S.p.mx=getLvHp(S.level);
+        if(!isAdmin)S.p.l=S.p.mx;
+        toast(`⬆️ 升级！Lv.${S.level}`); updHUDName();
+    }
+}
+
+// ========== 剧情模式 ==========
+// 六章主线：intro 对话 → 打完本章 boss → outro 对话 → 自动进下一章；进度按账号存 localStorage
+const PLOT=[
+{t:'第一章 · 断线的星图',d:'母舰「大运号」外围防线',
+ intro:[
+  {s:'旁白',t:'星历 2311 年，深空补给线在第七天断联。母舰「大运号」的舷窗外，只剩一片被啃过的星光。'},
+  {s:'指挥官·大运',t:'雷达上还有七艘护航舰在应答——全是十七分钟前的旧信号。你，是唯一还能起飞的人。'},
+  {s:'AI·胃袋',t:'原型机「青隼」同步完成：电量满格，火力一级。够不够用，取决于你怎么飞。'},
+  {s:'你',t:'……那就先弄得响一点，让他们知道这儿还有人。',c:[
+    {t:'「我会带他们回家」',r:'指挥官·大运：记住这句话。回来的时候，再说一遍给我听。'},
+    {t:'「给我坐标，我拆了它」',r:'AI·胃袋：已标注。建议先活过第一波，再谈拆。'}
+  ]}
+ ],
+ out:[
+  {s:'旁白',t:'第一艘敌舰在爆炸里碎成灰白色的尘。星图上，一条细线重新亮起，通向更深处。'},
+  {s:'AI·胃袋',t:'从残骸里捞到一段加密频段：它们不是路过。它们在等某个东西醒过来。'}
+ ]},
+{t:'第二章 · 暗影菱形',d:'废弃空间站「环三」',
+ intro:[
+  {s:'旁白',t:'环三空间站像一枚被撬开的贝壳，金属骨架在无重力里缓慢翻转。'},
+  {s:'未知频段',t:'返回值：失败。返回值：失败。返回值：失败。（一串平稳到可怕的机械重复）'},
+  {s:'AI·胃袋',t:'那是菱形侦测舰的复读协议——它在用上一批死者的语音回话。'},
+  {s:'AI·胃袋',t:'建议关闭音频通道。……不过你大概不会关。'}
+ ],
+ out:[
+  {s:'旁白',t:'菱形展开又闭合，最后一声回话是标准军礼的报数。'},
+  {s:'指挥官·大运',t:'那些语音里，有我们失踪的第四护航队。'}
+ ]},
+{t:'第三章 · 深渊触手',d:'小行星带 · 孵化网',
+ intro:[
+  {s:'旁白',t:'航道尽头没有星，只有一张由缆线和内脏织成的网。'},
+  {s:'指挥官·大运',t:'它把整片小行星带当作孵化场。孵完之前，烧掉这层网。'},
+  {s:'AI·胃袋',t:'提醒：我的名字取自这张网。希望这不会让你手抖。'},
+  {s:'你',t:'……名字是名字，网是网。'}
+ ],
+ out:[
+  {s:'旁白',t:'网断裂时发出类似呼吸的声音，然后彻底安静下来。'},
+  {s:'AI·胃袋',t:'更深处有一颗心脏在跳。频率……和我一致。'}
+ ]},
+{t:'第四章 · 终焉飞龙',d:'龙形要塞 · 外骨骼',
+ intro:[
+  {s:'旁白',t:'所谓飞龙，是一整座会呼吸的要塞。'},
+  {s:'指挥官·大运',t:'鳞片是装甲板，两侧是发射巢。避开正面三秒，其余时间随你。'},
+  {s:'你',t:'三秒够我打三轮。'}
+ ],
+ out:[
+  {s:'旁白',t:'要塞的脊骨塌陷，龙首垂进星际尘埃里。'},
+  {s:'AI·胃袋',t:'龙首内部有一具驾驶舱，空的。座椅上刻着编号 07。'}
+ ]},
+{t:'第五章 · 虚空幽灵',d:'幽能区 · 回声',
+ intro:[
+  {s:'旁白',t:'幽灵舰没有实体，只在雷达上留下一圈比背景更黑的轮廓。'},
+  {s:'未知',t:'你还记得我吗？'},
+  {s:'AI·胃袋',t:'识别到第七护航队飞行员签名。他三年前就登记阵亡了。'},
+  {s:'你',t:'……（指尖在扳机上停了一秒）',c:[
+    {t:'「我记得。你欠我一杯」',r:'未知：那就……别打偏。'},
+    {t:'「不管你是谁，让开」',r:'未知：也好。这样比较快。'}
+  ]}
+ ],
+ out:[
+  {s:'旁白',t:'轮廓散成一片回声，像是有人终于说完了最后一句话。'},
+  {s:'指挥官·大运',t:'07 的遗言只传回两个词：观察者、不要抬头。'}
+ ]},
+{t:'第六章 · 混沌魔方',d:'观察者 · 第七面',
+ intro:[
+  {s:'旁白',t:'最后一层是一个缓慢自转的黑色魔方，六个面映着六段被删掉的历史。'},
+  {s:'观察者',t:'你们打了很久。已经足够写进结论了。'},
+  {s:'AI·胃袋',t:'它把这场战争当作观测。我们每一次阵亡，都是一个数据点。'},
+  {s:'你',t:'……',c:[
+    {t:'「那就让结论作废」',r:'观察者：……有趣的样本。'},
+    {t:'「写吧，写到你被击落为止」',r:'观察者：样本自述：拒绝配合。已记录。'}
+  ]}
+ ],
+ out:[
+  {s:'旁白',t:'魔方裂开时没有爆炸，只有一片过分明亮的白。'},
+  {s:'AI·胃袋',t:'频道里……有东西在响。是新的应答信号，很多很多个。'},
+  {s:'指挥官·大运',t:'星图上，七条断掉的线，一条一条亮了回来。'}
+ ]}
+];
+
+function plotProgKey(){return 'pg_plot_'+(user||'guest');}
+function plotLoadCh(){let v=1;try{v=parseInt(localStorage.getItem(plotProgKey())||'1',10)||1}catch(e){}return Math.min(Math.max(v,1),PLOT.length);}
+function plotSaveCh(ch){try{localStorage.setItem(plotProgKey(),String(ch))}catch(e){}}
+
+let plotQ=[],plotIdx=0,plotDone=null,_plotTs=0,_plotCost=0;
+function plotPlay(lines,done){
+    plotQ=lines||[];plotIdx=0;plotDone=done||null;
+    $('plotOverlay').style.display='flex';
+    plotStep();
+}
+function plotStep(){
+    const ln=plotQ[plotIdx];
+    if(!ln){plotFinish();return;}
+    $('plotSpeaker').textContent=ln.s||'';
+    $('plotText').textContent=ln.t||'';
+    const box=$('plotChoices');box.innerHTML='';
+    const hasC=!!(ln.c&&ln.c.length);
+    $('plotNext').style.display=hasC?'none':'inline-block';
+    if(hasC){
+        ln.c.forEach(function(c){
+            const b=document.createElement('button');
+            b.className='plotChoice';b.textContent=c.t;
+            b.onclick=function(){
+                box.innerHTML='';$('plotText').textContent=c.r;
+                plotQ[plotIdx]={s:ln.s,t:c.r};
+                $('plotNext').style.display='inline-block';
+            };
+            box.appendChild(b);
+        });
+    }
+}
+function plotNext(){
+    if($('plotOverlay').style.display!=='flex')return;
+    const ln=plotQ[plotIdx];
+    if(ln&&ln.c&&ln.c.length)return;   // 还有选项没选，先别翻页
+    plotIdx++;
+    if(plotIdx<plotQ.length)plotStep();else plotFinish();
+}
+function plotSkip(){
+    if($('plotOverlay').style.display!=='flex')return;
+    plotFinish();
+}
+function plotFinish(){
+    $('plotOverlay').style.display='none';
+    plotQ=[];plotIdx=0;
+    const f=plotDone;plotDone=null;
+    if(f)f();
+}
+function stageBanner(t,d,ms){
+    $('stageCh').textContent=t||'';$('stageDesc').textContent=d||'';
+    $('stageBanner').style.display='block';
+    clearTimeout(_plotTs);
+    _plotTs=setTimeout(function(){$('stageBanner').style.display='none';},ms||4200);
+}
+function plotBegin(ch){
+    ch=Math.min(Math.max(ch||1,1),PLOT.length);
+    S.plotCh=ch;S.st=ch;S.kills=0;S.need=12+(ch-1)*2;
+    S.ene=[];S.ebul=[];S.bos=[];S.bul=[];S.par=[];S.floats=[];
+    S.p.x=450;S.p.y=620;S.p.iv=0;S.p.sh=0;S.p.l=S.p.mx;S.p.en=S.p.mxEn;
+    S.running=true;S.paused=true;$('bossBar').style.display='none';
+    plotPlay(PLOT[ch-1].intro,function(){
+        S.paused=false;
+        stageBanner(PLOT[ch-1].t,PLOT[ch-1].d);
+    });
+}
+function plotAfterBoss(){
+    S.paused=true;
+    const ch=S.plotCh||1;
+    plotPlay(PLOT[ch-1].out,function(){
+        if(ch<PLOT.length){plotSaveCh(ch+1);plotBegin(ch+1);}
+        else{plotSaveCh(1);updLoginUI();toast('🎬 剧情通关！感谢游玩');backToMenu();}
+    });
+}
+// ========== 导航 ==========
+function confirmBack(){$('confirmOverlay').style.display='flex';if(S)S.paused=true;}
+function closeConfirm(){$('confirmOverlay').style.display='none';if(S&&S.started)S.paused=false;}
+function doBack(){closeConfirm();backToMenu();}
+
+function backToMenu(){
+    if(S)S.running=false;
+    ['hud','skills','btBar','nrgBar','bossBar','backBtn'].forEach(id=>$(id).style.display='none');
+    $('menu').style.display='flex'; updLoginUI();
+}
+function togglePause(){if(!S||!S.started)return;if($('plotOverlay').style.display==='flex')return;S.paused=!S.paused;toast(S.paused?'⏸️ 暂停':'▶️ 继续');}
+
+function startMode(mode){
+    _lastMode=mode; resetState();
+    if(isAdmin)_applyAdmin(); else{S.p.l=getLvHp(1);S.p.mx=getLvHp(1);}
+    ['menu','hud','skills','btBar','nrgBar','backBtn'].forEach((id,i)=>{
+        $(id).style.display=i===0?'none':(i<=1?'block':'flex');
+    });
+    S.stageMode=(mode==='stage');S.plotMode=(mode==='plot');S.endlessMode=(mode==='endless');
+    S.st=mode==='stage'?101:1; S.started=true; S.stageStart=Date.now();
+    updHUDName(); _initStars();
+    toast(mode==='plot'?'📜 剧情模式':mode==='stage'?'🗡️ 关卡模式':mode==='endless'?'♾️ 无尽模式':'⚡ 自由模式');
+    if(S.plotMode)plotBegin(plotLoadCh());
+}
+function retryMode(){startMode(_lastMode);}
+
+// ========== 技能 ==========
+function act(n){
+    if(!S||$('menu').style.display!=='none')return;
+    const sk=S.sk[n]; if(sk.cd>0)return;
+    const cost=C.SKILL_COST[n];
+    if(S.p.en<cost){toast('⚡ 能量不足');return;}
+    S.p.en-=cost;
+    switch(n){
+        case'missile':if(sk.st<=0)return;sk.st--;sk.cd=5;for(let i=-1;i<=1;i++)S.bul.push({x:S.p.x-i*20,y:S.p.y-20,w:6,h:16,s:9,d:60,c:'#0f0'});break;
+        case'bomb':if(sk.st<=0)return;sk.st--;sk.cd=30;S.flash=1;S.shake=15;S.ene.forEach(e=>{e.hp=0;S.bombKills++;eDie(e);});S.ene=[];S.bos.forEach(b=>b.hp-=800);S.ebul=[];break;
+        case'shield':sk.cd=8;S.p.sh=4;break;
+        case'laser':sk.cd=8;S.sk.laser.on=true;S.sk.laser.dur=3;break;
+        case'emp':if(sk.st<=0)return;sk.st--;sk.cd=12;S.ene.forEach(e=>e.stun=3);S.ebul=[];break;
+        case'timewarp':sk.cd=25;S.sk.timewarp.on=true;S.sk.timewarp.dur=4;break;
+    }
+}
+
+// ========== 敌人 ==========
+function spEne(){
+    if(S.bos.length||S.kills>=S.need||S.ene.length>=10)return;
+    if(Math.random()>C.SPAWN_RATE)return;
+    const sz=16+rnd(0,14),hpM=1+S.level*0.015;
+    S.ene.push({x:rnd(sz+10,C.W-sz-10),y:-sz,sz,hp:(1+rnd(0,2))*DIFF[diff].hp*hpM,sp:rnd(1,2.5)*DIFF[diff].spd,c:['#f44','#4f4','#a0f','#fa0'][Math.floor(Math.random()*4)],stun:0,fr:rnd(40,80)});
+}
+function updEne(){
+    const sf=S.bt.act||S.sk.timewarp.on?0.3:1;
+    for(let i=S.ene.length-1;i>=0;i--){
+        const e=S.ene[i];
+        if(e.stun>0){e.stun-=S.dt;continue;}
+        e.y+=e.sp*sf;e.fr-=S.dt;
+        if(e.fr<=0){e.fr=rnd(50,100);S.ebul.push({x:e.x,y:e.y+e.sz/2,w:5,h:10,s:5,d:1*DIFF[diff].atk,c:'#f88'});}
+        if(e.y>C.H+20){S.ene.splice(i,1);continue;}
+        if(dst(e.x,e.y,S.p.x,S.p.y)<e.sz/2+15){hitP(1);S.ene.splice(i,1);}
+    }
+}
+function eDie(e){
+    S.kills++;S.cm++;S.score+=10;addExp(5);
+    const drop=Math.floor(rnd(3,10)*DIFF[diff].coin);
+    S.coins+=drop;flt(e.x,e.y,'+'+drop+'🪙');
+    for(let i=0;i<5;i++)S.par.push({x:e.x,y:e.y,vx:rnd(-3,3),vy:rnd(-3,3),s:rnd(2,4),c:e.c,life:1,ml:1});
+}
+
+// ========== Boss ==========
+function spBoss(){
+    const names=['毁灭战舰','暗影菱形','深渊触手','终焉飞龙','虚空幽灵','混沌魔方'];
+    const idx=S.endlessMode?S.endlessWave%6:(S.st-1)%6;
+    const hp=C.BOSS_HP*DIFF[diff].hp*(1+S.level*0.025);
+    S.bos.push({x:450,y:-80,sz:75,hp,maxHp:hp,sp:0.8,name:names[idx],atkT:0,type:idx,enterT:2,rage:false,flash:0});
+    $('bossBar').style.display='block';$('bossName').textContent='⚠️ '+names[idx];
+}
+function updBoss(){
+    if(!S.bos.length)return;
+    const b=S.bos[0],sf=S.bt.act||S.sk.timewarp.on?0.3:1;
+    if(b.enterT>0){b.enterT-=S.dt*sf;b.y=Math.max(100,b.y+(100-b.y)*0.05);}
+    else{b.y=Math.max(80,Math.min(200,b.y));b.x+=b.sp*sf;if(b.x<80||b.x>C.W-80)b.sp*=-1;}
+    if(!b.rage&&b.hp<b.maxHp*0.5){b.rage=true;S.shake=10;}
+    b.atkT+=S.dt*sf;
+    if(b.atkT>0.5){b.atkT=0;for(let i=0;i<6;i++)S.ebul.push({x:b.x+(i-2.5)*18,y:b.y+30,w:5,h:10,s:4,d:2});}
+    if(S.sk.laser.on){b.hp-=20;S.laserDmg+=20;b.flash=0.1;}
+    for(let i=S.bul.length-1;i>=0;i--){
+        const bl=S.bul[i];
+        if(dst(bl.x,bl.y,b.x,b.y)<b.sz*.6+8){
+            b.hp-=bl.d;S.bul.splice(i,1);b.flash=0.1;
+            if(b.hp<=0){
+                S.score+=500;S.bossKills++;S.coins+=500;addExp(200);S.bos=[];$('bossBar').style.display='none';S.kills=0;
+                if(S.endlessMode){S.endlessWave++;S.need=10+Math.floor(S.endlessWave*2);toast('🌊 第'+S.endlessWave+'波!');}
+                else if(S.plotMode){plotAfterBoss();}
+                else{S.st++;S.need=12+S.st*2;toast('🎉 第'+S.st+'关!');}
+                return;
+            }
+        }
+    }
+    if(b.flash>0)b.flash-=S.dt*5;
+    $('bossHp').style.width=(Math.max(0,b.hp)/b.maxHp*100)+'%';
+}
+
+// ========== 子弹 ==========
+function updBullets(){
+    const sf=S.bt.act||S.sk.timewarp.on?0.3:1;
+    for(let i=S.bul.length-1;i>=0;i--){
+        const b=S.bul[i];
+        if(b.sx){b.x+=b.sx*sf;b.y+=b.sy*sf;}else b.y-=b.s*sf;
+        if(b.y<-10||b.y>C.H+10||b.x<-10||b.x>C.W+10){S.bul.splice(i,1);continue;}
+        for(let j=S.ene.length-1;j>=0;j--){
+            const e=S.ene[j];
+            if(dst(b.x,b.y,e.x,e.y)<e.sz/2+6){e.hp-=b.d;S.bul.splice(i,1);if(e.hp<=0){eDie(e);S.ene.splice(j,1);}break;}
+        }
+    }
+    for(let i=S.ebul.length-1;i>=0;i--){
+        const b=S.ebul[i];b.y+=b.s*sf;
+        if(b.y>C.H+20){S.ebul.splice(i,1);continue;}
+        if(dst(b.x,b.y,S.p.x,S.p.y)<18){hitP(b.d);S.ebul.splice(i,1);}
+    }
+}
+function shoot(){
+    const now=Date.now()/1000,sf=S.bt.act||S.sk.timewarp.on?0.3:1;
+    if(S.sht&&now-S.ls>=S.FR*sf){
+        const dmg=getLvDmg(S.level)*(1+S.upgrades.po*.15);
+        const sc=SKINS[S.skin]||SKINS.default;
+        const ad=isAdmin||tmpAdmin>Date.now(),sup=supShot>Date.now();
+        if(ad){
+            const c=sup?50:20;
+            for(let i=0;i<c;i++){const a=-Math.PI/2+(i/(c-1)-0.5)*1.0;S.bul.push({x:S.p.x,y:S.p.y-20,w:3,h:8,sx:Math.cos(a)*8,sy:Math.sin(a)*8,d:dmg*0.3,c:sc.bullet});}
+        }else if(sup){
+            for(let i=0;i<50;i++){const a=-Math.PI/2+(i/49-0.5)*1.0;S.bul.push({x:S.p.x,y:S.p.y-20,w:3,h:8,sx:Math.cos(a)*8,sy:Math.sin(a)*8,d:dmg*0.15,c:sc.bullet});}
+        }else{
+            const bc=Math.min(S.p.po,5);
+            for(let i=0;i<bc;i++){const ox=bc>1?(i-bc/2)*16:0;S.bul.push({x:S.p.x+ox,y:S.p.y-20,w:4,h:12,s:C.BS,d:dmg,c:sc.bullet});}
+        }
+        S.ls=now;S.FR=Math.max(.06,S.FR*.95);
+    }
+    if(!S.sht)S.FR=Math.min(.18,S.FR+.003);
+}
+
+// ========== 玩家 ==========
+function updPly(){
+    const now=Date.now();
+    if(tmpAdmin>0&&now>=tmpAdmin){
+        tmpAdmin=0;
+        if(!isAdmin&&S&&S.started){S.isAdmin=false;S.level=1;S.p.l=getLvHp(1);S.p.mx=getLvHp(1);S.p.en=100;S.p.mxEn=100;S.coins=Math.max(S.coins,500);toast('⏰ 临时管理员已过期');}
+    }
+    let bt='';
+    if(tmpAdmin>now)bt+=`👑临时Admin ${Math.ceil((tmpAdmin-now)/1000)}s `;
+    if(supShot>now)bt+=`🔫50发霰弹 ${Math.ceil((supShot-now)/60000)}m`;
+    $('buffDisplay').innerHTML=bt?`<span style="color:#f0f">${bt}</span>`:'';
+
+    if(S.p.iv>0)S.p.iv-=S.dt;
+    let sp=C.PSP*(1+S.upgrades.sp*.08);
+    if(S.keys['a'])S.p.x-=sp;if(S.keys['d'])S.p.x+=sp;if(S.keys['w'])S.p.y-=sp;if(S.keys['s'])S.p.y+=sp;
+    S.p.x=Math.max(15,Math.min(C.W-15,S.p.x));S.p.y=Math.max(15,Math.min(C.H-15,S.p.y));
+    if(S.p.sh>0)S.p.sh-=S.dt;if(S.p.en<S.p.mxEn)S.p.en+=4*S.dt;
+    Object.values(S.sk).forEach(sk=>{if(sk.cd>0)sk.cd-=S.dt});
+    if(S.sk.laser.on){S.sk.laser.dur-=S.dt;if(S.sk.laser.dur<=0)S.sk.laser.on=false;}
+    if(S.sk.timewarp.on){S.sk.timewarp.dur-=S.dt;if(S.sk.timewarp.dur<=0)S.sk.timewarp.on=false;}
+    if(S.bt.act){S.bt.rem-=S.dt;S.bt.energy-=20*S.dt;if(S.bt.rem<=0||S.bt.energy<=0)S.bt.act=false;}else S.bt.energy=Math.min(100,S.bt.energy+5*S.dt);
+    $('btFill').style.width=S.bt.energy+'%';
+}
+function hitP(d){
+    if(S.p.sh>0||S.p.iv>0)return;
+    S.p.l-=1;S.p.iv=1.5;S.cm=0;S.deaths++;
+    if(S.p.l<=0){S.running=false;toast('💥 游戏结束!');setTimeout(()=>{if(!S||!S.started)return;
+        $('goStats').innerHTML=(S.plotMode?('剧情模式 · 第 '+(S.plotCh||1)+' 章阵亡<br>'):'')+`得分:<b style="color:#ff0">${S.score}</b>`;
+        $('gameOverPanel').style.display='flex';},1500);}
+}
+
+// ========== 面板 ==========
+function showPanel(id){if(!loggedIn){toast('⚠️ 请先登录！');return;}if(!S)return;S.paused=true;$(id).style.display='flex';}
+function closePanel(id){if(!S)return;$(id).style.display='none';S.paused=false;}
+
+// 面板关闭按钮
+document.querySelectorAll('.panel .box').forEach(box=>{
+    const btn=document.createElement('div');btn.innerHTML='✕';
+    btn.style.cssText='position:absolute;top:8px;right:12px;font-size:18px;cursor:pointer;color:#f44;width:26px;height:26px;display:flex;align-items:center;justify-content:center';
+    btn.onclick=()=>{const pid=box.closest('.panel').id;closePanel(pid);};box.appendChild(btn);
+});
+
+// ========== 渲染 ==========
+function _initStars(){for(let i=0;i<120;i++)S.stars.push({x:rnd(0,C.W),y:rnd(0,C.H),s:rnd(.5,2),sp:rnd(.3,1)});}
+
+function loop(ts){
+    if(!S.lt)S.lt=ts;S.dt=Math.min((ts-S.lt)/1000,0.1);S.lt=ts;
+    if(S.started&&S.running&&!S.paused){
+        updPly();shoot();updBullets();updEne();updBoss();
+        if(S.cm>0){S.cmT-=S.dt;if(S.cmT<=0)S.cm=0;}
+        spEne();if(S.kills>=S.need&&!S.bos.length)spBoss();
+    }
+    _draw();requestAnimationFrame(loop);
+}
+
+function _draw(){
+    const cx=$('cv').getContext('2d');cx.clearRect(0,0,C.W,C.H);
+    // 背景
+    cx.fillStyle='#000810';cx.fillRect(0,0,C.W,C.H);
+    if(!S||!S.started)return;
+    // 激光
+    if(S.sk.laser.on){const g=cx.createLinearGradient(S.p.x,S.p.y,S.p.x,0);g.addColorStop(0,'rgba(0,255,255,.8)');g.addColorStop(1,'rgba(0,255,255,0)');cx.fillStyle=g;cx.fillRect(S.p.x-3,0,6,S.p.y);}
+    // 星星
+    S.stars.forEach(s=>{s.y+=s.sp;if(s.y>C.H)s.y=0;cx.fillStyle='#fff';cx.globalAlpha=.4;cx.fillRect(s.x,s.y,s.s,s.s);});cx.globalAlpha=1;
+    // 粒子
+    S.par.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=S.dt;cx.globalAlpha=Math.max(0,p.life/p.ml);cx.fillStyle=p.c;cx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);});cx.globalAlpha=1;
+    // 浮动文字
+    S.floats.forEach(f=>{f.y-=30*S.dt;f.life-=S.dt;cx.globalAlpha=Math.max(0,f.life/f.ml);cx.fillStyle=f.c;cx.font='bold 11px Consolas';cx.fillText(f.t,f.x,f.y);cx.globalAlpha=1;});
+    S.floats=S.floats.filter(f=>f.life>0);
+    // 敌人
+    S.ene.forEach(e=>{cx.save();cx.translate(e.x,e.y);_drawEnemy(cx,e);cx.restore();});
+    // Boss
+    S.bos.forEach(b=>{cx.save();cx.translate(b.x,b.y);_drawBoss(cx,b);cx.restore();});
+    // 玩家
+    cx.save();cx.translate(S.p.x,S.p.y);
+    const sc=SKINS[S.skin]||SKINS.default;
+    if(S.skin==='gold'){cx.shadowColor='#fd0';cx.shadowBlur=12;}else if(S.skin==='plasma'){cx.shadowColor='#a0f';cx.shadowBlur=10;}else if(S.skin==='flame'){cx.shadowColor='#f44';cx.shadowBlur=8;}
+    if(S.p.iv<=0||Math.floor(Date.now()/100)%2)sc.draw(cx);
+    cx.shadowBlur=0;
+    if(S.p.sh>0){cx.strokeStyle='#0ff';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,28,0,7);cx.stroke();}
+    cx.restore();
+    // 子弹
+    S.bul.forEach(b=>{cx.fillStyle=b.c;b.sx?cx.fillRect(b.x-1,b.y-4,3,8):cx.fillRect(b.x-2,b.y-6,4,12);});
+    S.ebul.forEach(b=>{cx.fillStyle=b.c;cx.fillRect(b.x-2,b.y-5,4,10);});
+    // HUD
+    _updHUD();
+}
+
+function _drawEnemy(cx,e){
+    cx.fillStyle=e.c;cx.beginPath();cx.moveTo(0,-e.sz/2);cx.lineTo(-e.sz/2,e.sz/2);cx.lineTo(e.sz/2,e.sz/2);cx.closePath();cx.fill();
+    cx.fillStyle='rgba(255,255,255,.3)';cx.fillRect(-e.sz/4,-e.sz/6,e.sz/2,e.sz/3);
+}
+function _drawBoss(cx,b){
+    cx.save();
+    if(b.flash>0)cx.fillStyle='#fff';else{const g=cx.createRadialGradient(0,-b.sz*.2,2,0,0,b.sz);g.addColorStop(0,'#fff');g.addColorStop(.3,'#f80');g.addColorStop(1,'#a00');cx.fillStyle=g;}
+    switch(b.type){
+        case 0:cx.beginPath();cx.moveTo(0,-b.sz*.8);cx.lineTo(-b.sz*.9,b.sz*.3);cx.lineTo(-b.sz*.3,b.sz*.9);cx.lineTo(b.sz*.3,b.sz*.9);cx.lineTo(b.sz*.9,b.sz*.3);cx.closePath();cx.fill();break;
+        case 1:for(let i=0;i<6;i++){cx.beginPath();cx.moveTo(0,0);cx.lineTo(b.sz*.8,0);cx.arc(0,0,b.sz*.8,i*1.047,i*1.047+.5);cx.fill();}break;
+        case 2:cx.beginPath();cx.ellipse(0,0,b.sz*.7,b.sz*.9,0,0,7);cx.fill();cx.fillStyle='#f00';cx.beginPath();cx.arc(0,0,b.sz*.3,0,7);cx.fill();break;
+        case 3:cx.beginPath();cx.moveTo(0,-b.sz);cx.quadraticCurveTo(b.sz*.5,-b.sz*.5,b.sz,b.sz*.5);cx.quadraticCurveTo(0,b.sz*.8,-b.sz,b.sz*.5);cx.quadraticCurveTo(-b.sz*.5,-b.sz*.5,0,-b.sz);cx.fill();break;
+        case 4:cx.beginPath();cx.moveTo(0,-b.sz*.6);cx.lineTo(-b.sz*.6,-b.sz*.2);cx.lineTo(-b.sz*.4,b.sz*.6);cx.lineTo(b.sz*.4,b.sz*.6);cx.lineTo(b.sz*.6,-b.sz*.2);cx.closePath();cx.fill();break;
+        case 5:cx.fillRect(-b.sz*.6,-b.sz*.6,b.sz*1.2,b.sz*1.2);cx.fillStyle='#ff0';cx.beginPath();cx.arc(0,0,b.sz*.3,0,7);cx.fill();break;
+    }
+    cx.restore();
+}
+
+function _updHUD(){
+    $('hpFill').style.width=(S.p.l/Math.max(S.p.mx,1)*100)+'%';
+    $('expFill').style.width=(S.exp/S.expNeed*100)+'%';
+    $('uLv').textContent=S.p.l;$('uMx').textContent=S.p.mx;
+    $('uLvNum').textContent=S.level;$('uExp').textContent=S.exp;$('uExpMax').textContent=S.expNeed;
+    $('uPo').textContent=S.p.po+1;$('uCn').textContent=S.coins;$('uCm').textContent=S.cm;
+    $('uSc').textContent=S.score;$('uDth').textContent=S.deaths;$('nrgFill').style.width=(S.p.en/S.p.mxEn*100)+'%';
+    ['Q','U','I','O','P','L'].forEach(k=>{const m={Q:'laser',U:'missile',I:'shield',O:'bomb',P:'emp',L:'timewarp'};const cd=S.sk[m[k]].cd||0;const el=$('cd_'+k);cd>0?(el.textContent=cd.toFixed(1),el.style.display='flex'):el.style.display='none';});
+    ['missile','bomb','emp'].forEach(k=>{const el=$('st_'+k);const v=S.sk[k].st||0;v>0?(el.textContent=v,el.style.display='flex'):el.style.display='none';});
+}
+
+// ========== 输入 ==========
+document.addEventListener('keydown',e=>{
+    if(!S)return;const k=e.key.toLowerCase();if(S.paused&&k!=='escape')return;S.keys[k]=true;
+    if(k===' '){e.preventDefault();if(S.started&&!S.paused){const n=Date.now();if(n-spamWin>2000){spamCnt=0;spamWin=n;}spamCnt++;if(spamCnt>20&&!S.keys['w']&&!S.keys['a']&&!S.keys['s']&&!S.keys['d']){spamCnt=0;triggerSpamEgg();}}S.sht=true;}
+    if(k==='q')act('laser');if(k==='u')act('missile');if(k==='i')act('shield');if(k==='o')act('bomb');if(k==='p')act('emp');if(k==='l')act('timewarp');
+    if(k==='shift'&&S.bt.energy>=30&&!S.bt.act){S.bt.act=true;S.bt.rem=4;toast('⏳ 子弹时间!');}
+    if(k==='escape'&&S.started)togglePause();
+});
+document.addEventListener('keyup',e=>{if(!S)return;S.keys[e.key.toLowerCase()]=false;if(e.key===' ')S.sht=false;});
+
+// ========== 剧情对话：空格/回车翻页 ==========
+document.addEventListener('keydown',e=>{
+    if($('plotOverlay').style.display==='flex'&&(e.key===' '||e.key==='Enter')){e.preventDefault();plotNext();}
+});
+// ========== 关闭提示 ==========
+window.addEventListener('beforeunload',e=>{const m='🎮 游戏为大运工作室制作，感谢您的游玩！';e.returnValue=m;return m;});
+
+// ========== 启动 ==========
+updLoginUI();resetState();_initStars();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

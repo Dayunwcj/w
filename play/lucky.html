@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幸运转盘 · 自定义</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(14px,3vmin,40px);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:#eae8f4;
+    background:radial-gradient(1200px 760px at 18% 0%,#2d2342 0%,#151628 46%,#0b0c14 100%);
+    overflow-x:hidden;
+  }
+  .app{
+    display:flex;gap:clamp(16px,3vw,44px);align-items:center;justify-content:center;
+    flex-wrap:wrap;width:100%;max-width:1100px;
+  }
+
+  /* ---- 转盘区 ---- */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vmin,18px);}
+  .wheel-wrap{
+    position:relative;
+    width:min(76vmin,540px);
+    aspect-ratio:1/1;
+    filter:drop-shadow(0 28px 54px rgba(0,0,0,.5));
+  }
+  #wheel{
+    width:100%;height:100%;display:block;
+    transform-origin:50% 50%;
+    will-change:transform;
+  }
+  .pointer{
+    position:absolute;top:-3%;left:50%;transform:translateX(-50%);
+    width:8.5%;height:11%;
+    background:linear-gradient(180deg,#fffbe0,#ffd84a 38%,#ff9b1a);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.55));
+    z-index:3;
+  }
+  .spin-btn{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:25%;aspect-ratio:1;border-radius:50%;border:none;cursor:pointer;
+    background:radial-gradient(circle at 34% 28%,#fffdf3,#ffe066 46%,#ffae1f 82%);
+    color:#3d2600;font-weight:800;letter-spacing:.08em;
+    font-size:clamp(14px,2.3vmin,21px);font-family:inherit;
+    box-shadow:0 0 0 7px rgba(255,214,102,.14),0 12px 26px rgba(0,0,0,.42),inset 0 -7px 14px rgba(176,106,0,.28);
+    transition:transform .16s ease,box-shadow .2s ease,filter .2s ease;
+    z-index:4;
+  }
+  .spin-btn:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.06);}
+  .spin-btn:active:not(:disabled){transform:translate(-50%,-50%) scale(.96);}
+  .spin-btn:disabled{cursor:default;filter:saturate(.55) brightness(.88);}
+
+  .result{
+    min-height:54px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:clamp(15px,2.3vmin,20px);
+    opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;
+  }
+  .result.show{opacity:1;transform:none;}
+  .result .tag{
+    padding:9px 20px;border-radius:999px;max-width:90vw;
+    background:linear-gradient(135deg,#ffe874,#ffab1f);
+    color:#2b1b00;box-shadow:0 10px 26px rgba(255,171,31,.28);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .hint{font-size:12px;color:#8b8aa6;letter-spacing:.02em;}
+
+  /* ---- 面板 ---- */
+  .panel{
+    width:min(92vw,330px);
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:22px;
+    padding:18px 18px 16px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 24px 48px rgba(0,0,0,.35);
+    max-height:min(84vh,700px);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .panel-head{display:flex;align-items:center;justify-content:space-between;}
+  .panel-head h2{margin:0;font-size:15px;letter-spacing:.14em;color:#cfcbe6;font-weight:700;}
+  .count{font-size:12px;color:#8b8aa6;background:rgba(255,255,255,.08);padding:3px 9px;border-radius:999px;}
+
+  .list{
+    display:flex;flex-direction:column;gap:7px;overflow-y:auto;
+    max-height:34vh;padding-right:2px;margin-right:-4px;
+  }
+  .list::-webkit-scrollbar{width:5px;}
+  .list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px;}
+  .item-row{display:flex;align-items:center;gap:7px;}
+  .idx{
+    width:19px;flex:0 0 19px;text-align:center;font-size:11px;color:#7c7a95;
+    font-variant-numeric:tabular-nums;
+  }
+  .item-row input{
+    flex:1;min-width:0;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:10px;color:#f0eefc;
+    padding:8px 10px;font-size:13.5px;font-family:inherit;
+    outline:none;transition:border-color .18s,background .18s;
+  }
+  .item-row input:focus{border-color:rgba(255,196,64,.55);background:rgba(255,255,255,.11);}
+  .del{
+    flex:0 0 26px;width:26px;height:26px;border-radius:9px;border:none;cursor:pointer;
+    background:transparent;color:#7c7a95;font-size:13px;line-height:1;
+    transition:background .18s,color .18s;
+  }
+  .del:hover{background:rgba(255,90,90,.18);color:#ff8b8b;}
+  .empty{font-size:12.5px;color:#7c7a95;text-align:center;padding:14px 0;}
+
+  .add-row{display:flex;gap:8px;}
+  .add-row input{
+    flex:1;min-width:0;background:rgba(0,0,0,.22);
+    border:1px dashed rgba(255,255,255,.2);border-radius:10px;
+    color:#f0eefc;padding:9px 11px;font-size:13px;font-family:inherit;outline:none;
+  }
+  .add-row input:focus{border-color:rgba(255,196,64,.6);}
+  .add-row input::placeholder{color:#6f6d88;}
+  .icon-btn{
+    flex:0 0 38px;width:38px;border-radius:10px;border:none;cursor:pointer;
+    background:linear-gradient(140deg,#ffd84a,#ff9f1c);color:#3d2600;
+    font-size:17px;font-weight:700;line-height:1;transition:filter .18s,transform .12s;
+  }
+  .icon-btn:hover{filter:brightness(1.08);}
+  .icon-btn:active{transform:scale(.95);}
+
+  .divider{height:1px;background:rgba(255,255,255,.09);margin:2px 0;}
+
+  .switch{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#b8b5cf;cursor:pointer;user-select:none;}
+  .switch input{
+    appearance:none;-webkit-appearance:none;margin:0;
+    width:38px;height:21px;border-radius:999px;background:rgba(255,255,255,.16);
+    position:relative;cursor:pointer;transition:background .2s;flex:0 0 38px;
+  }
+  .switch input::after{
+    content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;
+    background:#fff;transition:transform .2s;
+  }
+  .switch input:checked{background:linear-gradient(90deg,#ffbf2f,#ff9210);}
+  .switch input:checked::after{transform:translateX(17px);}
+
+  .row{display:flex;gap:8px;}
+  .ghost{
+    flex:1;padding:9px 0;border-radius:10px;cursor:pointer;font-family:inherit;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);
+    color:#c7c4de;font-size:12.5px;transition:background .18s,color .18s;
+  }
+  .ghost:hover{background:rgba(255,255,255,.12);color:#fff;}
+
+  .history h3{margin:0 0 8px;font-size:12px;color:#8b8aa6;font-weight:600;letter-spacing:.1em;}
+  .history-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{
+    font-size:12px;padding:5px 10px;border-radius:999px;
+    background:rgba(255,196,64,.13);color:#ffd98a;border:1px solid rgba(255,196,64,.24);
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .history-list .none{font-size:12px;color:#6f6d88;}
+
+  @media (max-width:860px){
+    .app{flex-direction:column-reverse;gap:18px;}
+    .panel{width:min(94vw,420px);max-height:none;}
+    .list{max-height:26vh;}
+    .wheel-wrap{width:min(88vw,440px);}
+  }
+</style>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+<div class="app">
+  <main class="stage">
+    <div class="wheel-wrap">
+      <canvas id="wheel"></canvas>
+      <div class="pointer"></div>
+      <button class="spin-btn" id="spinBtn">开始</button>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="hint">选项可在右侧自由编辑，结果自动记录</div>
+  </main>
+
+  <aside class="panel">
+    <div class="panel-head">
+      <h2>选项</h2>
+      <span class="count" id="count">0 项</span>
+    </div>
+
+    <div class="list" id="list"></div>
+
+    <div class="add-row">
+      <input id="newItem" type="text" maxlength="20" placeholder="输入选项，回车添加">
+      <button class="icon-btn" id="addBtn" aria-label="添加选项">＋</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <label class="switch">
+      <input type="checkbox" id="removeAfter">
+      <span>抽中后移除该选项</span>
+    </label>
+
+    <div class="row">
+      <button class="ghost" id="resetBtn">恢复默认</button>
+      <button class="ghost" id="clearBtn">清空</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="history">
+      <h3>最近结果</h3>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ 常量与状态 ============ */
+  var STORE_KEY = "roulette-items-v1";
+  var DEFAULT_ITEMS = ["吃火锅","看电影","打游戏","睡一觉","出去散步","喝奶茶"];
+  var PALETTE = ["#FF7A6B","#FFB04D","#FFD93D","#8BD96B","#48D6A5","#57B8F2","#8E84FA","#F68BD2","#FF9A57","#A8D64F","#3FC9D8","#B08BF0"];
+  var SIZE = 560;
+
+  var state = {
+    items: loadItems(),
+    rotation: 0,
+    spinning: false,
+    highlight: -1,
+    history: []
+  };
+
+  var canvas = document.getElementById("wheel");
+  var ctx = canvas.getContext("2d");
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+  var newItemEl = document.getElementById("newItem");
+  var addBtn = document.getElementById("addBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var clearBtn = document.getElementById("clearBtn");
+  var removeAfterEl = document.getElementById("removeAfter");
+  var spinBtn = document.getElementById("spinBtn");
+  var resultEl = document.getElementById("result");
+  var historyListEl = document.getElementById("historyList");
+  var dpr = 1;
+
+  /* ============ 存取 ============ */
+  function loadItems(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var arr = JSON.parse(raw);
+        if(Array.isArray(arr) && arr.length){
+          return arr.slice(0, 36).map(function(x){ return String(x).slice(0,20); });
+        }
+      }
+    }catch(e){}
+    return DEFAULT_ITEMS.slice();
+  }
+  function save(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state.items)); }catch(e){}
+  }
+
+  /* ============ 画布尺寸 ============ */
+  function resizeCanvas(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(SIZE * dpr);
+    canvas.height = Math.round(SIZE * dpr);
+  }
+
+  function fontOf(size, bold){
+    return (bold === false ? "500 " : "700 ") + size + 'px "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  }
+
+  function fitText(text, maxW, size){
+    ctx.font = fontOf(size, true);
+    if(ctx.measureText(text).width <= maxW) return text;
+    var chars = Array.from(text);
+    while(chars.length > 1 && ctx.measureText(chars.join("") + "…").width > maxW){
+      chars.pop();
+    }
+    return chars.join("") + "…";
+  }
+
+  /* ============ 绘制转盘 ============ */
+  function draw(){
+    var n = state.items.length;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, SIZE, SIZE);
+
+    var cx = SIZE / 2, cy = SIZE / 2, R = SIZE / 2 - 14;
+
+    /* 底盘与外环 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + 5, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(12,12,22,.9)";
+    ctx.fill();
+
+    if(n === 0){
+      ctx.beginPath();
+      ctx.setLineDash([8, 10]);
+      ctx.arc(cx, cy, R - 6, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255,255,255,.16)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#6f6d88";
+      ctx.font = fontOf(19, false);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("请至少添加两个选项", cx, cy - R * 0.32);
+      return;
+    }
+
+    var step = Math.PI * 2 / n;
+    var dim = state.highlight >= 0 && !state.spinning;
+
+    for(var i = 0; i < n; i++){
+      var a0 = -Math.PI / 2 + i * step;
+      var a1 = a0 + step;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, a0, a1);
+      ctx.closePath();
+      ctx.globalAlpha = (dim && i !== state.highlight) ? 0.38 : 1;
+      ctx.fillStyle = PALETTE[i % PALETTE.length];
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(10,10,18,.78)";
+      ctx.stroke();
+    }
+
+    /* 高亮描边 */
+    if(state.highlight >= 0){
+      var h0 = -Math.PI / 2 + state.highlight * step;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R, h0, h0 + step);
+      ctx.closePath();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.stroke();
+    }
+
+    /* 扇形文字 */
+    var fs = n <= 3 ? 26 : n <= 5 ? 23 : n <= 8 ? 20 : n <= 11 ? 17 : n <= 15 ? 14 : n <= 20 ? 12 : 10;
+    ctx.font = fontOf(fs, true);
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#231d12";
+
+    for(var j = 0; j < n; j++){
+      var text = (state.items[j] || "").trim() || ("选项" + (j + 1));
+      var mid = -Math.PI / 2 + (j + 0.5) * step;
+      var labelR = R - 26;
+      var chord = 2 * Math.sin(step / 2) * labelR * 0.88;
+      var shown = fitText(text, Math.max(chord, fs * 1.2), fs);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
+      if(Math.cos(mid) < 0){
+        ctx.rotate(Math.PI);
+        ctx.textAlign = "left";
+        ctx.fillText(shown, -labelR, 0);
+      }else{
+        ctx.textAlign = "right";
+        ctx.fillText(shown, labelR, 0);
+      }
+      ctx.restore();
+    }
+
+    /* 内侧装饰圆（不遮挡文字） */
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 0.12, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  /* ============ 旋转 ============ */
+  function mod360(x){ return ((x % 360) + 360) % 360; }
+
+  function spin(){
+    if(state.spinning) return;
+    var n = state.items.length;
+    if(n < 2) return;
+
+    state.spinning = true;
+    state.highlight = -1;
+    hideResult();
+    draw();
+    spinBtn.disabled = true;
+    spinBtn.textContent = "转动中";
+
+    var idx = Math.floor(Math.random() * n);
+    var step = 360 / n;
+    var a = idx * step + step / 2 + (Math.random() - 0.5) * step * 0.55;
+
+    var base = Math.floor(state.rotation / 360) * 360;
+    var target = base + 360 * 6 + mod360(360 - a);
+    while(target < state.rotation + 360 * 4) target += 360;
+
+    var from = state.rotation;
+    var dur = 4600 + Math.random() * 900;
+    var t0 = performance.now();
+
+    function frame(now){
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 4);
+      var val = from + (target - from) * e;
+      canvas.style.transform = "rotate(" + val + "deg)";
+      if(t < 1){
+        requestAnimationFrame(frame);
+      }else{
+        state.rotation = target;
+        finish(idx);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function finish(idx){
+    state.spinning = false;
+    state.highlight = idx;
+    draw();
+    var item = (state.items[idx] || "").trim() || ("选项" + (idx + 1));
+
+    resultEl.innerHTML = "";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "🎉 抽中：" + item;
+    resultEl.appendChild(tag);
+    resultEl.classList.add("show");
+
+    state.history.unshift(item);
+    if(state.history.length > 8) state.history.pop();
+    renderHistory();
+
+    spinBtn.textContent = "再来";
+    spinBtn.disabled = state.items.length < 2;
+
+    if(removeAfterEl.checked){
+      setTimeout(function(){
+        var i = state.items.indexOf(item);
+        if(i >= 0){
+          state.items.splice(i, 1);
+          afterChange();
+        }
+      }, 950);
+    }
+  }
+
+  function hideResult(){
+    resultEl.classList.remove("show");
+    resultEl.innerHTML = "";
+  }
+
+  /* ============ 列表渲染 ============ */
+  function renderList(){
+    listEl.innerHTML = "";
+    if(!state.items.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "还没有选项，先添加一个吧";
+      listEl.appendChild(e);
+      return;
+    }
+    state.items.forEach(function(value, i){
+      var row = document.createElement("div");
+      row.className = "item-row";
+
+      var num = document.createElement("span");
+      num.className = "idx";
+      num.textContent = String(i + 1);
+
+      var input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 20;
+      input.value = value;
+      input.addEventListener("input", function(){
+        state.items[i] = input.value;
+        if(state.highlight >= 0) state.highlight = -1;
+        hideResult();
+        save();
+        draw();
+        updateSpinBtn();
+      });
+      input.addEventListener("keydown", function(ev){
+        if(ev.key === "Enter"){
+          ev.preventDefault();
+          newItemEl.focus();
+        }
+      });
+
+      var del = document.createElement("button");
+      del.className = "del";
+      del.type = "button";
+      del.textContent = "✕";
+      del.title = "删除";
+      del.addEventListener("click", function(){
+        state.items.splice(i, 1);
+        afterChange();
+      });
+
+      row.appendChild(num);
+      row.appendChild(input);
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+  }
+
+  function renderHistory(){
+    historyListEl.innerHTML = "";
+    if(!state.history.length){
+      var none = document.createElement("span");
+      none.className = "none";
+      none.textContent = "还没有转过";
+      historyListEl.appendChild(none);
+      return;
+    }
+    state.history.forEach(function(txt, i){
+      var chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = (i === 0 ? "最新 · " : "") + txt;
+      historyListEl.appendChild(chip);
+    });
+  }
+
+  function updateCount(){
+    countEl.textContent = state.items.length + " 项";
+  }
+
+  function updateSpinBtn(){
+    spinBtn.disabled = state.spinning || state.items.length < 2;
+  }
+
+  function afterChange(){
+    save();
+    renderList();
+    updateCount();
+    updateSpinBtn();
+    if(state.highlight >= 0 && state.highlight >= state.items.length) state.highlight = -1;
+    draw();
+  }
+
+  function addItem(){
+    var v = newItemEl.value.trim();
+    if(!v) { newItemEl.focus(); return; }
+    if(state.items.length >= 36) return;
+    state.items.push(v.slice(0, 20));
+    newItemEl.value = "";
+    afterChange();
+    listEl.scrollTop = listEl.scrollHeight;
+    newItemEl.focus();
+  }
+
+  /* ============ 事件绑定 ============ */
+  spinBtn.addEventListener("click", spin);
+  addBtn.addEventListener("click", addItem);
+  newItemEl.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); addItem(); }
+  });
+
+  resetBtn.addEventListener("click", function(){
+    state.items = DEFAULT_ITEMS.slice();
+    state.highlight = -1;
+    hideResult();
+    afterChange();
+  });
+
+  clearBtn.addEventListener("click", function(){
+    state.items = [];
+    state.highlight = -1;
+    hideResult();
+    afterChange();
+  });
+
+  window.addEventListener("resize", function(){
+    var old = dpr;
+    resizeCanvas();
+    if(old !== dpr) draw();
+  });
+
+  /* ============ 初始化 ============ */
+  resizeCanvas();
+  renderList();
+  renderHistory();
+  updateCount();
+  updateSpinBtn();
+  draw();
+})();
+</script>
+<div id="dyUserBar" style="position:fixed;left:12px;top:12px;z-index:16;display:none;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:rgba(8,8,16,.5);border:1px solid rgba(255,255,255,.18);color:#d3cdee;backdrop-filter:blur(8px);pointer-events:none;user-select:none;">👤 <b id="dyUserBarName" style="color:#ffd489;font-weight:700"></b><span style="color:#8d88a8">· 同步登录</span></div>
+<script>
+(function(){ "use strict";
+  function qs(k){ var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search); return m?decodeURIComponent(m[1]):""; }
+  var u=qs("u");
+  if(!u){ try{ var s=JSON.parse(localStorage.getItem("dy_sess")||"null"); if(s&&s.user) u=s.user; }catch(e){} }
+  if(!u) return;
+  document.getElementById("dyUserBarName").textContent=u;
+  document.getElementById("dyUserBar").style.display="flex";
+})();
+</script>
+</body>
+</html>

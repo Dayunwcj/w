@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>俄罗斯轮盘 · 双人对决</title>
+<style>
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}
+  button,.tool,.item,.act{touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+  html,body{height:100%;}
+  body{
+    margin:0;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:clamp(12px,2.6vmin,32px);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:#ece5df;
+    background:
+      radial-gradient(900px 600px at 12% -10%,rgba(140,26,26,.5),transparent 62%),
+      radial-gradient(800px 600px at 92% 110%,rgba(120,60,20,.35),transparent 62%),
+      #0c0a0b;
+    overflow-x:hidden;
+  }
+  body.flash::after{
+    content:"";position:fixed;inset:0;z-index:30;pointer-events:none;
+    background:radial-gradient(circle at 50% 45%,rgba(255,60,40,.28),rgba(120,0,0,.5));
+    animation:flashOut .45s ease-out forwards;
+  }
+  @keyframes flashOut{from{opacity:1;}to{opacity:0;}}
+
+  .wrap{width:100%;max-width:1080px;display:flex;flex-direction:column;gap:clamp(10px,2vmin,16px);}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand h1{margin:0;font-size:clamp(17px,2.8vmin,24px);letter-spacing:.14em;color:#f0d9a6;}
+  .brand p{margin:4px 0 0;font-size:11.5px;letter-spacing:.16em;color:#8b7f74;}
+  .tools{display:flex;gap:8px;}
+  .tool{
+    padding:8px 13px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:12.5px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#c9bfb6;
+    transition:background .18s,color .18s;
+  }
+  .tool:hover{background:rgba(255,255,255,.11);color:#fff;}
+
+  .banner{
+    text-align:center;font-weight:800;letter-spacing:.06em;
+    font-size:clamp(15px,2.6vmin,21px);
+    padding:10px 16px;border-radius:14px;
+    background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(224,179,76,.1),rgba(255,255,255,.03));
+    border:1px solid rgba(224,179,76,.22);
+    color:#f6e3ba;
+    transition:color .2s,background .2s;
+  }
+  .banner small{display:block;margin-top:3px;font-size:11.5px;font-weight:500;letter-spacing:.04em;color:#9c9188;}
+
+  .arena{
+    display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,2vw,24px);
+    align-items:stretch;
+  }
+
+  .pcard{
+    display:flex;flex-direction:column;gap:10px;padding:14px;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);
+    border-radius:18px;transition:border-color .25s,box-shadow .25s,background .25s;
+  }
+  .pcard.active{
+    border-color:rgba(224,179,76,.5);
+    background:rgba(224,179,76,.07);
+    box-shadow:0 0 0 1px rgba(224,179,76,.2),0 12px 30px rgba(0,0,0,.4);
+  }
+  .pcard.dead{opacity:.45;filter:grayscale(.6);}
+  .pname{
+    width:100%;background:transparent;border:none;border-bottom:1px dashed rgba(255,255,255,.16);
+    color:#f2e7d3;font-family:inherit;font-size:clamp(14px,2.2vmin,17px);font-weight:700;
+    letter-spacing:.06em;padding:2px 0 5px;outline:none;
+  }
+  .pname:focus{border-bottom-color:rgba(224,179,76,.6);}
+  .hearts{display:flex;gap:5px;flex-wrap:wrap;}
+  .heart{
+    width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:12px;
+    background:rgba(200,40,40,.16);border:1px solid rgba(200,60,60,.35);color:#ff6b5e;
+    transition:all .25s;
+  }
+  .heart.lost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#5e5550;}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;min-height:20px;}
+  .badge{
+    font-size:11px;padding:3px 9px;border-radius:999px;
+    background:rgba(255,140,60,.14);border:1px solid rgba(255,140,60,.3);color:#ffbb85;
+  }
+  .items{display:flex;flex-direction:column;gap:6px;margin-top:auto;}
+  .items .empty{font-size:11.5px;color:#6f655f;}
+  .item{
+    display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    color:#ded4cb;font-size:12.5px;cursor:pointer;font-family:inherit;text-align:left;width:100%;
+    transition:background .16s,transform .12s,border-color .16s;
+  }
+  .item .ic{font-size:15px;}
+  .item:hover:not(:disabled){background:rgba(224,179,76,.14);border-color:rgba(224,179,76,.4);}
+  .item:active:not(:disabled){transform:scale(.98);}
+  .item:disabled{opacity:.4;cursor:not-allowed;}
+
+  .center{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vmin,14px);justify-content:center;min-width:260px;}
+  .shellbar{
+    display:flex;gap:10px;font-size:12.5px;color:#b7aaa0;
+    padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);white-space:nowrap;
+  }
+  .shellbar span{display:flex;align-items:center;gap:5px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .dot.live{background:#e04a3c;box-shadow:0 0 8px rgba(224,74,60,.6);}
+  .dot.blank{background:#5a7fa8;box-shadow:0 0 8px rgba(90,127,168,.5);}
+
+  .gun{position:relative;width:clamp(190px,26vmin,230px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;}
+  .cylinder{
+    width:100%;height:100%;border-radius:50%;position:relative;
+    background:
+      radial-gradient(circle at 50% 50%,#1a1512 0 30%,#2b2422 31% 45%,#1c1815 46% 100%);
+    border:3px solid rgba(224,179,76,.35);
+    box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.8);
+    transition:transform .45s cubic-bezier(.3,1,.4,1);
+  }
+  .chamber{
+    position:absolute;width:26px;height:26px;border-radius:50%;margin:-13px 0 0 -13px;
+    background:radial-gradient(circle,#0a0807 0 60%,#161213 61% 100%);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.8);
+  }
+  .gun.recoil{animation:recoil .34s ease-out;}
+  @keyframes recoil{
+    0%{transform:translate(0,0) rotate(0);}
+    25%{transform:translate(-14px,-6px) rotate(-4deg);}
+    55%{transform:translate(6px,3px) rotate(2deg);}
+    100%{transform:translate(0,0) rotate(0);}
+  }
+  .known{
+    min-height:20px;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    color:#f6d78f;opacity:0;transition:opacity .2s;
+  }
+  .known.on{opacity:1;}
+
+  .actions{display:flex;flex-direction:column;gap:8px;width:100%;}
+  .act{
+    width:100%;padding:12px 0;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:clamp(13px,2.1vmin,15px);font-weight:800;letter-spacing:.05em;border:none;
+    transition:transform .14s,filter .18s,background .18s;
+  }
+  .act:active:not(:disabled){transform:scale(.97);}
+  .act:disabled{opacity:.45;cursor:not-allowed;}
+  .act-self{
+    background:rgba(90,127,168,.18);border:1px solid rgba(90,127,168,.45);color:#b6d2ee;
+  }
+  .act-self:hover:not(:disabled){background:rgba(90,127,168,.3);}
+  .act-opp{
+    background:linear-gradient(135deg,#d43c2e,#8c1a12);color:#ffe6e0;
+    box-shadow:0 10px 24px rgba(180,40,30,.3);
+  }
+  .act-opp:hover:not(:disabled){filter:brightness(1.08);}
+
+  .log{
+    height:clamp(96px,16vh,140px);overflow-y:auto;padding:10px 14px;border-radius:14px;
+    background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);
+    font-size:12.5px;line-height:1.75;color:#a99f96;
+  }
+  .log::-webkit-scrollbar{width:5px;}
+  .log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:9px;}
+  .log div{padding:1px 0;}
+  .log .live{color:#ff8b7b;}
+  .log .blank{color:#9dc3e6;}
+  .log .item{color:#e0b34c;}
+  .log .sys{color:#7d746d;}
+
+  .over{
+    position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;
+    background:rgba(6,4,4,.8);backdrop-filter:blur(8px);padding:20px;
+  }
+  .over.on{display:flex;}
+  .over-card{
+    width:min(92vw,400px);text-align:center;padding:28px 24px 22px;border-radius:22px;
+    background:linear-gradient(160deg,#2a1412,#150d0d 65%);
+    border:1px solid rgba(224,179,76,.35);box-shadow:0 30px 70px rgba(0,0,0,.7);
+    animation:pop .3s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pop{from{transform:scale(.9);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .over-card .em{font-size:46px;line-height:1;display:block;margin-bottom:10px;}
+  .over-card h2{margin:0 0 8px;font-size:clamp(19px,3vmin,24px);color:#ffe6c2;letter-spacing:.05em;}
+  .over-card p{margin:0 0 18px;font-size:13px;color:#b0a49a;line-height:1.7;white-space:pre-line;}
+  .over-card button{
+    width:100%;padding:12px 0;border-radius:12px;border:none;cursor:pointer;font-family:inherit;
+    background:linear-gradient(135deg,#e0b34c,#b57a1e);color:#2a1a05;font-weight:900;font-size:14px;letter-spacing:.05em;
+  }
+  .over-card button:hover{filter:brightness(1.07);}
+
+  .rules{
+    position:fixed;inset:0;z-index:24;display:none;align-items:center;justify-content:center;
+    background:rgba(5,4,4,.78);backdrop-filter:blur(6px);padding:18px;
+  }
+  .rules.on{display:flex;}
+  .rules-card{
+    width:min(94vw,460px);max-height:86vh;overflow-y:auto;padding:22px;border-radius:20px;
+    background:linear-gradient(165deg,#201a17,#12100f);
+    border:1px solid rgba(224,179,76,.25);box-shadow:0 26px 60px rgba(0,0,0,.6);
+  }
+  .rules-card h3{margin:0 0 12px;font-size:15px;color:#f0d9a6;letter-spacing:.1em;}
+  .rules-card ul{margin:0 0 14px;padding-left:18px;font-size:13px;line-height:1.85;color:#c6bab0;}
+  .rules-card li{margin-bottom:6px;}
+  .rules-card button{
+    width:100%;padding:11px 0;border-radius:11px;border:1px solid rgba(255,255,255,.14);cursor:pointer;
+    background:rgba(255,255,255,.06);color:#d8cec5;font-family:inherit;font-size:13px;
+  }
+
+  @media (max-width:720px){
+    .arena{grid-template-columns:1fr;grid-template-areas:"p0" "center" "p1";}
+    .arena .pcard:nth-child(1){grid-area:p0;}
+    .center{grid-area:center;min-width:0;}
+    .arena .pcard:nth-child(3){grid-area:p1;}
+    .pcard{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;}
+    .pname{flex:1 1 100%;}
+    .items{flex-direction:row;flex-wrap:wrap;margin-top:0;}
+    .item{width:auto;flex:0 0 auto;}
+    .gun{width:clamp(150px,34vw,190px);}
+  }
+  /* 小屏/矮屏：内容高于视口时从顶部开始排，避免顶部被挤出且滚不回去 */
+  @media (max-width:900px),(max-height:560px){
+    body{align-items:flex-start;justify-content:flex-start;padding-bottom:calc(10px + env(safe-area-inset-bottom));}
+  }
+  /* 矮屏横屏（手机横着玩）：保持三栏，压缩纵向占位，避免两玩家与枪口竖着排成长条 */
+  @media (max-height:460px) and (min-width:721px){
+    .wrap{gap:8px;}
+    .brand p{display:none;}
+    .banner{font-size:14px;padding:7px 12px;}
+    .banner small{display:none;}
+    .log{max-height:88px;}
+    .gun{width:clamp(140px,30vh,180px);}
+    .pcard{padding:10px;}
+    .item{padding:5px 8px;}
+    .act{padding:9px 0;}
+  }
+</style>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <h1>俄罗斯轮盘 · 双人对决</h1>
+      <p>六发弹巢，实弹与空包只公布数量</p>
+    </div>
+    <div class="tools">
+      <button class="tool" id="soundBtn">🔊 音效</button>
+      <button class="tool" id="rulesBtn">玩法</button>
+      <button class="tool" id="newBtn">重开</button>
+      <button class="tool" id="fsBtn">⛶ 全屏</button>
+    </div>
+  </div>
+
+  <div class="banner" id="banner">轮到 玩家1<small id="hint">扣下扳机前，想清楚要打给谁</small></div>
+
+  <div class="arena">
+    <div class="pcard" id="p0">
+      <input class="pname" id="name0" value="玩家1" maxlength="10">
+      <div class="hearts" id="hearts0"></div>
+      <div class="badges" id="badges0"></div>
+      <div class="items" id="items0"></div>
+    </div>
+
+    <div class="center">
+      <div class="shellbar">
+        <span><i class="dot live"></i>实弹 <b id="liveLeft">0</b></span>
+        <span><i class="dot blank"></i>空包 <b id="blankLeft">0</b></span>
+      </div>
+      <div class="gun" id="gun"><div class="cylinder" id="cylinder"></div></div>
+      <div class="known" id="known"></div>
+      <div class="actions">
+        <button class="act act-self" id="selfBtn">对自己开枪</button>
+        <button class="act act-opp" id="oppBtn">对 对手 开枪</button>
+      </div>
+    </div>
+
+    <div class="pcard" id="p1">
+      <input class="pname" id="name1" value="玩家2" maxlength="10">
+      <div class="hearts" id="hearts1"></div>
+      <div class="badges" id="badges1"></div>
+      <div class="items" id="items1"></div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<div class="over" id="over">
+  <div class="over-card">
+    <span class="em" id="overEmoji">🏆</span>
+    <h2 id="overTitle">玩家1 赢了</h2>
+    <p id="overSub">对手先一步见血。</p>
+    <button id="againBtn">再来一局</button>
+  </div>
+</div>
+
+<div class="rules" id="rules">
+  <div class="rules-card">
+    <h3>玩法</h3>
+    <ul>
+      <li>弹巢共 6 发，实弹与空包混装，只公布各自数量，顺序随机。</li>
+      <li>每回合二选一：<b>对自己开枪</b> 或 <b>对对手开枪</b>。</li>
+      <li>打对手：实弹扣 1 血，空包无事，之后换人。</li>
+      <li>打自己：空包无事且 <b>枪留在你手里，本回合继续</b>；实弹则扣血并换人。</li>
+      <li>弹巢打空自动重装，重装时双方各补一件道具。</li>
+      <li>道具：🔍 看清当前一发 · 🪚 下一发伤害翻倍 · 🚬 回 1 血 · 🍺 退掉当前一发 · ⛓️ 让对手跳过一回合 · 💊 赌一半运气。</li>
+      <li>谁先掉到 0 血就算输。</li>
+    </ul>
+    <button id="rulesClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ITEM_DEFS = {
+    mag:   {icon:"🔍", name:"放大镜", desc:"看清当前一发"},
+    saw:   {icon:"🪚", name:"电锯",   desc:"下一发伤害翻倍"},
+    smoke: {icon:"🚬", name:"香烟",   desc:"回复 1 点血"},
+    beer:  {icon:"🍺", name:"啤酒",   desc:"退掉当前一发"},
+    cuff:  {icon:"⛓️", name:"手铐",   desc:"对手跳过一回合"},
+    pill:  {icon:"💊", name:"药丸",   desc:"一半回血一半掉血"}
+  };
+  var ITEM_POOL = ["mag","saw","smoke","beer","cuff","pill"];
+  var MAX_HP = 3;
+  var CHAMBERS = 6;
+
+  var state = {
+    players: [
+      {name:"玩家1", hp:MAX_HP, items:["mag","beer"], cuffed:false},
+      {name:"玩家2", hp:MAX_HP, items:["saw","cuff"], cuffed:false}
+    ],
+    shells: [],
+    live: 0,
+    blank: 0,
+    turn: 0,
+    saw: false,
+    known: null,
+    animating: false,
+    over: false,
+    shots: 0
+  };
+
+  var soundOn = true;
+  var audioCtx = null;
+
+  var banner = document.getElementById("banner");
+  var hint = document.getElementById("hint");
+  var gun = document.getElementById("gun");
+  var cylinder = document.getElementById("cylinder");
+  var knownEl = document.getElementById("known");
+  var selfBtn = document.getElementById("selfBtn");
+  var oppBtn = document.getElementById("oppBtn");
+  var liveLeft = document.getElementById("liveLeft");
+  var blankLeft = document.getElementById("blankLeft");
+  var logEl = document.getElementById("log");
+  var overEl = document.getElementById("over");
+  var overTitle = document.getElementById("overTitle");
+  var overSub = document.getElementById("overSub");
+  var overEmoji = document.getElementById("overEmoji");
+  var rulesEl = document.getElementById("rules");
+
+  /* ===== 音效 ===== */
+  function ctxInit(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function noiseBurst(dur, gainVal, freq){
+    var ac = ctxInit();
+    if(!ac) return;
+    var size = Math.round(ac.sampleRate * dur);
+    var buf = ac.createBuffer(1, size, ac.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / size);
+    var src = ac.createBufferSource();
+    src.buffer = buf;
+    var filter = ac.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.value = freq || 3000;
+    var g = ac.createGain();
+    g.gain.value = gainVal;
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    src.connect(filter); filter.connect(g); g.connect(ac.destination);
+    src.start();
+  }
+  function playClick(){
+    if(!soundOn) return;
+    noiseBurst(0.06, 0.14, 4200);
+  }
+  function playBang(){
+    if(!soundOn) return;
+    noiseBurst(0.32, 0.5, 1600);
+    var ac = ctxInit();
+    if(!ac) return;
+    var osc = ac.createOscillator();
+    var g = ac.createGain();
+    osc.frequency.setValueAtTime(120, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(40, ac.currentTime + 0.3);
+    g.gain.setValueAtTime(0.3, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.35);
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(); osc.stop(ac.currentTime + 0.36);
+  }
+
+  /* ===== 日志 ===== */
+  function log(text, cls){
+    var d = document.createElement("div");
+    d.className = cls || "";
+    d.textContent = text;
+    logEl.appendChild(d);
+    while(logEl.children.length > 60) logEl.removeChild(logEl.firstChild);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  /* ===== 弹巢 ===== */
+  function buildChambers(){
+    cylinder.innerHTML = "";
+    for(var i = 0; i < CHAMBERS; i++){
+      var ang = -Math.PI / 2 + i * Math.PI * 2 / CHAMBERS;
+      var r = 31;
+      var c = document.createElement("div");
+      c.className = "chamber";
+      c.style.left = (50 + Math.cos(ang) * r) + "%";
+      c.style.top = (50 + Math.sin(ang) * r) + "%";
+      cylinder.appendChild(c);
+    }
+  }
+
+  function loadGun(first){
+    var live = 2 + Math.floor(Math.random() * 2);
+    if(live > CHAMBERS - 1) live = CHAMBERS - 1;
+    var arr = [];
+    for(var i = 0; i < CHAMBERS; i++) arr.push(i < live ? 1 : 0);
+    for(var j = arr.length - 1; j > 0; j--){
+      var k = Math.floor(Math.random() * (j + 1));
+      var t = arr[j]; arr[j] = arr[k]; arr[k] = t;
+    }
+    state.shells = arr;
+    state.live = live;
+    state.blank = CHAMBERS - live;
+    state.known = null;
+    state.saw = false;
+    log((first ? "开局装填" : "重装弹巢") + "：实弹 " + state.live + " 发 / 空包 " + state.blank + " 发（顺序随机）", "sys");
+  }
+
+  function syncCounts(){
+    var live = 0;
+    for(var i = 0; i < state.shells.length; i++) if(state.shells[i] === 1) live++;
+    state.live = live;
+    state.blank = state.shells.length - live;
+    liveLeft.textContent = String(state.live);
+    blankLeft.textContent = String(state.blank);
+  }
+
+  /* ===== 渲染 ===== */
+  function renderHearts(idx){
+    var box = document.getElementById("hearts" + idx);
+    box.innerHTML = "";
+    for(var i = 0; i < MAX_HP; i++){
+      var h = document.createElement("div");
+      h.className = "heart" + (i < state.players[idx].hp ? "" : " lost");
+      h.textContent = i < state.players[idx].hp ? "♥" : "♡";
+      box.appendChild(h);
+    }
+  }
+
+  function renderBadges(idx){
+    var box = document.getElementById("badges" + idx);
+    box.innerHTML = "";
+    var p = state.players[idx];
+    if(p.cuffed){
+      var b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = "⛓️ 被铐住，下回合跳过";
+      box.appendChild(b);
+    }
+    if(idx === state.turn && state.saw && !state.over){
+      var s = document.createElement("span");
+      s.className = "badge";
+      s.textContent = "🪚 本发伤害 ×2";
+      box.appendChild(s);
+    }
+  }
+
+  function renderItems(idx){
+    var box = document.getElementById("items" + idx);
+    box.innerHTML = "";
+    var p = state.players[idx];
+    if(!p.items.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = "没有道具";
+      box.appendChild(e);
+      return;
+    }
+    p.items.forEach(function(key, i){
+      var def = ITEM_DEFS[key];
+      var btn = document.createElement("button");
+      btn.className = "item";
+      btn.type = "button";
+      btn.title = def.desc;
+      var ic = document.createElement("span");
+      ic.className = "ic";
+      ic.textContent = def.icon;
+      var tx = document.createElement("span");
+      tx.textContent = def.name;
+      btn.appendChild(ic); btn.appendChild(tx);
+      var usable = (idx === state.turn) && !state.animating && !state.over;
+      if(!usable) btn.disabled = true;
+      btn.addEventListener("click", function(){ useItem(idx, i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function render(){
+    syncCounts();
+    var cur = state.players[state.turn];
+
+    for(var i = 0; i < 2; i++){
+      renderHearts(i);
+      renderBadges(i);
+      renderItems(i);
+      var card = document.getElementById("p" + i);
+      card.classList.toggle("active", i === state.turn && !state.over);
+      card.classList.toggle("dead", state.players[i].hp <= 0);
+    }
+
+    if(state.over) return;
+
+    banner.innerHTML = "轮到 " + escapeHtml(cur.name) + "<small id=\"hint\">" + (state.saw ? "电锯已就位，这一发会很疼。" : "扣下扳机前，想清楚要打给谁") + "</small>";
+
+    selfBtn.textContent = "对自己开枪";
+    oppBtn.textContent = "对 " + state.players[1 - state.turn].name + " 开枪";
+    selfBtn.disabled = state.animating;
+    oppBtn.disabled = state.animating;
+
+    if(state.known === null){
+      knownEl.classList.remove("on");
+      knownEl.textContent = "";
+    }else{
+      knownEl.classList.add("on");
+      knownEl.textContent = "🔍 当前一发：" + (state.known === 1 ? "实弹" : "空包");
+    }
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  /* ===== 回合流转 ===== */
+  function nextTurn(){
+    var other = 1 - state.turn;
+    if(state.players[other].cuffed){
+      state.players[other].cuffed = false;
+      log("⛓️ 手铐生效：" + state.players[other].name + " 这一回合被跳过", "item");
+    }else{
+      state.turn = other;
+    }
+    if(state.shells.length === 0) loadGun(false), giveItemBoth();
+    state.saw = false;
+    state.known = null;
+  }
+
+  function giveItemBoth(){
+    for(var i = 0; i < 2; i++){
+      var p = state.players[i];
+      if(p.items.length >= 4) continue;
+      var key = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+      p.items.push(key);
+    }
+    log("重装完毕，双方各获得一件道具", "sys");
+  }
+
+  /* ===== 开枪 ===== */
+  function canAct(){
+    return !state.animating && !state.over && state.shells.length > 0;
+  }
+
+  function shoot(target){
+    if(!canAct()) return;
+    var cur = state.turn;
+    var shooter = state.players[cur];
+    var victimIdx = target === "self" ? cur : 1 - cur;
+    var victim = state.players[victimIdx];
+    var isLive = state.shells[0] === 1;
+
+    state.animating = true;
+    state.known = null;
+    render();
+
+    cylinder.style.transform = "rotate(" + (state.shots * 60 + 60) + "deg)";
+    state.shots++;
+
+    if(isLive){
+      playBang();
+      gun.classList.add("recoil");
+      document.body.classList.add("flash");
+      setTimeout(function(){
+        gun.classList.remove("recoil");
+        document.body.classList.remove("flash");
+      }, 420);
+    }else{
+      playClick();
+    }
+
+    state.shells.shift();
+    syncCounts();
+    log(shooter.name + (target === "self" ? " 把枪口对准自己" : " 瞄准了 " + victim.name), "sys");
+
+    setTimeout(function(){
+      resolveShot(target, isLive, cur, victimIdx);
+    }, isLive ? 620 : 380);
+  }
+
+  function resolveShot(target, isLive, cur, victimIdx){
+    var shooter = state.players[cur];
+    var victim = state.players[victimIdx];
+
+    if(isLive){
+      var dmg = state.saw ? 2 : 1;
+      state.saw = false;
+      victim.hp = Math.max(0, victim.hp - dmg);
+      log("💥 实弹！" + victim.name + " 掉了 " + dmg + " 点血（剩 " + victim.hp + "）", "live");
+      state.animating = false;
+
+      if(victim.hp <= 0){
+        gameOver(1 - victimIdx);
+        return;
+      }
+      if(state.shells.length === 0) loadGun(false), giveItemBoth();
+      nextTurn();
+      render();
+      return;
+    }
+
+    state.animating = false;
+    state.saw = false;
+    log("🔇 空包。弹巢转了一格，什么都没发生。", "blank");
+
+    if(target === "self"){
+      log("枪还在 " + shooter.name + " 手里，本回合继续", "sys");
+      if(state.shells.length === 0) loadGun(false), giveItemBoth();
+      state.known = null;
+      render();
+    }else{
+      if(state.shells.length === 0) loadGun(false), giveItemBoth();
+      nextTurn();
+      render();
+    }
+  }
+
+  /* ===== 道具 ===== */
+  function useItem(idx, slot){
+    if(state.over || state.animating) return;
+    if(idx !== state.turn) return;
+    var p = state.players[idx];
+    var key = p.items[slot];
+    if(!key) return;
+    var def = ITEM_DEFS[key];
+    var other = state.players[1 - idx];
+
+    if(state.shells.length === 0) { loadGun(false), giveItemBoth(); }
+
+    if(key === "mag"){
+      state.known = state.shells[0];
+      log(p.name + " 用 🔍 看清了当前一发", "item");
+    }else if(key === "saw"){
+      if(state.saw){ return; }
+      state.saw = true;
+      log(p.name + " 装上 🪚 电锯，下一发伤害翻倍", "item");
+    }else if(key === "smoke"){
+      if(p.hp >= MAX_HP){ log(p.name + " 血是满的，🚬 先留着吧", "sys"); return; }
+      p.hp += 1;
+      log(p.name + " 抽了一支 🚬，回血 1 点（现在 " + p.hp + "）", "item");
+    }else if(key === "beer"){
+      var shell = state.shells.shift();
+      log(p.name + " 灌了 🍺，退出一发：" + (shell === 1 ? "实弹" : "空包"), "item");
+      if(state.shells.length === 0){ loadGun(false), giveItemBoth(); }
+      if(state.known !== null) state.known = null;
+    }else if(key === "cuff"){
+      if(other.cuffed){ log("对方已经被铐住了", "sys"); return; }
+      other.cuffed = true;
+      log(p.name + " 用 ⛓️ 铐住了 " + other.name + "，对方将跳过一回合", "item");
+    }else if(key === "pill"){
+      if(Math.random() < 0.5){
+        p.hp = Math.min(MAX_HP, p.hp + 1);
+        log(p.name + " 吞下 💊，运气不错，回血 1 点（现在 " + p.hp + "）", "item");
+      }else{
+        p.hp = Math.max(0, p.hp - 1);
+        log(p.name + " 吞下 💊，药有问题，掉血 1 点（剩 " + p.hp + "）", "item");
+        if(p.hp <= 0){
+          p.items.splice(slot, 1);
+          render();
+          gameOver(1 - idx);
+          return;
+        }
+      }
+    }
+
+    p.items.splice(slot, 1);
+    render();
+  }
+
+  /* ===== 结束 ===== */
+  function gameOver(winnerIdx){
+    state.over = true;
+    state.animating = false;
+    var w = state.players[winnerIdx];
+    var l = state.players[1 - winnerIdx];
+    overEmoji.textContent = winnerIdx === 0 ? "🏆" : "🩸";
+    overTitle.textContent = w.name + " 赢了";
+    overSub.textContent = l.name + " 先一步见血。\n本局共扣了 " + state.shots + " 次扳机。";
+    overEl.classList.add("on");
+    log("🏁 " + w.name + " 获胜", "sys");
+    render();
+  }
+
+  /* ===== 新局 ===== */
+  function newGame(){
+    var n0 = document.getElementById("name0").value.trim() || "玩家1";
+    var n1 = document.getElementById("name1").value.trim() || "玩家2";
+    state.players = [
+      {name:n0, hp:MAX_HP, items:[pickItem(), pickItem()], cuffed:false},
+      {name:n1, hp:MAX_HP, items:[pickItem(), pickItem()], cuffed:false}
+    ];
+    state.turn = 0;
+    state.animating = false;
+    state.over = false;
+    state.shots = 0;
+    state.saw = false;
+    state.known = null;
+    overEl.classList.remove("on");
+    logEl.innerHTML = "";
+    loadGun(true);
+    log("轮到 " + n0 + " 先手", "sys");
+    render();
+  }
+  function pickItem(){
+    return ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+  }
+
+  /* ===== 事件 ===== */
+  selfBtn.addEventListener("click", function(){ shoot("self"); });
+  oppBtn.addEventListener("click", function(){ shoot("opp"); });
+
+  document.getElementById("againBtn").addEventListener("click", newGame);
+  document.getElementById("newBtn").addEventListener("click", newGame);
+
+  document.getElementById("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "🔊 音效" : "🔇 静音";
+  });
+
+  document.getElementById("rulesBtn").addEventListener("click", function(){
+    rulesEl.classList.add("on");
+  });
+  document.getElementById("rulesClose").addEventListener("click", function(){
+    rulesEl.classList.remove("on");
+  });
+  rulesEl.addEventListener("click", function(ev){ if(ev.target === rulesEl) rulesEl.classList.remove("on"); });
+
+  document.getElementById("name0").addEventListener("change", function(){
+    state.players[0].name = this.value.trim() || "玩家1";
+    render();
+  });
+  document.getElementById("name1").addEventListener("change", function(){
+    state.players[1].name = this.value.trim() || "玩家2";
+    render();
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if(state.over) return;
+    if(ev.key === "1") shoot("self");
+    else if(ev.key === "2") shoot("opp");
+  });
+
+  /* ===== 全屏（手机横着玩更沉浸，桌面也能用） ===== */
+  var _fsBtn = document.getElementById("fsBtn");
+  function _fsUpdate(){ _fsBtn.textContent = document.fullscreenElement ? "⛶ 退出全屏" : "⛶ 全屏"; }
+  _fsBtn.addEventListener("click", function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); return; }
+    var el = document.documentElement;
+    var p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : Promise.reject();
+    Promise.resolve(p).then(function(){
+      if(screen.orientation && screen.orientation.lock){
+        try{ var l = screen.orientation.lock("landscape"); if(l && l.catch) l.catch(function(){}); }catch(e){}
+      }
+    }).catch(function(){});
+  });
+  document.addEventListener("fullscreenchange", function(){
+    _fsUpdate();
+    setTimeout(function(){ window.dispatchEvent(new Event("resize")); }, 60);
+  });
+
+  /* ===== 启动 ===== */
+  buildChambers();
+  newGame();
+})();
+</script>
+<div id="dyUserBar" style="position:fixed;left:12px;top:12px;z-index:16;display:none;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.03em;padding:5px 12px;border-radius:999px;background:rgba(8,8,16,.5);border:1px solid rgba(255,255,255,.18);color:#d3cdee;backdrop-filter:blur(8px);pointer-events:none;user-select:none;">👤 <b id="dyUserBarName" style="color:#ffd489;font-weight:700"></b><span style="color:#8d88a8">· 同步登录</span></div>
+<script>
+(function(){ "use strict";
+  function qs(k){ var m=new RegExp("[?&]"+k+"=([^&]*)").exec(location.search); return m?decodeURIComponent(m[1]):""; }
+  var u=qs("u");
+  if(!u){ try{ var s=JSON.parse(localStorage.getItem("dy_sess")||"null"); if(s&&s.user) u=s.user; }catch(e){} }
+  if(!u) return;
+  document.getElementById("dyUserBarName").textContent=u;
+  document.getElementById("dyUserBar").style.display="flex";
+})();
+</script>
+</body>
+</html>

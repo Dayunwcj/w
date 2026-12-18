@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2077 - 异能丧尸危机 V8.2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- 登录 -->
+<div id="loginScreen" class="screen">
+    <h1>🧟 2077 - 异能丧尸危机</h1>
+    <p class="sub">V8.2 | 技能池·皮肤仓库·合成系统·品质分级</p>
+    <p class="studio">🎮 大运工作室 | 制作人: 大运 · 胃袋</p>
+    <div class="loginBox">
+        <input id="loginUser" placeholder="用户名" maxlength="20">
+        <input id="loginPass" type="password" placeholder="密码" maxlength="30">
+        <button onclick="doLogin()">进入末世</button>
+        <p class="hint">首次登录自动注册</p>
+    </div>
+</div>
+
+<!-- 剧情弹窗 -->
+<div id="storyOverlay" class="screen hidden" style="background:rgba(0,0,0,.95);z-index:300">
+    <div style="max-width:700px;padding:40px;text-align:left">
+        <h2 id="storyTitle" style="color:#ffaa00;margin-bottom:20px"></h2>
+        <p id="storyText" style="color:#ccc;font-size:16px;line-height:2"></p>
+        <div id="storyChoices" style="margin-top:25px"></div>
+        <button class="menuBtn" style="margin-top:20px;width:120px" onclick="closeStory()">继续 →</button>
+    </div>
+</div>
+
+<!-- 结局画面 -->
+<div id="endingScreen" class="screen hidden" style="background:rgba(0,0,0,.98);z-index:400">
+    <div style="max-width:650px;padding:40px;text-align:center">
+        <h1 id="endingTitle" style="font-size:36px;margin-bottom:10px"></h1>
+        <p id="endingType" style="font-size:14px;margin-bottom:25px;color:#888"></p>
+        <p id="endingDesc" style="color:#ccc;font-size:15px;line-height:2;margin-bottom:30px"></p>
+        <div id="endingStats" style="color:#ffaa00;font-size:13px;margin-bottom:30px"></div>
+        <button class="menuBtn gold" onclick="returnToMenu()">返回主菜单</button>
+    </div>
+</div>
+
+<!-- 主菜单 -->
+<div id="menuScreen" class="screen hidden">
+    <h1 class="title">🧟 2077 V8.2</h1>
+    <p class="studio">🎮 大运工作室 | 制作人: 大运 · 胃袋</p>
+    <p id="menuUser" class="userInfo"></p>
+    <div class="menuBtns">
+        <div class="menuBtn" onclick="startGame()">🎮 开始生存</div>
+        <div class="menuBtn purple" onclick="showPanel('skills')">🧠 技能界面</div>
+        <div class="menuBtn orange" onclick="showPanel('skins')">👕 皮肤仓库</div>
+        <div class="menuBtn gold" onclick="showPanel('gacha')">🎰 抽卡</div>
+        <div class="menuBtn green" onclick="showPanel('inventory')">🎒 仓库</div>
+        <div class="menuBtn cyan" onclick="showPanel('craft')">🔨 合成台</div>
+        <div class="menuBtn" onclick="showPanel('endings')">📜 结局图鉴</div>
+        <div class="menuBtn" onclick="showPanel('settings')">⚙️ 设置</div>
+        <div class="menuBtn red" id="adminBtn" style="display:none" onclick="showPanel('admin')">🔧 管理员</div>
+        <div class="menuBtn" onclick="doLogout()">🚪 退出</div>
+    </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+    <div class="hudTop">
+        <span id="hpText">❤️10</span>
+        <span id="energyText">🌀0%</span>
+        <span id="killsText">☠️0</span>
+        <span id="coinsText">🪙0</span>
+        <span id="pointsText">🔥杀戮:0</span>
+    </div>
+    <div class="hudRight">
+        <span id="dayText">🌅第1天</span>
+        <span id="weaponText">🔫拳头</span>
+        <span id="ammoText">∞</span>
+        <div class="keyHints">
+            <div>🎮 WASD移动 | 鼠标瞄准/射击</div>
+            <div>🔫 1-5切武器 | R换弹 | E采集 | F近战</div>
+            <div>🎒 FAD背包 | C合成 | G抽卡 | H技能</div>
+            <div>⚙️ ESC设置 | TAB背包</div>
+        </div>
+    </div>
+    <div class="crosshair" id="crosshair"></div>
+    <div class="hotbar" id="hotbar"></div>
+</div>
+
+<!-- 技能界面 -->
+<div id="skillsPanel" class="panel hidden">
+    <div class="panelBox" style="min-width:600px">
+        <h2>🧠 技能界面</h2>
+        <div class="skillTabs">
+            <button class="tabBtn active" onclick="switchSkillTab('tree')">🌳 技能树</button>
+            <button class="tabBtn" onclick="switchSkillTab('pool')">🎯 技能池</button>
+            <button class="tabBtn" onclick="switchSkillTab('shop')">🛒 异次元商城</button>
+            <button class="tabBtn" onclick="switchSkillTab('gacha')">🎰 抽卡</button>
+        </div>
+        <div id="skillTreeContent"></div>
+        <div id="skillPoolContent" class="hidden"></div>
+        <div id="skillShopContent" class="hidden"></div>
+        <div id="skillGachaContent" class="hidden" style="text-align:center">
+            <p style="color:#aaa;margin:15px 0">每次200🪙金币</p>
+            <button class="menuBtn gold" onclick="doGacha()">单抽(200🪙)</button>
+            <div id="gachaResult" style="margin-top:15px;color:#ffaa00;min-height:40px"></div>
+        </div>
+        <button class="closeBtn" onclick="closePanel('skillsPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 皮肤仓库 -->
+<div id="skinsPanel" class="panel hidden">
+    <div class="panelBox" style="min-width:700px">
+        <h2>👕 皮肤仓库</h2>
+        <div class="tabs">
+            <button class="tabBtn active" onclick="renderSkinTab('player')">👤 主角</button>
+            <button class="tabBtn" onclick="renderSkinTab('weapons')">🔫 枪械皮肤</button>
+            <button class="tabBtn" onclick="renderSkinTab('melee')">🗡️ 近战皮肤</button>
+        </div>
+        <div id="skinList" class="skinGrid"></div>
+        <button class="closeBtn" onclick="closePanel('skinsPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 抽卡 -->
+<div id="gachaPanel" class="panel hidden">
+    <div class="panelBox" style="text-align:center">
+        <h2>🎰 异次元抽卡</h2>
+        <p style="color:#aaa">每次200🪙金币</p>
+        <div style="margin:15px 0"><button class="menuBtn gold" onclick="doGacha()">单抽(200🪙)</button></div>
+        <div id="gachaResultStandalone" style="min-height:60px;color:#ffaa00"></div>
+        <button class="closeBtn" onclick="closePanel('gachaPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 仓库 -->
+<div id="inventoryPanel" class="panel hidden">
+    <div class="panelBox">
+        <h2>🎒 仓库</h2>
+        <div class="tabs">
+            <button class="tabBtn active" onclick="renderInventory('all')">📦 全部</button>
+            <button class="tabBtn" onclick="renderInventory('materials')">🧪 材料</button>
+        </div>
+        <div class="invGrid" id="invGrid"></div>
+        <button class="closeBtn" onclick="closePanel('inventoryPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 合成台 -->
+<div id="craftPanel" class="panel hidden">
+    <div class="panelBox" style="min-width:600px">
+        <h2>🔨 合成台</h2>
+        <p style="color:#aaa;font-size:12px;margin-bottom:10px">⚠️ 只有杀戮点数兑换的物品才能用于合成</p>
+        <div id="craftList"></div>
+        <button class="closeBtn" onclick="closePanel('craftPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 结局图鉴 -->
+<div id="endingsPanel" class="panel hidden">
+    <div class="panelBox">
+        <h2>📜 结局图鉴</h2>
+        <div id="endingsList"></div>
+        <button class="closeBtn" onclick="closePanel('endingsPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 设置 -->
+<div id="settingsPanel" class="panel hidden">
+    <div class="panelBox">
+        <h2>⚙️ 设置</h2>
+        <p style="color:#ccc">音量/画质设置</p>
+        <button class="closeBtn" onclick="closePanel('settingsPanel')">关闭</button>
+    </div>
+</div>
+
+<!-- 管理员 -->
+<div id="adminPanel" class="panel hidden">
+    <div class="panelBox">
+        <h2>🔧 管理员</h2>
+        <p style="color:#ff4444">全部解锁 | HP:999999 | 无限弹</p>
+        <button class="closeBtn" onclick="closePanel('adminPanel')">关闭</button>
+    </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎮 大运游戏大厅 V3.3</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft YaHei',Arial;user-select:none}
+body{background:#0a0a1e;overflow:hidden}
+#hub{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+#hub h1{font-size:48px;color:#0ff;text-shadow:0 0 20px #0ff,0 0 40px #0ff;margin-bottom:5px}
+#hub .sub{color:#888;font-size:14px;margin-bottom:5px}
+#hub .studio{color:#ffaa00;font-size:13px;margin:10px 0 20px}
+.loginBox{background:rgba(255,255,255,.05);border:1px solid #444;border-radius:10px;padding:20px;width:280px;margin-bottom:15px}
+.loginBox input{width:100%;padding:10px;margin-bottom:8px;background:#111;border:1px solid #555;border-radius:6px;color:#fff;text-align:center;outline:none}
+.loginBox button{width:100%;padding:10px;background:#0ff;border:none;border-radius:6px;color:#000;font-weight:bold;cursor:pointer}
+.loginBox button:hover{background:#0dd}
+#hubUser{color:#0f0;margin-top:10px;font-size:14px;display:none}
+.grid{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.card{width:180px;padding:24px 12px;border:2px solid #333;border-radius:14px;cursor:pointer;text-align:center;background:rgba(0,20,40,.8);transition:.3s}
+.card:hover{transform:translateY(-6px)}
+.card .icon{font-size:56px;margin-bottom:8px}
+.card .name{font-size:18px;font-weight:bold;margin-bottom:4px}
+.card .desc{font-size:11px;color:#aaa}
+.card.brick{--c:#ff9f43}.card.plane{--c:#0ff}.card.block{--c:#0fce7c}.card.zombie{--c:#ff4444}
+.card.wheel{--c:#c99bff}.card.prank{--c:#ff6b9d}.card.duel{--c:#e85d4a}
+.card.dayun{--c:#8b7cff}.card.world{--c:#4de3a3}.card.v01{--c:#ffd36b}.card.life{--c:#4de3ff}
+.card{position:relative}
+.card:hover{border-color:var(--c);box-shadow:0 6px 25px var(--c)}
+.grid{max-height:66vh;overflow-y:auto;padding:4px}
+.grid::-webkit-scrollbar{width:6px}
+.grid::-webkit-scrollbar-thumb{background:#333;border-radius:8px}
+#backBtn{position:fixed;top:10px;left:10px;padding:8px 18px;background:rgba(255,0,0,.2);border:2px solid #f44;color:#f44;border-radius:8px;cursor:pointer;z-index:999;display:none}
+#backBtn:hover{background:rgba(255,0,0,.4)}
+#iframeBox{position:fixed;inset:0;display:none;z-index:10}
+#iframeBox iframe{width:100%;height:100%;border:none}
+/* 隐藏管理员入口 */
+#admZone{position:fixed;left:0;top:0;width:88px;height:88px;z-index:120;cursor:default}
+#admBtn{position:fixed;left:14px;top:14px;z-index:121;display:none;align-items:center;gap:6px;
+    padding:6px 13px;border-radius:999px;border:1px solid rgba(255,60,200,.5);background:rgba(255,0,200,.12);
+    color:#ff8ce6;font-size:12px;letter-spacing:.08em;cursor:pointer;font-family:inherit;
+    box-shadow:0 0 18px rgba(255,0,200,.25)}
+#admBtn.on{display:flex}
+#admBtn:hover{background:rgba(255,0,200,.24);color:#fff}
+#admModal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+    background:rgba(5,0,10,.82);backdrop-filter:blur(8px)}
+#admModal.on{display:flex}
+#admModal .box{width:300px;padding:22px;border-radius:16px;background:linear-gradient(160deg,#1b1030,#0d0b18);
+    border:1px solid rgba(255,60,200,.4);box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center}
+#admModal .box h3{margin:0 0 4px;font-size:16px;color:#ff9cf0;letter-spacing:.12em}
+#admModal .box .tip{margin:0 0 14px;font-size:11px;color:#8d7fa6;letter-spacing:.04em}
+#admModal .box input{width:100%;padding:9px;margin-bottom:8px;background:#0a0714;border:1px solid #3a2a52;
+    border-radius:8px;color:#f3e9ff;text-align:center;outline:none;font-family:inherit}
+#admModal .box input:focus{border-color:rgba(255,60,200,.6)}
+#admModal .box button{width:100%;padding:10px;border:none;border-radius:8px;cursor:pointer;font-family:inherit;
+    font-weight:700;background:linear-gradient(135deg,#ff4bd8,#a020c0);color:#fff;letter-spacing:.06em}
+#admModal .box button.ghost{margin-top:6px;background:transparent;border:1px solid rgba(255,255,255,.16);color:#a99cbe;font-weight:400}
+#admModal .msg{min-height:16px;font-size:11.5px;margin-top:6px;color:#ff8a8a}
+#admPanel{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;
+    background:rgba(5,0,10,.85);backdrop-filter:blur(8px)}
+#admPanel.on{display:flex}
+#admPanel .box{width:344px;max-height:80vh;overflow:auto;padding:20px;border-radius:16px;text-align:left;
+    background:linear-gradient(160deg,#1b1030,#0d0b18);border:1px solid rgba(255,60,200,.4);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#admPanel h3{margin:0 0 4px;font-size:15px;color:#ff9cf0;letter-spacing:.1em;text-align:center}
+#admPanel .tip{margin:0 0 12px;font-size:11px;color:#8d7fa6;text-align:center}
+#admPanel .slots .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
+    padding:6px 9px;margin-bottom:5px;border-radius:8px;background:rgba(255,255,255,.04);color:#d9d0f0}
+#admPanel .slots .row b{color:#ffd489;font-weight:600}
+#admPanel .slots .row button{padding:2px 8px;border:none;border-radius:6px;cursor:pointer;font-family:inherit;
+    background:rgba(255,80,80,.18);color:#ff9a9a;font-size:11px}
+#admPanel input{width:100%;padding:8px;margin:6px 0;background:#0a0714;border:1px solid #3a2a52;border-radius:8px;
+    color:#f3e9ff;text-align:center;outline:none;font-family:inherit}
+#admPanel > .box > button{width:100%;padding:9px;margin-bottom:8px;border:none;border-radius:8px;cursor:pointer;
+    font-family:inherit;font-weight:700;background:linear-gradient(135deg,#ff4bd8,#a020c0);color:#fff}
+#admPanel > .box > button.ghost{background:transparent;border:1px solid rgba(255,255,255,.16);color:#a99cbe;font-weight:400}
+#admPanel .stats{margin:4px 0 8px;padding:8px;border-radius:8px;background:rgba(0,240,255,.06);
+    font-size:11.5px;color:#9fe8f5;line-height:1.8}
+#admPanel .logs{max-height:120px;overflow:auto;font-size:11px;line-height:1.7;color:#9b92b4}
+#admPanel .logs div{border-bottom:1px dashed rgba(255,255,255,.08);padding:2px 0}
+/* 顶栏 / 搜索 / 状态灯 */
+#topBar{position:fixed;right:14px;top:14px;display:none;align-items:center;gap:8px;z-index:130}
+#topBar.on{display:flex}
+#topBar .who{font-size:12px;color:#0f0;background:rgba(0,255,120,.08);border:1px solid rgba(0,255,120,.3);
+    border-radius:999px;padding:5px 12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#topBar .out{padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;
+    color:#aaa;font-size:12px;cursor:pointer;font-family:inherit}
+#topBar .out:hover{color:#fff;border-color:#fff}
+#search{width:280px;padding:8px 14px;margin-top:14px;background:rgba(255,255,255,.05);border:1px solid #333;
+    border-radius:999px;color:#fff;text-align:center;outline:none;font-family:inherit;font-size:13px}
+#search:focus{border-color:#0ff;box-shadow:0 0 14px rgba(0,255,255,.25)}
+.card.hidden{display:none}
+#v10dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#666;margin-right:4px}
+#v10dot.on{background:#0f0;box-shadow:0 0 8px #0f0}
+.studioQuotes{font-size:11.5px;color:#8b8a99;letter-spacing:.02em;margin:-10px 0 14px;line-height:1.8;max-width:640px;text-align:center}
+.studioQuotes b{color:#c9b07a;font-weight:600}
+.studioQuotes span{color:#6f7583;margin:0 6px}
+/* 贡献者 / 通用账户 */
+#creditModal{position:fixed;inset:0;z-index:340;display:none;align-items:center;justify-content:center;background:rgba(5,0,10,.86);backdrop-filter:blur(8px)}
+#creditModal.on{display:flex}
+#creditModal .box{width:368px;max-height:82vh;overflow:auto;padding:22px;border-radius:16px;text-align:center;
+    background:linear-gradient(160deg,#1b1030,#0d0b18);border:1px solid rgba(255,200,60,.4);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#creditModal h3{margin:0 0 4px;font-size:16px;color:#ffd36b;letter-spacing:.1em}
+#creditModal .tip{margin:0 0 12px;font-size:11px;color:#8d7fa6}
+#creditModal .wallet{margin:0 0 12px;padding:11px 12px;border-radius:10px;background:rgba(0,240,255,.06);color:#9fe8f5;font-size:12px;line-height:1.85;text-align:left}
+#creditModal .wallet b{color:#ffd489}
+#creditModal .bar{height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+#creditModal .bar i{display:block;height:100%;background:linear-gradient(90deg,#0ff,#7c5cff)}
+#creditModal .row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:8px 10px;margin-bottom:6px;border-radius:9px;background:rgba(255,255,255,.045);color:#d9d0f0}
+#creditModal .row b{color:#ffd489;font-weight:600}
+#creditModal .row .tag{font-size:10.5px;color:#8d7fa6}
+#creditModal button{width:100%;padding:9px;margin-top:4px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:transparent;color:#a99cbe;cursor:pointer;font-family:inherit}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<script>
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='127.0.0.1' || location.hostname==='localhost')){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script><style>
+/* ---- 手机端适配（横屏最佳） ---- */
+@media (max-width:820px){
+  #hub{padding:10px;overflow-y:auto;justify-content:flex-start}
+  #hub h1{font-size:30px;margin-top:14px;text-shadow:0 0 14px #0ff}
+  #hub .sub{font-size:12px}
+  #hub .studio{margin:6px 0 12px;font-size:12px}
+  .loginBox{width:84vw;padding:14px;margin-bottom:10px}
+  .grid{max-height:none;gap:10px;margin-top:10px}
+  .card{width:43vw;padding:14px 8px;border-radius:12px}
+  .card .icon{font-size:38px;margin-bottom:4px}
+  .card .name{font-size:14px}
+  .card .desc{font-size:10px}
+  #backBtn{top:auto;bottom:16px;left:50%;transform:translateX(-50%);padding:12px 30px;font-size:15px;border-radius:999px}
+  #iframeBox iframe{height:100dvh}
+  #admZone{width:60px;height:60px}
+  #admBtn{left:8px;top:8px;padding:5px 10px;font-size:11px}
+}
+@media (max-width:820px) and (orientation:portrait){
+  #hub::before{content:"↻ 建议横过来玩，竖屏会有点挤";display:block;order:-1;
+    font-size:11.5px;color:#ffd36b;letter-spacing:.06em;margin-bottom:6px}
+}
+</style></head>
+<body>
+
+<div id="hub">
+    <div id="topBar"><span class="who" id="walletTag">🪙 0 · ⭐ Lv1</span><span class="who" id="whoName"></span><button class="out" onclick="location.href='#'">🏅 贡献者</button><button class="out" onclick="exitLogin()">退出登录</button></div>
+    <h1>🎮 大运游戏大厅</h1>
+    <p class="sub">V3.3 | 十七合一 · 转盘赌桌与大运宇宙三作已接入 · 万界天穹已开厅 · 共享存档</p>
+    <p class="studio">🎮 大运工作室 | 制作人: 大运 · 胃袋　🏅 贡献者: zyk · wd</p>
+    <p class="studioQuotes" id="studioQuotes"></p>
+    <div class="loginBox">
+        <input id="u" placeholder="用户名" maxlength="12">
+        <input id="p" type="password" placeholder="密码" maxlength="16">
+        <button onclick="login()">登录 / 注册</button>
+    </div>
+    <p id="hubUser"></p>
+    <input id="search" placeholder="🔍 搜游戏（登录后可按 1~9 直接开局）" oninput="filterCards()">
+    <div class="grid">
+        <div class="card brick" onclick="go('brick.html')"><div class="icon">🧱</div><div class="name" style="color:#ff9f43">打砖块</div><div class="desc">经典弹球<br>5行彩色砖块</div></div>
+        <div class="card plane" onclick="go('piane.html')"><div class="icon">✈️</div><div class="name" style="color:#0ff">飞机大战</div><div class="desc">V8.2完整版<br>剧情·抽卡·皮肤</div></div>
+        <div class="card dayun" onclick="go('#')"><div class="icon">🌐</div><div class="name" style="color:#7ef0d8">联机大厅</div><div class="desc">局域网联机<br>手机同 Wi-Fi 可进</div></div>
+        <div class="card plane" onclick="go('qfdz-story.html')"><div class="icon">🎬</div><div class="name" style="color:#7ef0d8">飞机大战·剧情版</div><div class="desc">V7.9<br>剧情线·暂停键位</div></div>
+        <div class="card block" onclick="go('block.html')"><div class="icon">🟦</div><div class="name" style="color:#0fce7c">方块大冒险</div><div class="desc">关卡+无尽双模式</div></div>
+        <div class="card zombie" onclick="go('zombie.html')"><div class="icon">🧟</div><div class="name" style="color:#ff4444">2077丧尸危机</div><div class="desc">V8.2完整版<br>技能·合成·多结局</div></div>
+        <div class="card wheel" onclick="go('lucky.html')"><div class="icon">🎯</div><div class="name" style="color:#c99bff">幸运转盘</div><div class="desc">自定义选项<br>纯随机·留记录</div></div>
+        <div class="card prank" onclick="go('prank.html')"><div class="icon">🎭</div><div class="name" style="color:#ff6b9d">整蛊转盘</div><div class="desc">右上角连点三下<br>暗门调概率</div></div>
+        <div class="card prank" onclick="go('badluck.html')"><div class="icon">😈</div><div class="name" style="color:#ff6b9d">倒霉转盘</div><div class="desc">假装中奖再滑走<br>专治不服</div></div>
+        <div class="card duel" onclick="go('roulette.html')"><div class="icon">🔫</div><div class="name" style="color:#e85d4a">俄罗斯轮盘</div><div class="desc">同屏双人<br>6种道具·回合制</div></div>
+        <div class="card duel" onclick="go('roulette-dealer.html')"><div class="icon">🃏</div><div class="name" style="color:#e85d4a">轮盘·庄家版</div><div class="desc">双方登录·26道具<br>金币对赌·事件系统</div></div>
+<div class="card life" onclick="go('life-sim.html')"><div class="icon">🧬</div><div class="name" style="color:#4de3ff">大运人生模拟器</div><div class="desc">从出生到长大<br>属性·事件·多结局</div></div>
+        <div class="card plane" onclick="openV10()"><div class="icon">✈️</div><div class="name" style="color:#0ff">飞机大战V10</div><div class="desc"><span id="v10dot"></span><span id="v10txt">检测服务…</span><br>新窗口进入</div></div>
+        <div class="card dayun" onclick="goRaw('../dayun.html')"><div class="icon">🌀</div><div class="name" style="color:#8b7cff">大运宇宙·第一幕</div><div class="desc">五层 roguelike<br>名册·伪装·共享钱包</div></div>
+        <div class="card world" onclick="goRaw('../大运宇宙/大世界/index.html')"><div class="icon">⛏️</div><div class="name" style="color:#4de3a3">大运宇宙·大世界</div><div class="desc">v0.7 挖矿沙盒<br>创造模式·世界裂口</div></div>
+        <div class="card v01" onclick="goRaw('../大运宇宙/大运宇宙-v0.1.html')"><div class="icon">📜</div><div class="name" style="color:#ffd36b">大运宇宙 v0.1</div><div class="desc">开写版原型<br>最早的十四层草稿</div></div>
+<div class="card world" onclick="goRaw('../wanje.html')"><div class="icon">🌌</div><div class="name" style="color:#4de3a3">万界天穹</div><div class="desc">三十三重<br>建筑可进·每日秘境</div></div>
+    </div>
+</div>
+
+<button id="backBtn" onclick="back()">⬅️ 返回大厅</button>
+<div id="iframeBox"><iframe id="frame" src=""></iframe></div>
+
+<div id="admZone" title=""></div>
+<button id="admBtn" onclick="openAdmin()">🔑 管理员登录</button>
+<div id="admModal">
+  <div class="box">
+    <h3>管理员通道</h3>
+    <p class="tip">账号口令与《起飞大战 V10》同一套 · 密码哈希存储</p>
+    <input id="admU" placeholder="管理员账号" maxlength="12">
+    <input id="admP" type="password" placeholder="管理员口令" maxlength="16">
+    <div class="msg" id="admMsg"></div>
+    <button onclick="adminLogin()">验证并进入</button>
+    <button class="ghost" onclick="closeAdmin()">取消</button>
+  </div>
+</div>
+<div id="admPanel">
+  <div class="box">
+    <h3>管理员面板 · 根账号 wcj</h3>
+    <p class="tip">第 1 位固定在文件内部不可删；第 2、3 位由根任免</p>
+    <div class="slots" id="apSlots"></div>
+    <input id="apName" placeholder="要任命的账号名" maxlength="12">
+    <button onclick="appointAdmin()">任命为管理员</button>
+    <div class="stats" id="apStats"></div>
+    <div class="logs" id="apLogs"></div>
+    <button class="ghost" onclick="closePanel()">关闭</button>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<div id="creditModal">
+  <div class="box">
+    <h3>🏅 贡献者名单</h3>
+    <p class="tip">金币与经验全工作室通用 · 同一本账</p>
+    <div id="creditBody"></div>
+    <button onclick="closeCredit()">关闭</button>
+  </div>
+</div>
+
+<script>
+/* ==================== 账号系统（与《起飞大战 V9》同款） ====================
+   密码只存 SHA-256 哈希：每账号独立随机 salt，新密码迭代 20000 轮；
+   根管理员口令哈希沿用 V9 内置值，所以 V9 里注册的账号可以直接在大厅登录。 */
+const ROOT_NAME='wcj';
+const ROOT_PWD_SALT='7f3a91c2d4e5b608';
+const ROOT_PWD_HASH='f650c23ce79629888e6ea0dae5c062ecb57778c76230dd1b8a4cc21c245257e1';
+const PWD_ITER=20000, ADMIN_LIMIT=3, ACC_KEY='dy_accounts_v2';
+const _K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function _rotr(x,n){return(x>>>n)|(x<<(32-n))}
+function _sha256Hex(str){
+    const bytes=new TextEncoder().encode(String(str));
+    const bitLen=bytes.length*8;
+    const total=Math.ceil((bytes.length+9)/64)*64;
+    const buf=new Uint8Array(total);buf.set(bytes);buf[bytes.length]=0x80;
+    const dv=new DataView(buf.buffer);
+    dv.setUint32(total-8,Math.floor(bitLen/4294967296));
+    dv.setUint32(total-4,(bitLen%4294967296)>>>0);
+    const H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    const W=new Uint32Array(64);
+    for(let off=0;off<total;off+=64){
+        for(let i=0;i<16;i++)W[i]=dv.getUint32(off+i*4);
+        for(let i=16;i<64;i++){
+            const s0=_rotr(W[i-15],7)^_rotr(W[i-15],18)^(W[i-15]>>>3);
+            const s1=_rotr(W[i-2],17)^_rotr(W[i-2],19)^(W[i-2]>>>10);
+            W[i]=(W[i-16]+s0+W[i-7]+s1)>>>0;
+        }
+        let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+        for(let i=0;i<64;i++){
+            const S1=_rotr(e,6)^_rotr(e,11)^_rotr(e,25);
+            const ch=(e&f)^((~e)&g);
+            const t1=(h+S1+ch+_K[i]+W[i])>>>0;
+            const S0=_rotr(a,2)^_rotr(a,13)^_rotr(a,22);
+            const maj=(a&b)^(a&c)^(b&c);
+            const t2=(S0+maj)>>>0;
+            h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+        }
+        H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
+    }
+    let out='';for(let i=0;i<8;i++)out+=H[i].toString(16).padStart(8,'0');return out;
+}
+function hashPwd(pwd,salt,iter){
+    const rounds=Math.max(1,Math.floor(Number(iter)||1));
+    const p=String(pwd==null?'':pwd),s=String(salt||'');
+    if(rounds===1)return _sha256Hex(s+':'+p);
+    let h=_sha256Hex('v2|'+rounds+'|'+s.length+'|'+s+'|'+p.length+'|'+p);
+    for(let i=1;i<rounds;i++)h=_sha256Hex('v2|'+h+'|'+s.length+'|'+s+'|'+p.length+'|'+p);
+    return h;
+}
+function randomSalt(){
+    try{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join('')}
+    catch(e){return (Date.now().toString(16)+Math.random().toString(16).slice(2)).slice(0,24)}
+}
+function setAccountPassword(acct,pwd,salt){
+    acct.pwdSalt=salt||acct.pwdSalt||randomSalt();
+    acct.pwdIter=PWD_ITER;
+    acct.pwdHash=hashPwd(pwd,acct.pwdSalt,PWD_ITER);
+    acct.pwdAlgo='sha256x'+PWD_ITER;
+    delete acct.pwd;delete acct.plain;delete acct.legacy;
+    return true;
+}
+function loadAcc(){
+    let v=null;
+    try{v=JSON.parse(localStorage.getItem(ACC_KEY)||'null')}catch(e){}
+    if(!v||typeof v!=='object')v={};
+    v.players=v.players||{};v.logs=Array.isArray(v.logs)?v.logs:[];
+    v.stats=v.stats||{register:0,login:0,play:0,lastActive:''};
+    v.adminSlots=Array.isArray(v.adminSlots)?v.adminSlots:[];
+    v.rootAdmin=ROOT_NAME;
+    return v;
+}
+function saveAcc(){try{localStorage.setItem(ACC_KEY,JSON.stringify(ACC))}catch(e){}}
+/* 旧大厅的明文账号 dy_users 自动迁成哈希账号，不丢老玩家 */
+function migrateLegacy(v){
+    let old={};
+    try{old=JSON.parse(localStorage.getItem('dy_users')||'{}')}catch(e){}
+    for(const n in old){
+        if(v.players[n])continue;
+        const rec=old[n],pwd=rec&&(rec.pwd||rec.plain);
+        if(!pwd||pwd==='undefined')continue;
+        const acct={created:''};setAccountPassword(acct,pwd);v.players[n]=acct;
+    }
+}
+let ACC=(function(){
+    const v=loadAcc();
+    migrateLegacy(v);
+    /* 根管理员固定在文件内部，任何操作都拉回内置值 */
+    const rp=v.players[ROOT_NAME]||{created:''};
+    rp.pwdHash=ROOT_PWD_HASH;rp.pwdSalt=ROOT_PWD_SALT;rp.pwdIter=1;rp.pwdAlgo='sha256';rp.root=true;
+    delete rp.pwd;delete rp.plain;delete rp.legacy;
+    v.players[ROOT_NAME]=rp;
+    /* 第 1 位固定为根；原大厅三位管理员迁移成 2、3 位名额 */
+    if(!v.seeded){
+        ['不处13','处14'].forEach(function(n){
+            if(v.players[n]&&v.adminSlots.indexOf(n)<0&&v.adminSlots.length<ADMIN_LIMIT-1)v.adminSlots.push(n);
+        });
+        v.seeded=true;
+    }
+    v.adminSlots=[ROOT_NAME].concat(v.adminSlots.filter(function(n){return n&&n!==ROOT_NAME})).slice(0,ADMIN_LIMIT);
+    try{localStorage.setItem(ACC_KEY,JSON.stringify(v))}catch(e){}
+    return v;
+})();
+let loggedIn=false;
+function isAdminName(n){return n===ROOT_NAME||ACC.adminSlots.indexOf(n)>=0}
+function logEv(kind,user,detail){
+    ACC.logs.push(kind+' | '+(user||'（未登录）')+' | '+(detail||'')+' | '+new Date().toLocaleString('zh-CN'));
+    if(ACC.logs.length>200)ACC.logs=ACC.logs.slice(-200);
+    if(kind==='注册')ACC.stats.register=(ACC.stats.register||0)+1;
+    if(kind==='登录')ACC.stats.login=(ACC.stats.login||0)+1;
+    if(kind==='开局')ACC.stats.play=(ACC.stats.play||0)+1;
+    ACC.stats.lastActive=new Date().toLocaleString('zh-CN');
+    saveAcc();
+}
+/* 校验口令：返回 {ok, acct}。首次登录自动注册，与旧大厅“输名字就能进”的习惯保持一致 */
+function checkPwd(u,pw){
+    let acct=ACC.players[u];
+    if(!acct){
+        acct={created:''};setAccountPassword(acct,pw);ACC.players[u]=acct;saveAcc();
+        logEv('注册',u,'首次登录自动注册');
+        return {ok:true,acct:acct,fresh:true};
+    }
+    if(acct.pwdHash&&acct.pwdSalt){
+        const alg=String(acct.pwdAlgo||'').toLowerCase();
+        const rounds=(alg.indexOf('sha256x')===0||Number(acct.pwdIter)>1)?PWD_ITER:1;
+        if(hashPwd(pw,acct.pwdSalt,rounds)!==String(acct.pwdHash))return {ok:false};
+        return {ok:true,acct:acct};
+    }
+    if(typeof acct.pwd==='string'&&acct.pwd===pw){            /* 极老明文账号，登录即升级 */
+        setAccountPassword(acct,pw,acct.pwdSalt);saveAcc();
+        return {ok:true,acct:acct};
+    }
+    return {ok:false};
+}
+function setHubUser(u,adm){
+    document.getElementById('hubUser').innerHTML=adm?('👤 '+u+' <span style="color:#f0f">[管理员]</span>'):('👤 '+u);
+    var bar=document.getElementById('topBar');
+    if(bar&&u){
+        bar.classList.add('on');
+        document.getElementById('whoName').textContent=(adm?'👑 ':'👤 ')+u;
+    }
+}
+function enterSession(u,acct,adm){
+    loggedIn=true;
+    const sess={user:u,adm:!!adm};
+    if(u===ROOT_NAME)sess.root=true;
+    try{localStorage.setItem('dy_sess',JSON.stringify(sess))}catch(e){}
+    const box=document.querySelector('.loginBox');
+    if(box)box.style.display='none';
+    setHubUser(u,!!adm);
+    try{localStorage.setItem('dy_last_user',u)}catch(e){}
+}
+
+/* 退出登录：清会话回登录框，记住上次用户名方便再进 */
+function exitLogin(){
+    loggedIn=false;
+    try{localStorage.removeItem('dy_sess')}catch(e){}
+    var bar=document.getElementById('topBar');
+    if(bar)bar.classList.remove('on');
+    var box=document.querySelector('.loginBox');
+    if(box)box.style.display='block';
+    document.getElementById('hubUser').innerHTML='';
+    document.getElementById('p').value='';
+    document.getElementById('u').focus();
+}
+
+/* 搜索：按卡片文字过滤，空关键词恢复全部 */
+function filterCards(){
+    var el=document.getElementById('search');
+    var q=(el?el.value:'').trim().toLowerCase();
+    var cards=document.querySelectorAll('.grid .card');
+    for(var i=0;i<cards.length;i++){
+        var t=cards[i].textContent.toLowerCase();
+        cards[i].classList.toggle('hidden', q!=='' && t.indexOf(q)<0);
+    }
+}
+
+/* V10 服务状态灯：server.py 占不到 8765 会顺延到 8774，所以整段区间逐个探测；
+   no-cors 请求只要不被拒，就说明该端口上有服务在跑 */
+var V10_PORTS=[8765,8766,8767,8768,8769,8770,8771,8772,8773,8774];
+var v10Retry=null;
+/* 灯灭时每 10 秒自动重试一次：先开大厅页、后启服务也不至于一直误报离线 */
+function probeV10(){
+    var dot=document.getElementById('v10dot'), txt=document.getElementById('v10txt');
+    if(!dot||!txt)return;
+    if(v10Retry){clearTimeout(v10Retry);v10Retry=null;}
+    var i=0;
+    function step(){
+        if(i>=V10_PORTS.length){
+            dot.classList.remove('on');
+            txt.textContent='服务未启动，先跑 启动大厅.bat（自动重试中）';
+            v10Retry=setTimeout(tickV10,10000);
+            return;
+        }
+        var port=V10_PORTS[i++];
+        fetch('http://127.0.0.1:'+port+'/api/ping',{mode:'no-cors',cache:'no-store'})
+            .then(function(){dot.classList.add('on');txt.textContent='服务在线（'+port+'）';})
+            .catch(function(){ setTimeout(step,120); });
+    }
+    step();
+}
+
+function login(){
+    const u=document.getElementById('u').value.trim(),pw=document.getElementById('p').value.trim();
+    if(!u||!pw)return alert('请输入用户名和密码');
+    const r=checkPwd(u,pw);
+    if(!r.ok)return alert('密码错误');
+    const adm=isAdminName(u);
+    enterSession(u,r.acct,adm);
+    logEv('登录',u,adm?((u===ROOT_NAME?'第 1 位管理员（根）':'管理员')+'（名额 '+(ACC.adminSlots.indexOf(u)+1)+'/'+ADMIN_LIMIT+'）'):'普通玩家');
+    saveAcc();
+    refreshWallet();
+}
+
+/* 隐藏管理员入口：左上角连点三下才浮出按钮 */
+var admTap=0, admTimer=null;
+document.getElementById('admZone').addEventListener('click', function(){
+    admTap++;
+    clearTimeout(admTimer);
+    admTimer=setTimeout(function(){ admTap=0; }, 1100);
+    if(admTap>=3){
+        admTap=0;
+        clearTimeout(admTimer);
+        document.getElementById('admBtn').classList.add('on');
+    }
+});
+
+function openAdmin(){
+    document.getElementById('admMsg').textContent='';
+    document.getElementById('admModal').classList.add('on');
+    document.getElementById('admU').focus();
+}
+function closeAdmin(){
+    document.getElementById('admModal').classList.remove('on');
+}
+function adminLogin(){
+    var u=document.getElementById('admU').value.trim();
+    var p=document.getElementById('admP').value.trim();
+    var msg=document.getElementById('admMsg');
+    if(!u||!p){ msg.textContent='账号和口令都要填'; return; }
+    msg.textContent='验证中…';
+    var r=checkPwd(u,p);
+    if(!r.ok){ msg.textContent='账号或口令不对'; return; }
+    if(!isAdminName(u)){ msg.textContent='该账号尚未被第 1 位管理员任命，不能走管理员通道'; return; }
+    enterSession(u,r.acct,true);
+    var isRoot=(u===ROOT_NAME);
+    logEv('登录',u,isRoot?'管理员通道 · 第 1 位管理员（根）':'管理员通道 · 名额 '+(ACC.adminSlots.indexOf(u)+1)+'/'+ADMIN_LIMIT);
+    document.getElementById('admU').value='';
+    document.getElementById('admP').value='';
+    closeAdmin();
+    document.getElementById('admBtn').classList.remove('on');
+    if(isRoot)openPanel();
+}
+
+/* ---- 根管理员面板：名额任免 + 玩家统计 + 日志 ---- */
+function openPanel(){
+    if(!loggedIn||ACC.rootAdmin!==ROOT_NAME)return;
+    renderPanel();
+    document.getElementById('admPanel').classList.add('on');
+}
+function closePanel(){
+    document.getElementById('admPanel').classList.remove('on');
+}
+function escHtml(s){
+    return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});
+}
+function renderPanel(){
+    var slots=ACC.adminSlots.slice();
+    document.getElementById('apSlots').innerHTML=slots.map(function(n,i){
+        var tag=i===0?'第 1 位（根，固定）':'第 '+(i+1)+' 位';
+        var btn=i===0?'':('<button onclick="deposeAdmin(\''+escHtml(n)+'\')">移除</button>');
+        return '<div class="row"><span><b>'+tag+'</b> · '+escHtml(n)+'</span>'+btn+'</div>';
+    }).join('');
+    document.getElementById('apStats').innerHTML='账号 <b>'+Object.keys(ACC.players).length+'</b> 个 · 注册 <b>'
+        +(ACC.stats.register||0)+'</b> · 登录 <b>'+(ACC.stats.login||0)+'</b> · 开局 <b>'+(ACC.stats.play||0)+'</b>'
+        +(ACC.stats.lastActive?'<br>最近活动 '+escHtml(ACC.stats.lastActive):'');
+    document.getElementById('apLogs').innerHTML=ACC.logs.slice(-8).reverse().map(function(s){
+        return '<div>'+escHtml(s)+'</div>';
+    }).join('')||'<div style="opacity:.6">暂无日志</div>';
+}
+function appointAdmin(){
+    var n=document.getElementById('apName').value.trim();
+    if(!n)return alert('请输入要任命的账号名');
+    if(!ACC.players[n])return alert('账号「'+n+'」不存在，请让 TA 先在登录页用这个名字进一次');
+    if(ACC.adminSlots.indexOf(n)>=0)return alert('该账号已经是管理员');
+    if(ACC.adminSlots.length>=ADMIN_LIMIT)return alert('名额已满（根 + 2 位），请先移除一位');
+    ACC.adminSlots.push(n);
+    ACC.players[n].role='admin';
+    saveAcc();
+    document.getElementById('apName').value='';
+    renderPanel();
+    alert('✅ 已任命「'+n+'」，名额 '+(ACC.adminSlots.indexOf(n)+1)+'/'+ADMIN_LIMIT);
+}
+function deposeAdmin(n){
+    if(n===ROOT_NAME)return alert('第 1 位管理员（根）不可移除');
+    var i=ACC.adminSlots.indexOf(n);
+    if(i<0)return;
+    if(!confirm('确定移除管理员「'+n+'」？'))return;
+    ACC.adminSlots.splice(i,1);
+    if(ACC.players[n])ACC.players[n].role='player';
+    saveAcc();
+    renderPanel();
+}
+['admU','admP'].forEach(function(id){
+    document.getElementById(id).addEventListener('keydown', function(ev){
+        if(ev.key==='Enter') adminLogin();
+    });
+});
+
+function go(url){
+    if(!loggedIn)return alert('请先登录');
+    var sess={};
+    try{ sess=JSON.parse(localStorage.getItem('dy_sess')||'{}'); }catch(e){}
+    var u=sess.user||''; var admFlag=/[?&]adm=1/.test(location.search);
+    var full=url+(u?((url.indexOf('?')>=0?'&':'?')+'u='+encodeURIComponent(u)+(admFlag?'&adm=1':'')):'');
+    logEv('开局',u,'进入 '+url.split('/').pop());
+    playStart=Date.now();playGame=url.split('/').pop();
+    document.getElementById('hub').style.display='none';
+    document.getElementById('iframeBox').style.display='block';
+    document.getElementById('backBtn').style.display='block';
+    document.getElementById('frame').src=full;
+}
+
+function goRaw(url){
+    if(!loggedIn)return alert('请先登录');
+    var sess={};
+    try{ sess=JSON.parse(localStorage.getItem('dy_sess')||'{}'); }catch(e){}
+    logEv('开局',sess.user||'','进入 '+url.split('/').pop());
+    playStart=Date.now();playGame=url.split('/').pop();
+    document.getElementById('hub').style.display='none';
+    document.getElementById('iframeBox').style.display='block';
+    document.getElementById('backBtn').style.display='block';
+    document.getElementById('frame').src=url;
+}
+
+function openOutside(url){
+    if(!loggedIn)return alert('请先登录');
+    window.open(url,'_blank');
+}
+
+/* V10 依赖 server.py：8765 被占会顺延到 8774，这里逐个探测，探到就直接开窗，
+   全探不到就说明服务没起——那才会出现“拒绝连接”，改成给可执行的提示 */
+function openV10(){
+    if(!loggedIn)return alert('请先登录');
+    var ports=[8765,8766,8767,8768,8769,8770,8771,8772,8773,8774], i=0, opened=false;
+    function next(){
+        if(opened)return;
+        if(i>=ports.length){
+            /* 服务没起（常见于直接双击大厅.html）：不再只弹死胡同提示，先问一句要不要用厅里自带的最新离线版顶上 */
+            var sure=confirm('检测不到《起飞大战 V10》的本地服务。\n\n'+
+                  '【确定】用单机模式打开厅里自带的 qfdz-v10.html\n'+
+                  '（能正常玩，存档只存在这台电脑的浏览器里，不写 U盘 玩家数据 文件夹）\n\n'+
+                  '【取消】先起服务再玩：双击「大运游戏厅\启动大厅.bat」或「起飞大战V10\启动游戏.bat」');
+            if(!sure) return;
+            logEv('开局',(JSON.parse(localStorage.getItem('dy_sess')||'{}').user||''),'进入 起飞大战V10（单机离线版）');
+            playStart=Date.now();playGame='起飞大战V10';
+            document.getElementById('hub').style.display='none';
+            document.getElementById('iframeBox').style.display='block';
+            document.getElementById('backBtn').style.display='block';
+            document.getElementById('frame').src='qfdz-v10.html';
+            return;
+        }
+        var port=ports[i];
+        i++;
+        fetch('http://127.0.0.1:'+port+'/api/ping',{mode:'no-cors',cache:'no-store'})
+            .then(function(){
+                if(!opened){
+                    opened=true;
+                    logEv('开局',(JSON.parse(localStorage.getItem('dy_sess')||'{}').user||''),'进入 起飞大战V10（端口 '+port+'）');
+                    /* 走内置 iframe，而不是 window.open：
+                       webview 外壳里开新窗口会掉到系统浏览器，这里统一在厅里玩 */
+                    playStart=Date.now();playGame='起飞大战V10';
+                    document.getElementById('hub').style.display='none';
+                    document.getElementById('iframeBox').style.display='block';
+                    document.getElementById('backBtn').style.display='block';
+                    document.getElementById('frame').src='http://127.0.0.1:'+port+'/';
+                }
+            })
+            .catch(function(){ setTimeout(next,180); });
+    }
+    next();
+}
+
+function back(){
+    settleRun();
+    document.getElementById('frame').src='about:blank';
+    document.getElementById('iframeBox').style.display='none';
+    document.getElementById('backBtn').style.display='none';
+    document.getElementById('hub').style.display='flex';
+    refreshWallet();
+}
+
+/* ==================== 通用账户：金币 / 经验 / 等级 ====================
+   账本在同目录的 shared.js，落在 pg_v9_vault 里，和《起飞大战 V9》《大运宇宙第一幕》是同一本。
+   小游戏本身没有钱包的，就按“出场结算”给：进一次 +基础，待得久再补一点。 */
+var playStart=0, playGame='';
+
+function fmtNum(n){
+    n=Number(n)||0;
+    if(n>=100000000)return (n/100000000).toFixed(2)+'亿';
+    if(n>=10000)return (n/10000).toFixed(2)+'万';
+    return String(Math.round(n));
+}
+function refreshWallet(){
+    var t=document.getElementById('walletTag');
+    if(!t||typeof DY==='undefined')return;
+    var w=DY.get();
+    t.textContent='🪙 '+fmtNum(w.coins)+' · ⭐ Lv'+w.level;
+    t.title='经验 '+w.cur+'/'+w.need+'（账号 '+w.name+'）';
+}
+function settleRun(){
+    if(!playStart||typeof DY==='undefined')return;
+    var min=(Date.now()-playStart)/60000, game=playGame;
+    playStart=0;
+    var coins=30+Math.min(120,Math.round(min*20));
+    var exp=15+Math.min(60,Math.round(min*10));
+    var r=DY.add({coins:coins,exp:exp});
+    logEv('结算',DY.name(),game+' +'+coins+'🪙 +'+exp+'⭐'+(r.levelUp?' · 升到 Lv'+r.level:''));
+    if(r.levelUp)alert('⭐ 升到 Lv'+r.level+' 了\n经验 '+r.cur+'/'+r.need);
+}
+
+var CREDITS=[
+    {n:'wcj（大运）', r:'制作人 · 根账号', t:'写规则的人'},
+    {n:'胃袋',        r:'联合署名',       t:'两万条建议的来源'},
+    {n:'zyk',         r:'贡献者',         t:'名单已收录'},
+    {n:'wd',          r:'贡献者',         t:'名单已收录'}
+];
+/* 制作人旁边那句：贡献者评论（想改就改这里，列表和评论页共用一批人） */
+var HUB_QUOTES=[
+    {n:'zyk', say:'得让每款游戏都往同一个口袋扔钱'},
+    {n:'wd',  say:'轮盘的烟太糊了，重做一下'}
+];
+(function fillQuotes(){
+    var el=document.getElementById('studioQuotes');
+    if(!el)return;
+    var h='';
+    for(var i=0;i<HUB_QUOTES.length;i++){
+        h+='<b>'+HUB_QUOTES[i].n+'：</b>'+HUB_QUOTES[i].say+(i<HUB_QUOTES.length-1?'<span>·</span>':'');
+    }
+    el.innerHTML=h;
+})();
+function openCredit(){
+    var body=document.getElementById('creditBody');
+    var w=(typeof DY!=='undefined')?DY.get():{name:'-',coins:0,cur:0,need:100,level:1};
+    var pct=Math.max(2,Math.min(100,w.cur/w.need*100));
+    var h='<div class="wallet">账号 <b>'+w.name+'</b>'
+        + '<br>🪙 金币 <b>'+fmtNum(w.coins)+'</b>'
+        + '<br>⭐ 经验 '+w.cur+' / '+w.need+' · Lv '+w.level
+        + '<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>'
+        + '<div style="margin-top:8px;color:#8d7fa6;font-size:11px">大厅、飞机大战、大运宇宙……玩哪一款都往这一本账里记。</div></div>';
+    for(var i=0;i<CREDITS.length;i++){
+        var c=CREDITS[i];
+        h+='<div class="row"><b>'+c.n+'</b><span class="tag">'+c.r+' · '+c.t+'</span></div>';
+    }
+    body.innerHTML=h;
+    document.getElementById('creditModal').classList.add('on');
+}
+function closeCredit(){document.getElementById('creditModal').classList.remove('on')}
+
+// 刷新后自动恢复登录状态（与各小游戏共享 dy_sess）
+(function restoreSession(){
+    try{
+        var s=JSON.parse(localStorage.getItem('dy_sess')||'null');
+        if(s&&s.user){
+            loggedIn=true;
+            var box=document.querySelector('.loginBox');
+            if(box)box.style.display='none';
+            setHubUser(s.user,!!s.adm);
+            refreshWallet();
+        }
+    }catch(e){}
+})();
+
+/* 初始化：回填上次用户名、回车登录、数字快捷键、Esc 关弹层、探测 V10 服务 */
+(function initHub(){
+    try{var last=localStorage.getItem('dy_last_user');if(last)document.getElementById('u').value=last}catch(e){}
+    var uEl=document.getElementById('u'),pEl=document.getElementById('p');
+    if(uEl)uEl.addEventListener('keydown',function(e){if(e.key==='Enter'&&pEl)pEl.focus()});
+    if(pEl)pEl.addEventListener('keydown',function(e){if(e.key==='Enter')login()});
+})();
+var _keyBuf='', _keyTimer=null;
+document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeAdmin();closePanel();closeCredit();return}
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    if(document.getElementById('admPanel').classList.contains('on'))return;
+    if(loggedIn&&/^[0-9]$/.test(e.key)){
+        /* 卡片已增至 17 张，数字键支持「1~9」单选，也支持 320ms 内连按两键输入 10~17 */
+        var vis=[].filter.call(document.querySelectorAll('.grid .card'),function(c){return !c.classList.contains('hidden')});
+        if(_keyBuf&&vis.length>9){
+            var two=parseInt(_keyBuf+e.key,10);
+            if(two>=10&&two<=vis.length){
+                clearTimeout(_keyTimer);_keyTimer=null;_keyBuf='';
+                vis[two-1].click();return;
+            }
+        }
+        var d=parseInt(e.key,10);
+        if(!d)return;
+        clearTimeout(_keyTimer);
+        _keyBuf=e.key;
+        _keyTimer=setTimeout(function(){
+            _keyTimer=null;_keyBuf='';
+            var cur=[].filter.call(document.querySelectorAll('.grid .card'),function(c){return !c.classList.contains('hidden')});
+            if(cur[d-1])cur[d-1].click();
+        },320);
+    }
+});
+/* 页面在后台（切到别的窗口 / 手机锁屏）时不再空转探测，回到前台立刻补一次 */
+function tickV10(){ if(document.hidden){ v10Retry=setTimeout(tickV10,10000); return; } probeV10(); }
+document.addEventListener('visibilitychange',function(){ if(!document.hidden){ probeV10(); } });
+probeV10();
+</script>
+</body>
+</html>
+
+
+

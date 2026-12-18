@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方块大冒险</title>
+<style>
+body{margin:0;font-family:'Arial',sans-serif;background:#1a1a2e;color:white;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+.screen{display:none;text-align:center}
+.screen.active{display:block}
+button{display:block;width:200px;margin:15px auto;padding:15px;font-size:18px;background:#0fce7c;border:none;border-radius:10px;color:white;cursor:pointer;transition:transform .2s}
+button:hover{transform:scale(1.05)}
+#gameCanvas{background:#16213e;border-radius:10px}
+#hud{display:flex;justify-content:space-between;width:800px;margin:10px auto;padding:10px;background:rgba(0,0,0,.3);border-radius:8px}
+</style>
+<script src="net.js"></script><script src="pvp.js"></script></head>
+<body>
+
+<div id="menu" class="screen active">
+    <h1>方块大冒险</h1>
+    <button onclick="startGame('level')">关卡模式</button>
+    <button onclick="startGame('endless')">无尽模式</button>
+</div>
+
+<div id="game" class="screen">
+    <div id="hud">
+        <span id="mode-text">模式</span>
+        <span id="level-text">大关: 1 - 小关: 1</span>
+        <span id="score-text">得分: 0</span>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+</div>
+
+<div id="result" class="screen">
+    <h2 id="result-title">通关!</h2>
+    <p id="result-score">得分: 0</p>
+    <button onclick="restartGame()">重新开始</button>
+    <button onclick="backToMenu()">返回主页</button>
+</div>
+
+<script>
+const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
+canvas.width=800;canvas.height=600;
+
+let gameMode='level',currentBigLevel=1,currentSmallLevel=1,score=0;
+let player,blocks=[],gameOver=false,animId=null;
+
+function initPlayer(){player={x:375,y:550,width:50,height:50,speed:8};}
+
+function spawnBlock(){
+    const size=Math.max(20,60-currentBigLevel*1);
+    const speed=2+currentBigLevel*.1;
+    blocks.push({x:Math.random()*(canvas.width-size),y:-size,size,speed});
+}
+
+function update(){
+    if(gameOver)return;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    if(keys['ArrowLeft']&&player.x>0)player.x-=player.speed;
+    if(keys['ArrowRight']&&player.x<canvas.width-player.width)player.x+=player.speed;
+
+    if(Math.random()<0.001+currentBigLevel*0.001)spawnBlock();
+
+    blocks.forEach((block,index)=>{
+        block.y+=block.speed;
+        if(block.x<player.x+player.width&&block.x+block.size>player.x&&block.y<player.y+player.height&&block.y+block.size>player.y){
+            endGame();
+        }
+        if(block.y>canvas.height){
+            blocks.splice(index,1);
+            score+=10*currentBigLevel;  // ✅ 修复：正常得分
+            checkLevelProgress();
+        }
+    });
+
+    draw();
+    animId=requestAnimationFrame(update);
+}
+
+function draw(){
+    ctx.fillStyle='#0fce9c';
+    ctx.fillRect(player.x,player.y,player.width,player.height);
+    ctx.fillStyle='#ff4759';
+    blocks.forEach(b=>ctx.fillRect(b.x,b.y,b.size,b.size));
+    document.getElementById('score-text').innerText=`得分: ${score}`;
+    document.getElementById('level-text').innerText=`大关: ${currentBigLevel} - 小关: ${currentSmallLevel}`;
+}
+
+function checkLevelProgress(){
+    if(gameMode==='level'){
+        // ✅ 修复：通关条件改为 大关数×100分
+        if(score>=currentBigLevel*100){
+            if(currentBigLevel<5){
+                currentBigLevel++;currentSmallLevel=1;
+                alert(`恭喜通过第 ${currentBigLevel-1} 大关！进入第 ${currentBigLevel} 大关`);
+            }else{
+                alert("恭喜通关,来大运床上做运动和大运做！");
+                endGame();
+            }
+        }else if(score%100===0&&score>0){  // ✅ 修复：每100分升一小关
+            if(currentSmallLevel<91)currentSmallLevel++;
+        }
+    }
+}
+
+let keys={};
+document.addEventListener('keydown',e=>keys[e.key]=true);
+document.addEventListener('keyup',e=>keys[e.key]=false);
+
+function startGame(mode){
+    gameMode=mode;
+    document.getElementById('mode-text').innerText=mode==='level'?'关卡模式':'无尽模式';
+    document.getElementById('menu').classList.remove('active');
+    document.getElementById('game').classList.add('active');
+    currentBigLevel=1;currentSmallLevel=1;score=0;
+    blocks=[];gameOver=false;keys={};  // ✅ 修复：清空按键状态
+    initPlayer();
+    if(animId)cancelAnimationFrame(animId);
+    update();
+}
+
+function endGame(){
+    gameOver=true;
+    document.getElementById('game').classList.remove('active');
+    document.getElementById('result').classList.add('active');
+    document.getElementById('result-score').innerText=`最终得分: ${score}`;
+}
+
+function restartGame(){
+    document.getElementById('result').classList.remove('active');
+    startGame(gameMode);
+}
+
+function backToMenu(){
+    document.getElementById('result').classList.remove('active');
+    document.getElementById('menu').classList.add('active');
+}
+</script>
+</body>
+</html>

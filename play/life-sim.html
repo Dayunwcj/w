@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大运人生模拟器</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#e8c37a;--gold2:#f7e6bd;--ink:#05060a;
+  --panel:rgba(255,255,255,.035);--line:rgba(232,195,122,.16);
+  --txt:#e9e6df;--dim:#8d8d98;--up:#6ee7a8;--down:#ff7b7b;
+}
+html,body{height:100%}
+body{
+  background:var(--ink);color:var(--txt);
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.7;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:-2;
+  background:
+    radial-gradient(circle at 18% 8%,rgba(232,195,122,.12),transparent 42%),
+    radial-gradient(circle at 82% 78%,rgba(120,90,255,.10),transparent 46%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.02),transparent 60%),
+    #05060a;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.08) .5px,transparent .5px);
+  background-size:3px 3px;opacity:.15;
+}
+.screen{display:none;max-width:920px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(70px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));min-height:100vh;min-height:100dvh}
+.screen.active{display:block;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC",serif}
+.gold{color:var(--gold)}
+.dim{color:var(--dim)}
+.center{text-align:center}
+
+/* ===== 标题页 ===== */
+.hero{padding:9vh 0 0;text-align:center;position:relative}
+.seal{
+  width:190px;height:190px;margin:0 auto 26px;position:relative;
+  display:grid;place-items:center;
+}
+.seal .ring{
+  position:absolute;inset:0;border-radius:50%;
+  border:1px dashed rgba(232,195,122,.35);animation:spin 38s linear infinite;
+}
+.seal .ring2{
+  position:absolute;inset:18px;border-radius:50%;
+  border:1px solid rgba(232,195,122,.18);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.seal .core{
+  width:126px;height:126px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#2a2113,#0b0a08 70%);
+  border:1px solid rgba(232,195,122,.45);
+  display:grid;place-items:center;
+  box-shadow:0 0 60px rgba(232,195,122,.18),inset 0 0 30px rgba(232,195,122,.08);
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:44px;color:var(--gold);
+  letter-spacing:2px;
+}
+.game-title{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900;
+  font-size:clamp(34px,7vw,58px);letter-spacing:.16em;
+  background:linear-gradient(180deg,#fff6dd,#e8c37a 55%,#a97f38);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 10px 40px rgba(232,195,122,.16);
+}
+.subtitle{margin-top:10px;color:var(--dim);letter-spacing:.32em;font-size:13px}
+.hero-note{margin:30px auto 0;max-width:520px;color:#b9b5ab;font-size:14px}
+.hero-note b{color:var(--gold);font-weight:600}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;cursor:pointer;font-family:inherit;font-size:15px;
+  padding:14px 34px;border-radius:999px;letter-spacing:.1em;
+  transition:.22s;user-select:none;
+}
+.btn-main{
+  background:linear-gradient(135deg,#f7e6bd,#e8c37a 45%,#c79a4e);
+  color:#231a08;font-weight:700;
+  box-shadow:0 10px 34px rgba(232,195,122,.24);
+}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(232,195,122,.34)}
+.btn-main:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{
+  background:transparent;color:var(--gold);border:1px solid var(--line);
+}
+.btn-ghost:hover{background:rgba(232,195,122,.07);border-color:rgba(232,195,122,.4)}
+.hero-actions{margin-top:44px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== 加点页 ===== */
+.head{text-align:center;margin-bottom:26px}
+.head h2{font-size:26px;letter-spacing:.12em;font-weight:700}
+.head p{color:var(--dim);font-size:13.5px;margin-top:8px}
+.origin{
+  border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:20px;
+  background:linear-gradient(120deg,rgba(232,195,122,.07),rgba(255,255,255,.02));
+  display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap
+}
+.origin .tag{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:20px;color:var(--gold);
+  white-space:nowrap;font-weight:700
+}
+.origin .txt{flex:1;min-width:200px;font-size:13.5px;color:#c3bfb5}
+.origin .money{font-size:13px;color:var(--gold);white-space:nowrap}
+.reroll{
+  border:1px solid var(--line);background:transparent;color:var(--dim);
+  border-radius:999px;padding:5px 14px;font-size:12px;cursor:pointer;font-family:inherit
+}
+.reroll:hover{color:var(--gold);border-color:rgba(232,195,122,.4)}
+.points-bar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 4px 10px;font-size:14px;color:var(--dim)
+}
+.points-bar b{font-size:30px;color:var(--gold);font-family:"Noto Serif SC","Songti SC","SimSun",serif;margin:0 4px}
+.legacy-tip{
+  text-align:center;font-size:12px;color:#7f7f8a;margin:-6px 0 14px;letter-spacing:.04em
+}
+.legacy-tip b{color:var(--gold);font-weight:600}
+.legacy-on{
+  display:inline-block;padding:5px 14px;border-radius:999px;
+  border:1px solid rgba(232,195,122,.4);background:rgba(232,195,122,.08);color:var(--gold2)
+}
+.legacy-on b{font-size:15px;color:var(--gold)}
+.attr-row{
+  display:flex;align-items:center;gap:14px;padding:15px 18px;margin-bottom:10px;
+  border:1px solid rgba(255,255,255,.06);border-radius:14px;
+  background:var(--panel);transition:.2s
+}
+.attr-row:hover{border-color:rgba(232,195,122,.28);background:rgba(232,195,122,.045)}
+.attr-ico{
+  width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(232,195,122,.09);border:1px solid rgba(232,195,122,.2);
+  font-size:17px;color:var(--gold);font-family:"Noto Serif SC","Songti SC","SimSun",serif
+}
+.attr-main{flex:1;min-width:0}
+.attr-name{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:16px;letter-spacing:.06em}
+.attr-name em{font-style:normal;color:var(--dim);font-size:11.5px;margin-left:8px;letter-spacing:0}
+.attr-desc{font-size:12px;color:#7f7f8a;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrl{display:flex;align-items:center;gap:12px}
+.ctrl button{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:transparent;color:var(--gold);font-size:17px;cursor:pointer;line-height:1;
+  transition:.18s;font-family:inherit
+}
+.ctrl button:hover:not(:disabled){background:rgba(232,195,122,.14)}
+.ctrl button:disabled{opacity:.22;cursor:not-allowed}
+.val{min-width:30px;text-align:center;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:21px;color:var(--gold2)}
+.presets{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.presets button{
+  flex:1;min-width:100px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.03);color:#b9b5ab;font-size:13px;cursor:pointer;font-family:inherit
+}
+.presets button:hover{border-color:rgba(232,195,122,.35);color:var(--gold)}
+.start-wrap{margin-top:26px;text-align:center}
+.hint{color:#7f7f8a;font-size:12.5px;margin-top:10px}
+
+/* ===== 人生页 ===== */
+.hud{
+  position:sticky;top:0;z-index:20;margin:-10px -6px 18px;padding:12px 14px;
+  border-radius:0 0 18px 18px;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(8,9,14,.96),rgba(8,9,14,.78));
+  border-bottom:1px solid rgba(232,195,122,.14)
+}
+.hud-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--dim)}
+.hud-top .who{color:var(--txt);font-family:"Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:.05em}
+.hud-top .age{color:var(--gold);font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:17px}
+.hud-nums{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:7px;margin-top:9px}
+.hud-nums .num{background:rgba(255,255,255,.035);border:1px solid rgba(232,195,122,.16);border-radius:9px;padding:5px 6px;text-align:center}
+.hud-nums .num i{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+.hud-nums .num b{display:block;margin-top:2px;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:15px;font-weight:600;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud-nums .num b.neg{color:var(--down)}
+.hud-attrs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.hud-attr{text-align:center;font-size:11px;color:var(--dim)}
+.hud-attr b{display:block;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:16px;color:var(--gold2);font-weight:600}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.bar{font-size:10.5px;color:var(--dim)}
+.bar .track{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:3px;transition:width .5s ease}
+.fill.h{background:linear-gradient(90deg,#ff8a8a,#ff5d5d)}
+.fill.m{background:linear-gradient(90deg,#7ec8ff,#4f9dff)}
+.fill.f{background:linear-gradient(90deg,#f7e6bd,#e8c37a)}
+
+.card{
+  border:1px solid rgba(232,195,122,.16);border-radius:20px;padding:26px 24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative;overflow:hidden
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(232,195,122,.7),transparent)
+}
+.stage-tag{
+  display:inline-block;font-size:11.5px;letter-spacing:.22em;color:var(--gold);
+  border:1px solid rgba(232,195,122,.3);border-radius:999px;padding:3px 12px;margin-bottom:14px
+}
+.card h2{font-size:23px;letter-spacing:.06em;margin-bottom:12px}
+.card .desc{color:#c2beb4;font-size:14.5px;line-height:1.95}
+.opts{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.opt{
+  text-align:left;width:100%;cursor:pointer;font-family:inherit;
+  padding:15px 18px;border-radius:12px;font-size:14.5px;color:var(--txt);
+  border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.028);
+  transition:.2s;line-height:1.6;display:flex;gap:12px;align-items:center
+}
+.opt .idx{
+  flex:0 0 22px;height:22px;border-radius:6px;display:grid;place-items:center;
+  font-size:11px;color:var(--gold);background:rgba(232,195,122,.12);border:1px solid rgba(232,195,122,.18)
+}
+.opt:hover:not(:disabled){border-color:rgba(232,195,122,.5);background:rgba(232,195,122,.07);transform:translateX(3px)}
+.opt:disabled{opacity:.42;cursor:not-allowed}
+.opt .lock{margin-left:auto;font-size:11px;color:#ff9b9b;white-space:nowrap}
+.res{color:#dcd8ce;font-size:15px;line-height:2;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{
+  font-size:12px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)
+}
+.chip.up{color:var(--up);border-color:rgba(110,231,168,.35);background:rgba(110,231,168,.08)}
+.chip.down{color:var(--down);border-color:rgba(255,123,123,.35);background:rgba(255,123,123,.08)}
+.card .btn{margin-top:24px;width:100%}
+.footer-note{text-align:center;color:#5f5f6a;font-size:11.5px;margin-top:22px;letter-spacing:.08em}
+
+/* ===== 结局页 ===== */
+.end-top{text-align:center;padding:10px 0 26px}
+.end-rank{
+  display:inline-block;font-size:11.5px;letter-spacing:.3em;padding:3px 14px;border-radius:999px;margin-bottom:16px
+}
+.rank-legend{color:#ffd166;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.09)}
+.rank-epic{color:#c084fc;border:1px solid rgba(192,132,252,.45);background:rgba(192,132,252,.09)}
+.rank-rare{color:#60a5fa;border:1px solid rgba(96,165,250,.45);background:rgba(96,165,250,.09)}
+.rank-common{color:#9ca3af;border:1px solid rgba(156,163,175,.4);background:rgba(156,163,175,.08)}
+.end-name{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(28px,6vw,42px);font-weight:900;
+  letter-spacing:.1em;
+  background:linear-gradient(180deg,#fff6dd,#e8c37a 60%,#a97f38);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.end-life{color:var(--dim);font-size:13px;letter-spacing:.2em;margin-top:10px}
+.end-text .para{display:block;margin-bottom:12px;}
+.end-text .para:last-child{margin-bottom:0;}
+.end-text{max-width:620px;margin:22px auto 0;color:#cfcbc1;font-size:14.5px;line-height:2}
+.end-grade{
+  margin-top:20px;font-size:13px;color:var(--dim);letter-spacing:.06em
+}
+.end-grade b{font-size:24px;color:var(--gold);font-family:"Noto Serif SC","Songti SC","SimSun",serif;margin:0 4px}
+.grade-up{
+  display:inline-block;margin-left:10px;padding:4px 12px;border-radius:999px;
+  border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);color:#ffd166
+}
+.grade-mid{margin-left:8px;color:#9fb7d6}
+.grade-low{margin-left:8px;color:#6c6c78}
+.stage-tag.wild{border-color:rgba(255,123,123,.5);color:#ff9b9b}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 8px}
+.stat-box{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;text-align:center;background:rgba(255,255,255,.025)}
+.stat-box .k{font-size:11px;color:var(--dim);letter-spacing:.1em}
+.stat-box .v{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:19px;color:var(--gold2);margin-top:2px}
+.section-title{
+  font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:15px;letter-spacing:.2em;color:var(--gold);
+  margin:32px 0 14px;padding-left:12px;border-left:2px solid rgba(232,195,122,.5)
+}
+.timeline{border-left:1px solid rgba(232,195,122,.14);padding-left:20px}
+.tl-item{position:relative;padding:0 0 16px}
+.tl-item::before{
+  content:"";position:absolute;left:-25px;top:7px;width:7px;height:7px;border-radius:50%;
+  background:rgba(232,195,122,.55);box-shadow:0 0 0 3px rgba(232,195,122,.08)
+}
+.tl-age{font-size:11.5px;color:var(--gold);letter-spacing:.1em}
+.tl-txt{font-size:13px;color:#b6b2a9;line-height:1.75}
+.end-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+
+/* ===== 图鉴 ===== */
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.gal-item{
+  border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:13px;
+  background:rgba(255,255,255,.022);min-height:74px;display:flex;flex-direction:column;justify-content:space-between
+}
+.gal-item.locked{opacity:.34}
+.gal-item .nm{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:14px;line-height:1.4}
+.gal-item .rk{font-size:10.5px;letter-spacing:.16em;margin-top:6px}
+.gal-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:14px}
+.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#c79a4e,#f7e6bd);border-radius:3px;transition:width .6s}
+
+@media(max-width:560px){
+  .screen{padding:calc(18px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+  .hud-nums{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:5px}
+  .hud-nums .num{padding:4px 3px}
+  .hud-nums .num i{font-size:9px;letter-spacing:.08em}
+  .hud-nums .num b{font-size:13px}
+  .hud-attrs{gap:2px}
+  .hud-attr b{font-size:15px}
+  .card{padding:22px 18px;border-radius:16px}
+  .attr-desc{display:none}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .seal{width:160px;height:160px}
+}
+.chk-tag{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:20px;font-size:10px;letter-spacing:.04em;border:1px solid rgba(232,195,122,.4);color:var(--gold);white-space:nowrap}
+.chk-tag.good{border-color:rgba(110,231,168,.5);color:var(--up)}
+.chk-tag.bad{border-color:rgba(255,123,123,.45);color:var(--down)}
+.chk-res{margin:10px 0 2px;font-size:12px;letter-spacing:.08em}
+.chk-res.ok{color:var(--up)}
+.chk-res.bad{color:var(--down)}
+.attr-tip{margin:14px 2px 4px;font-size:11px;line-height:1.85;color:var(--dim)}
+.attr-tip b{color:var(--gold);font-weight:600}
+.gal-fab{position:fixed;right:20px;bottom:22px;z-index:60;padding:13px 24px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:rgba(18,16,13,.94);color:#e8d9a8;font-family:inherit;font-size:15px;letter-spacing:.16em;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+.gal-fab:hover{border-color:#d4af37;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- ===== 视图：标题 ===== -->
+<section id="screen-title" class="screen active">
+  <div class="hero">
+    <div class="seal">
+      <div class="ring"></div>
+      <div class="ring2"></div>
+      <div class="core">运</div>
+    </div>
+    <h1 class="game-title">大运人生模拟器</h1>
+    <div class="subtitle">一 命 二 运 三 风 水</div>
+    <p class="hero-note">
+      二十五点天赋，六维不设上限，从六岁走到暮年。<br>
+      <b id="titleEvCount">85</b> 段人生抉择 · <b id="titleEndCount">45</b> 种结局 · 每次选项和结果都不重样
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-main" data-act="to-alloc">投 胎 转 世</button>
+      <button class="btn btn-ghost" data-act="to-gallery">结 局 图 鉴</button>
+    </div>
+    <p class="footer-note">进度保存在本地浏览器 · 换台设备图鉴不会跟着走</p>
+  </div>
+</section>
+
+<!-- ===== 视图：加点 ===== -->
+<section id="screen-alloc" class="screen">
+  <div class="head">
+    <h2>分 配 天 赋</h2>
+    <p>25 点自由分配，六维不限单项上限——全押一项也是一种活法</p>
+  </div>
+  <div class="origin" id="originBox"></div>
+  <p class="legacy-tip" id="legacyTip"></p>
+  <div class="points-bar">
+    <span>剩余点数</span>
+    <span><b id="remain">25</b> / <span id="remainMax">25</span></span>
+  </div>
+  <div id="attrList"></div>
+  <div class="presets">
+    <button data-preset="random">随机分配</button>
+    <button data-preset="even">均衡分配</button>
+    <button data-preset="lucky">运气拉满</button>
+    <button data-preset="clear">全部清零</button>
+  </div>
+  <p class="attr-tip">属性不是摆设：<b>体力</b>扛伤害、涨健康收益，<b>智力</b>抬收入、看懂别人看不见的机会，<b>魅力</b>放大心情与声望（够高会有人主动靠近你），<b>胆识</b>压住坏结果，<b>情商</b>抬关系收益，<b>运气</b>让结果偏向好的一侧。某一维够高，还会撞上专属事件和属性判定。</p>
+  <div class="start-wrap">
+    <button class="btn btn-main" id="startBtn" disabled>开 始 人 生</button>
+    <p class="hint" id="allocHint">请把点数分配完</p>
+  </div>
+</section>
+
+<!-- ===== 视图：人生 ===== -->
+<section id="screen-life" class="screen">
+  <div class="hud">
+    <div class="hud-top">
+      <span class="who" id="hudName"></span>
+      <span class="age" id="hudAge"></span>
+    </div>
+    <div class="hud-nums">
+      <span class="num"><i>财富</i><b id="hudMoney">0</b></span>
+      <span class="num"><i>健康</i><b id="valHealth">0</b></span>
+      <span class="num"><i>心情</i><b id="valMood">0</b></span>
+      <span class="num"><i>声望</i><b id="valFame">0</b></span>
+    </div>
+    <div class="hud-attrs" id="hudAttrs"></div>
+    <div class="bars">
+      <div class="bar"><span>健康</span><div class="track"><div class="fill h" id="barHealth"></div></div></div>
+      <div class="bar"><span>心情</span><div class="track"><div class="fill m" id="barMood"></div></div></div>
+      <div class="bar"><span>声望</span><div class="track"><div class="fill f" id="barFame"></div></div></div>
+    </div>
+  </div>
+  <div class="card" id="lifeCard"></div>
+  <p class="footer-note" id="lifeNote">抉择一旦落下，命盘就改了一分</p>
+</section>
+
+<!-- ===== 视图：结局 ===== -->
+<section id="screen-end" class="screen">
+  <div class="end-top">
+    <div id="endRank" class="end-rank rank-common">结局</div>
+    <div class="end-name" id="endName"></div>
+    <div class="end-life" id="endLife"></div>
+    <p class="end-text" id="endText"></p>
+    <p class="end-grade" id="endGrade"></p>
+  </div>
+  <div class="stats-grid" id="endStats"></div>
+  <div class="section-title">人 生 大 事 记</div>
+  <div class="timeline" id="endTimeline"></div>
+  <div class="end-actions">
+    <button class="btn btn-main" data-act="restart">再 来 一 世</button>
+    <button class="btn btn-ghost" data-act="to-gallery">查 看 图 鉴</button>
+  </div>
+</section>
+
+<!-- ===== 视图：图鉴 ===== -->
+<section id="screen-gallery" class="screen">
+  <div class="head">
+    <h2>结 局 图 鉴</h2>
+    <p id="galSub">已解锁 0 / 36</p>
+  </div>
+  <div class="progress-track"><i id="galBar" style="width:0%"></i></div>
+  <div class="gal-grid" id="galGrid"></div>
+  <div class="end-actions">
+    <button class="btn btn-main" data-act="to-title">回到开头</button>
+    <button class="btn btn-ghost" id="resetGal">清空图鉴</button>
+  </div>
+  <button class="gal-fab" data-act="to-title" id="galFab">返 回 主 页</button>
+</section>
+
+<script>
+/* ==================================================================
+   大运人生模拟器 · 单文件内核
+   ================================================================== */
+
+const ATTR_KEYS = ['stamina','iq','charm','courage','eq','luck'];
+const ATTR_META = {
+  stamina:{name:'体力',ico:'力',desc:'筋骨与耐力，扛得住苦才走得远'},
+  iq:     {name:'智力',ico:'智',desc:'学习与洞察，决定你能看懂多深的世界'},
+  charm:  {name:'魅力',ico:'魅',desc:'皮相与气场，别人第一眼记住的东西'},
+  courage:{name:'胆识',ico:'胆',desc:'敢不敢在关键时刻押上全部筹码'},
+  eq:     {name:'情商',ico:'情',desc:'看得懂人心，也让人待得住'},
+  luck:   {name:'运气',ico:'运',desc:'玄之又玄，但它真的存在'}
+};
+const MAX_ATTR = 40;
+const TOTAL_POINTS = 25;
+const SAVE_KEY = 'dayun_life_endings_v1';
+const LEGACY_KEY = 'dayun_legacy_bonus_v1';
+const LEGACY_STEP = 5;      // 每达成一次 90 分，下一世多 5 点
+const LEGACY_CAP = 25;      // 最多累积 25 点
+
+/* ---------- 出身 ---------- */
+const ORIGINS = [
+  {n:'寒门',m:2000,w:26,d:'山坳里的土屋，父母在沿海打工，你由奶奶带大。屋里唯一的光是那盏白炽灯。'},
+  {n:'小镇商户',m:12000,w:22,d:'镇上开着一间杂货铺，日子不富裕，但从不缺人叫卖的热闹。'},
+  {n:'工薪人家',m:45000,w:20,d:'父母都在厂里上班，家里有一台旧彩电和一辆电动车。'},
+  {n:'体制内家庭',m:150000,w:14,d:'父母都在机关单位，规矩多，话少，路铺得平平整整。'},
+  {n:'城市中产',m:600000,w:12,d:'省城的电梯房，周末有补习班和钢琴课，人生起跑线提前了十米。'},
+  {n:'富商之家',m:4000000,w:6,d:'家里做建材生意，你六岁就有自己的房间和保姆。钱是底气，也是枷锁。'}
+];
+
+/* ---------- 人生时间表 ---------- */
+const SCHEDULE = [
+  {s:'child',a:6},{s:'child',a:8},{s:'child',a:10},{s:'child',a:11},
+  {s:'teen',a:12},{s:'teen',a:14},{s:'teen',a:16},{s:'teen',a:18},
+  {s:'youth',a:19},{s:'youth',a:21},{s:'youth',a:23},{s:'youth',a:25},{s:'youth',a:27},{s:'youth',a:29},
+  {s:'adult',a:30},{s:'adult',a:33},{s:'adult',a:37},{s:'money',a:39},{s:'adult',a:41},{s:'adult',a:44},
+  {s:'mid',a:46},{s:'money',a:49},{s:'mid',a:51},{s:'mid',a:56},{s:'money',a:59},
+  {s:'elder',a:62},{s:'elder',a:68},{s:'elder',a:75},{s:'elder',a:82},{s:'elder',a:86},{s:'elder',a:90},{s:'elder',a:95},{s:'elder',a:100},{s:'elder',a:106},{s:'elder',a:112}
+];
+const STAGE_NAME = {child:'童 年',teen:'少 年',youth:'青 年',adult:'壮 年',mid:'中 年',elder:'晚 年',money:'家 计',wild:'突 发'};
+
+/* ==================================================================
+   事件库：s=阶段 t=标题 d=描述 o=选项
+   选项字段：t 文本 / e 效果 / r 结果 / req 属性门槛 / fl 标签
+   ================================================================== */
+const EVENTS = [
+/* ---------------- 童年 ---------------- */
+{i:'c1',s:'child',t:'第一次考试',d:'期末成绩单发下来，你的名字停在倒数第五行。父亲在饭桌上一句话没说，只是把烟按熄了。',o:[
+ {t:'把课本翻烂，下次考进前十',e:{iq:1,mood:-4},fl:'学霸',r:'台灯亮到凌晨一点。第二次考试，你的名字真的挪到了前十。'},
+ {t:'抄同桌的答案',e:{iq:-1,eq:1},fl:'小聪明',r:'你抄得天衣无缝，也第一次学会了走捷径。'},
+ {t:'把成绩单撕了扔进雨里',e:{courage:1,mood:4,health:-2},r:'纸片落进积水，你尝到一种"不管了"的痛快。'}
+]},
+{i:'c2',s:'child',t:'被人抢了东西',d:'高年级的孩子抢走你的橡皮，还在走廊上笑你。周围人都在看。',o:[
+ {t:'冲上去打回来',e:{stamina:1,courage:2,health:-5},r:'你鼻子流血，但从此没人再碰你的东西。'},
+ {t:'告诉老师',e:{eq:1,charm:-1},r:'老师批评了他，也在班里传开了"爱打小报告"的名声。'},
+ {t:'低头走开，回家哭一场',e:{mood:-6,eq:1},r:'你学会了忍。忍是本事，也是伤口。'}
+]},
+{i:'c3',s:'child',t:'家里第一台电脑',d:'那是一台二手台式机，风扇嗡嗡响。父母说：只能用来学习。',o:[
+ {t:'偷偷自学做网页',e:{iq:2,mood:3},fl:'代码',r:'你在记事本里敲出第一行 HTML，屏幕跳出一行红字，你却激动了一整晚。'},
+ {t:'装上游戏，通宵',e:{mood:8,iq:-1,health:-3},fl:'游戏',r:'你在虚拟世界里赢了无数次，现实里的作业本空着。'},
+ {t:'把它拆了看里面',e:{iq:1,courage:1,stamina:-1},r:'装回去时多了三颗螺丝，但你看懂了风扇、主板和内存。'}
+]},
+{i:'c4',s:'child',t:'兴趣班',d:'母亲拿着一沓宣传单：钢琴、奥数、游泳，只能选一个，学费不便宜。',o:[
+ {t:'学钢琴',e:{charm:2,mood:-2},fl:'音乐',r:'你在琴键上耗掉了整个童年，也换来一点说不清的气质。'},
+ {t:'学奥数',e:{iq:2,mood:-3},fl:'学霸',r:'鸡兔同笼、追及问题，你开始觉得数字比人好懂。'},
+ {t:'学游泳',e:{stamina:2,health:5},r:'你在水里像条鱼，从此身体比同龄人结实。'},
+ {t:'一个都不选，去野',e:{mood:6,courage:1,stamina:1,iq:-1},r:'你在河边、田埂和废弃工地度过了最自由的几年。'}
+]},
+{i:'c5',s:'child',t:'捡到一百块',d:'放学路上，一张皱巴巴的一百块躺在水沟边。四周没人。',o:[
+ {t:'交给警察叔叔',e:{eq:1,mood:2,fame:1},r:'你被当众表扬了一回，还上了学校的红榜。'},
+ {t:'买一堆零食和卡片',e:{mood:6,health:-2},r:'那天下午你是全班最富的人，快乐只维持了三天。'},
+ {t:'塞进铁盒存起来',e:{luck:1,money:100},r:'你把它压在枕头下的铁盒里，第一次有了"存钱"的概念。'}
+]},
+{i:'c6',s:'child',t:'校运会',d:'报名表传到你手上，长跑还差一个人，全班都在起哄。',o:[
+ {t:'报 800 米',e:{stamina:2,health:4,fame:2,mood:3},r:'最后一百米你超过了两个人，冲线时听见有人喊你的名字。'},
+ {t:'报跳远，稳一点',e:{stamina:1,charm:1},r:'成绩中游，但你跳出了自己的最好纪录。'},
+ {t:'装病请假',e:{mood:-2,eq:-1},r:'你坐在看台上啃冰棍，看着别人满头大汗，心里空了一块。'}
+]},
+{i:'c7',s:'child',t:'亲戚问成绩',d:'过年饭桌上，三姑笑着问：这次考多少分呀？全桌人的目光都转过来。',o:[
+ {t:'实话实说',e:{eq:1,courage:1,mood:-2},r:'空气安静了两秒，母亲替你打圆场。你学会了不撒谎的代价。'},
+ {t:'吹个牛',e:{charm:1,eq:1,mood:2},fl:'小聪明',r:'你面不改色地报了个高分，没人拆穿，也没人相信。'},
+ {t:'反问三姑家孩子考多少',e:{eq:2,courage:1,charm:-1},r:'满桌哄笑，三姑的脸僵了一下。你第一次掌握了话题的方向。'}
+]},
+{i:'c8',s:'child',t:'爷爷的木工房',d:'爷爷的木工房堆满刨花，锯子挂在墙上。他说：想学就学，手艺人饿不死。',o:[
+ {t:'跟着学刨木头',e:{stamina:1,iq:1,courage:1},fl:'手艺',r:'你刨出一块平整的木板，爷爷摸了摸边角，说还行。'},
+ {t:'翻他的旧书',e:{iq:2},r:'你在木箱底翻出几本线装书，字看不懂，但你喜欢那种味道。'},
+ {t:'跑出去看电视',e:{mood:3,health:-1},r:'动画片比刨花有趣得多。多年后你只记得那个下午的光。'}
+]},
+{i:'c9',s:'child',t:'暴雨放学',d:'雨大得看不清路，家长还没来，同学一个个被接走。',o:[
+ {t:'淋着雨自己跑回家',e:{stamina:1,health:-4,courage:1,mood:2},r:'你浑身湿透地推开门，母亲一边骂一边给你找干衣服。'},
+ {t:'在门卫室等',e:{eq:1,mood:-2},r:'你等了两个小时，学会了不指望别人准时。'},
+ {t:'蹭同学的伞',e:{eq:2,charm:1},r:'你和他挤在一把伞下，从此成了十几年的朋友。'}
+]},
+{i:'c10',s:'child',t:'竞选班长',d:'班主任说：想当班长的举手。教室里安静得能听见风声。',o:[
+ {t:'第一个举手',e:{courage:2,charm:2,eq:1,fame:2},fl:'班干部',r:'你站上讲台说了三句话，票数过半。责任来得比想象中早。'},
+ {t:'帮好朋友拉票',e:{eq:2,charm:1},r:'他当上了班长，你成了那个"说话最管用的人"。'},
+ {t:'低头假装看书',e:{iq:1,mood:-1},r:'你把头埋得更低，那天的书一页也没翻过去。'}
+]},
+{i:'c11',s:'child',t:'天文馆',d:'学校组织去天文馆，穹顶上星河缓缓转动，讲解员说：光走一年，叫一光年。',o:[
+ {t:'记下所有星座的名字',e:{iq:2,mood:3},fl:'仰望',r:'你在本子上画满星图，那天晚上你第一次觉得世界很大。'},
+ {t:'在后排睡着了',e:{health:3,mood:2},r:'你在黑暗里睡得很沉，梦里也在飞。'},
+ {t:'偷偷牵了同桌的手',e:{charm:1,mood:5,eq:1},r:'两只手都出了汗，谁也没松开，直到灯亮。'}
+]},
+{i:'c12',s:'child',t:'第一次撒谎',d:'你打碎了家里的热水瓶，母亲问是谁干的。',o:[
+ {t:'承认',e:{courage:1,eq:1,mood:-2},r:'你挨了一顿骂，但那晚睡得踏实。'},
+ {t:'推给邻居家的猫',e:{eq:1,charm:-1,mood:-3},fl:'小聪明',r:'猫被赶出了院子。你看着它走远，心里堵了一下。'},
+ {t:'沉默',e:{mood:-2,eq:-1},r:'没人再追问。沉默成了你最早的盔甲。'}
+]},
+
+/* ---------------- 少年 ---------------- */
+{i:'t1',cond:S=>S.age<=15,s:'teen',t:'中考前夜',d:'距离中考还有一百天，教室后墙的倒计时被撕得只剩"99"。',o:[
+ {t:'每天刷题到凌晨',e:{iq:2,health:-8,mood:-8},fl:'学霸',r:'你瘦了八斤，成绩单上多了一行漂亮的分数。'},
+ {t:'保持节奏，正常作息',e:{iq:1,health:2,mood:1},r:'你既没崩，也没爆发，稳稳落在了中上游。'},
+ {t:'干脆摆烂，打游戏',e:{mood:8,iq:-2,health:-2},fl:'游戏',r:'你在游戏里是王者，在排名表上往后掉了两百名。'}
+]},
+{i:'t2',cond:S=>S.age<=16,s:'teen',t:'早恋',d:'后排的女生递来一张纸条，上面只有一句话：放学一起走吗？',o:[
+ {t:'答应，每天绕路送她回家',e:{charm:2,eq:2,mood:8,iq:-1},fl:'恋爱',r:'那条路你走了两年，风都是甜的。'},
+ {t:'拒绝，专心读书',e:{iq:1,mood:-4,courage:1},r:'你把纸条折好夹进课本，很多年后还留着。'},
+ {t:'到处炫耀这件事',e:{charm:-2,eq:-1,mood:2},r:'她再也不理你了，你成了班里的笑话。'}
+]},
+{i:'t3',s:'teen',t:'网吧通宵',d:'周五晚自习后，几个兄弟拉你去网吧：包夜十块，走不走？',o:[
+ {t:'走，五连坐开黑',e:{mood:10,health:-6,iq:-1,eq:2},fl:'游戏',r:'天亮时你们互相扶着走出网吧，眼睛通红，笑得像傻子。'},
+ {t:'回家写作业',e:{iq:2,mood:-3,health:2},r:'你听着窗外的摩托车声写完卷子，心里有点空。'},
+ {t:'去，但只打两小时',e:{mood:4,eq:1,health:-2},r:'你按时回家，兄弟说你不够意思，但也没真生气。'}
+]},
+{i:'t4',cond:S=>S.age>=15,s:'teen',t:'文理分科',d:'分科表发下来，班主任说：这一笔，可能要写你半辈子。',o:[
+ {t:'选理科',e:{iq:2,mood:-2},fl:'理科',r:'公式和电路图成了你的母语，女生在班里成了少数。'},
+ {t:'选文科',e:{iq:1,charm:2,eq:1},fl:'文科',r:'你在历史书里读到兴亡，开始学着把话说得漂亮。'},
+ {t:'跟着最好的朋友选',e:{eq:2,mood:4,iq:-1},r:'你为了不失去那段友谊改了自己的方向，后来才知道代价。'}
+]},
+{i:'t5',s:'teen',t:'校园乐队',d:'几个同学在天台排练，缺一个贝斯手，他们说：你手长，来试试。',o:[
+ {t:'加入，练到手指起茧',e:{charm:3,courage:2,mood:6,iq:-1},fl:'音乐',r:'你们在艺术节上唱了一首没人听过的歌，台下有人跟着晃。'},
+ {t:'拒绝，去打球',e:{stamina:2,health:4,eq:1},fl:'体育',r:'你在球场上找到了更直接的快乐。'},
+ {t:'当他们的经纪人，联系场地',e:{eq:2,charm:1,money:500},fl:'生意',r:'你学会了跟人谈价，第一次赚到自己的钱。'}
+]},
+{i:'t6',s:'teen',t:'竞赛保送',d:'物理竞赛集训队来选人，老师说你有点天赋，但要放弃所有周末。',o:[
+ {t:'拼一把',e:{iq:3,health:-8,mood:-4},fl:'学霸',r:'你在实验室待到熄灯，最后拿到省一，保送名额近在眼前。'},
+ {t:'放弃，保住普通成绩',e:{mood:3,iq:1},r:'你选了更稳的路，心里始终有个"如果当初"。'},
+ {t:'去了，但中途退赛',e:{iq:1,mood:-3,eq:-1},r:'你在最后一轮前退出了，教练再没跟你说过话。'}
+]},
+{i:'t7',s:'teen',t:'离家出走',d:'因为一部手机，你和父亲大吵一架，摔门而出。外面下着小雨。',o:[
+ {t:'去同学家住一晚，第二天回去',e:{mood:-2,eq:1,courage:1},r:'母亲红着眼在楼下等你，什么也没问。'},
+ {t:'买张车票去大城市',e:{courage:3,mood:2,money:-500,health:-5},fl:'闯荡',r:'你在陌生城市的桥洞下坐了一夜，天亮时给家里打了电话。'},
+ {t:'在楼道里坐到半夜就回去了',e:{mood:-4,eq:1},r:'你听着楼上的电视声，忽然觉得那点争吵不算什么。'}
+]},
+{i:'t8',s:'teen',t:'父母吵架',d:'半夜你被客厅的声音吵醒，他们在为钱吵，声音一次比一次高。',o:[
+ {t:'出去劝架',e:{eq:2,courage:1,mood:-4},r:'两个人同时住了口，你成了那个不得不长大的人。'},
+ {t:'戴上耳机装睡',e:{mood:-6,iq:1},r:'你把音量开到最大，第二天桌上多了两百块和一句"别担心"。'},
+ {t:'第二天劝母亲离婚',e:{courage:2,eq:-1,mood:-3},r:'母亲愣了很久，说：你以为容易吗。'}
+]},
+{i:'t9',s:'teen',t:'暑假打工',d:'厂里招暑期临时工，一天八十，站十二个小时。',o:[
+ {t:'去干，挣自己的钱',e:{stamina:2,money:1600,health:-4,eq:1},r:'发工资那天你给母亲买了双鞋，她背过身去擦眼睛。'},
+ {t:'在家吹空调看书',e:{iq:2,health:2,mood:3},r:'你读完了十几本书，也第一次明白"知识改变命运"不是空话。'},
+ {t:'跟人合伙在夜市摆摊',e:{eq:2,money:2500,charm:1},fl:'生意',r:'你们卖冰粉，一晚上吆喝到嗓子哑，数钱时手都在抖。'}
+]},
+{i:'t10',s:'teen',t:'被冤枉作弊',d:'监考老师从你桌下捡起一张纸条，那根本不是你的字迹。',o:[
+ {t:'当场争辩到底',e:{courage:2,charm:-1,mood:-4},r:'你吵到教务处，最后查明是别人掉的，但老师看你的眼神变了。'},
+ {t:'认了，写检查',e:{mood:-8,eq:1},r:'那张检查贴在了公告栏，你低着头走了三个月。'},
+ {t:'冷静要求调监控',e:{iq:2,eq:2,courage:1,fame:1},r:'监控还了你清白，全班都记住了你的镇定。'}
+]},
+{i:'t11',cond:S=>S.age>=17,s:'teen',t:'高考志愿',d:'分数出来了。桌上的志愿表摊开，父母的意思是稳一点，你心里有别的想法。',o:[
+ {t:'冲名校冷门专业',e:{iq:2,fame:1,mood:2},fl:'名校',r:'你去了那所听说过的学校，读了一个没人听过的专业。'},
+ {t:'选热门专业，计算机/金融',e:{iq:2,money:3000,eq:1},fl:'热门',r:'你选了一条人最多的路，起薪也确实比同学高。'},
+ {t:'去当兵，把身子练出来',e:{stamina:3,courage:3,health:6,eq:1},fl:'当兵',r:'你在部队待了两年，站过最冷的岗，也第一次觉得自己靠得住。'},
+ {t:'不出省，离家近',e:{mood:4,eq:1,health:2},r:'你留在本地，周末还能回家吃上一口热饭。'},
+ {t:'不读了，直接去打工',e:{courage:3,money:8000,stamina:2,iq:-1},fl:'闯荡',r:'你背着包上了南下的火车，二十岁前就见了社会的真面目。'}
+]},
+{i:'t12',s:'teen',t:'走廊上的暴力',d:'隔壁班有人被堵在厕所里，你可以装作没看见。',o:[
+ {t:'冲进去拦',e:{courage:3,health:-6,fame:2},r:'你挨了两拳，也被一个陌生人记了一辈子。'},
+ {t:'去喊老师',e:{eq:2,fame:1},r:'老师赶到时人已经散了，但那个孩子后来谢谢你。'},
+ {t:'快步走开',e:{mood:-5,courage:-1},r:'你走得很快，走廊很长，那天之后你再没走过那条路。'}
+]},
+
+/* ---------------- 青年 ---------------- */
+{i:'y1',s:'youth',t:'大学第一课',d:'开学典礼上，学长说：这四年怎么过，决定你后面四十年。',o:[
+ {t:'泡图书馆，绩点拉满',e:{iq:3,fame:2,mood:-3},fl:'学霸',r:'你四年绩点年级第一，简历漂亮得像印刷品。'},
+ {t:'混社团，学会来事',e:{eq:3,charm:2,mood:4,iq:-1},fl:'人脉',r:'你成了学生会里最会办事的人，认识了一堆"以后可能有用"的人。'},
+ {t:'搞副业，先赚钱',e:{money:20000,eq:2,iq:1,mood:2},fl:'生意',r:'你在宿舍卖过耳机、代过课、带过货，毕业时账户里有五位数。'}
+]},
+{i:'y2',s:'youth',t:'第一份实习',d:'大厂实习，日薪两百，通勤两小时。带你的 leader 说：先干三个月看表现。',o:[
+ {t:'拼，主动接活',e:{iq:2,money:12000,health:-6,mood:-2},fl:'大厂',r:'你转正了，工牌挂上脖子那天，你在楼下拍了张照片发朋友圈。'},
+ {t:'做好本分，准点下班',e:{eq:1,mood:4,health:2},r:'你没被重用，也没被讨厌。'},
+ {t:'干了三天就跑',e:{courage:2,mood:-2,money:-300},fl:'自由',r:'你受不了那套流程，回学校睡了三天。'}
+]},
+{i:'y3',s:'youth',t:'毕业这一年',d:'学士服还没脱，四张网在你面前铺开：大厂、考公、考研、创业。',o:[
+ {t:'进大厂，先赚够钱',e:{money:120000,iq:1,health:-6,mood:-3},fl:'大厂',r:'你拿到了一个不错的 offer，工位在十八楼，窗外能看到整座城市。'},
+ {t:'考公务员，图个稳',e:{eq:2,mood:3,fame:2,money:40000},fl:'考公',r:'你上岸了，父母摆了酒，亲戚都说这孩子有出息。'},
+ {t:'考研，再读三年',e:{iq:3,mood:-2,money:-20000},fl:'学术',r:'你继续留在校园，实验室的灯每天比你先走。'},
+ {t:'拉两个人，自己干',e:{courage:3,eq:2,money:-30000,mood:4},fl:'创业',r:'你们在城中村租了间办公室，门口贴了张打印的 logo。'}
+]},
+{i:'y4',s:'youth',t:'房租涨了',d:'房东说要涨八百，合租的室友刚辞职，还欠着上月水电。',o:[
+ {t:'咬牙续租，一个人扛',e:{money:-9600,mood:-5,health:-2},r:'你多打了一份工，凌晨回家时楼道灯总是坏的。'},
+ {t:'搬到更远更便宜的地方',e:{money:-3600,health:-4,mood:-3,stamina:1},r:'通勤多了一小时，你在挤地铁时读完了二十本书。'},
+ {t:'和房东谈，讲清行情',e:{eq:3,money:-4800},r:'你把周边租金一条条列出来，房东让步了四百。'}
+]},
+{i:'y5',s:'youth',cond:S=>S.flags.has('恋爱'),t:'异地恋',d:'她在另一个城市，视频里的背景总是宿舍的床帘。',o:[
+ {t:'每月坐八小时硬座去看她',e:{money:-8000,mood:6,health:-4,eq:2},fl:'恋爱',r:'你在火车上睡过无数夜，也在站台上抱过无数次。'},
+ {t:'提分手，各自安好',e:{mood:-10,courage:2,iq:1},r:'你在电话里说完，坐在楼梯间抽了人生第一支烟。'},
+ {t:'攒钱，一年后去她的城市',e:{money:-20000,mood:3,courage:2},fl:'为爱奔赴',r:'你把工作辞了，拖着两个箱子下了火车。'}
+]},
+{i:'y6',s:'youth',t:'第一次炒股',d:'同事在群里晒收益，红色的数字跳得让人心痒。',o:[
+ {t:'把积蓄全投进去',e:{money:-40000,mood:-8,luck:-1},fl:'投资',r:'一轮下跌吞掉你半年工资，你学会了看 K 线，也学会了失眠。'},
+ {t:'小仓位试水，认真学',e:{iq:2,money:15000,mood:2},fl:'投资',r:'你翻了十几本财报，赚得不多，但没被割。'},
+ {t:'不碰，钱存定期',e:{money:3000,mood:1},r:'你看着别人起起落落，睡得比谁都香。'}
+]},
+{i:'y7',s:'youth',t:'朋友借钱',d:'发小开口借五万，说周转两个月，语气很急。',o:[
+ {t:'借，不打欠条',e:{money:-50000,eq:2,charm:2},fl:'仗义',r:'两个月后他消失了，你在朋友圈看到他去了南方。'},
+ {t:'借，但写清欠条和利息',e:{money:-50000,eq:1,iq:1},r:'他签了字，一年后如约还上，还多请了一顿饭。'},
+ {t:'直接拒绝，说自己也紧',e:{eq:-1,mood:-3,courage:1},r:'那顿饭之后，你们再没联系过。'}
+]},
+{i:'y8',s:'youth',t:'自媒体风口',d:'你随手发的一条视频突然爆了，播放量三十万，评论区在催更。',o:[
+ {t:'辞职全职做内容',e:{courage:3,charm:2,fame:6,money:-10000,mood:4},fl:'网红',r:'你把镜头对准自己，粉丝涨到十万，也开始被骂。'},
+ {t:'下班后当副业做',e:{money:25000,fame:3,health:-5,mood:2},fl:'网红',r:'你每天剪片到一点，副业收入超过了工资的一半。'},
+ {t:'删了，不想被看见',e:{mood:-2,eq:-1,iq:1},r:'你把账号注销，回到人群里，安心做个普通观众。'}
+]},
+{i:'y9',s:'youth',t:'裁员通知',d:'HR 把你叫进会议室，桌上放着一份协议和一个纸箱。',o:[
+ {t:'拿 N+1，体面走人',e:{money:45000,mood:-6,eq:2},r:'你抱着纸箱走出写字楼，阳光刺眼，忽然觉得自由。'},
+ {t:'申诉到底，去仲裁',e:{money:70000,mood:-10,courage:2},r:'你跑了三个月仲裁，赢了一笔钱，也耗光了力气。'},
+ {t:'求领导留下自己',e:{mood:-12,eq:-1,money:10000},r:'你留下了，但从那以后，你在会上不敢先说话。'}
+]},
+{i:'y10',s:'youth',t:'被安排相亲',d:'母亲把你的照片发给了七大姑八大姨，第一场安排在周六下午的咖啡馆。',o:[
+ {t:'去，认真聊',e:{eq:3,charm:1,mood:2},r:'对方条件不错，聊得也顺，你们加了微信。'},
+ {t:'去，但全程敷衍',e:{mood:-2,eq:-1},r:'你在第十分钟就看了表，回家被母亲念叨了一整晚。'},
+ {t:'放鸽子，去加班',e:{money:8000,mood:-4,health:-3},r:'母亲在电话那头沉默了很久。'}
+]},
+{i:'y11',s:'youth',t:'凌晨两点的办公室',d:'项目上线在即，你已经连续三周没有在十二点前离开工位，胸口偶尔发闷。',o:[
+ {t:'扛住，这个项目决定晋升',e:{money:30000,iq:1,health:-18,mood:-6,fame:3},fl:'拼命',r:'项目成功了，你拿了优秀员工，也在体检报告上第一次看到"异常"。'},
+ {t:'请假，先把身体放第一',e:{health:12,mood:6,money:-5000},r:'你去医院查了一圈，医生说：再熬下去就来不及了。'},
+ {t:'辞职，换个不加班的活',e:{courage:3,health:8,money:-20000,mood:4},fl:'自由',r:'你换了一份薪水低一半的工作，第一次在天黑前回家。'}
+]},
+{i:'y12',s:'youth',t:'老家来电',d:'母亲在电话里说：家里的铺子忙不过来，你要不要回来。',o:[
+ {t:'回去，接手家里的生意',e:{money:30000,eq:3,mood:2,health:4},fl:'返乡',r:'你回到小城，把铺子做成了本地小有名气的店。'},
+ {t:'寄钱回去，自己留在大城市',e:{money:-20000,mood:-4,courage:1},r:'你转账时备注了"别累着"，然后继续加班。'},
+ {t:'回去看一眼，再决定',e:{eq:2,mood:2,health:2,money:-3000},r:'你在熟悉的街道上走了两圈，忽然不确定自己要什么。'}
+]},
+{i:'y13',s:'youth',t:'一张彩票',d:'便利店找零时，老板问：来一张吗？两块钱。今晚开奖，奖池已经攒到八千万。',o:[
+ {t:'买一张，就赌这一次',chk:{k:'luck',n:12},e:{money:500000,luck:1,mood:10},fl:'赌',e2:{money:-2,mood:-2},r:'你几乎忘了这件事。三天后路过彩票站，横幅上那串号码你越看越眼熟——五百万。',r2:'你把那张纸对着电视看了一遍又一遍，一个号都没对上。'},
+ {t:'买十张，摊开来刮',chk:{k:'luck',n:8},e:{money:8000,luck:2,mood:5},fl:'赌',e2:{money:-20,mood:-2},r:'十张里有一张中了八千。你把钱取出来，请全宿舍吃了一顿。',r2:'十张加起来回了二十块。你把它们折成纸飞机，从阳台扔了出去。'},
+ {t:'不买，钱要花在刀刃上',e:{iq:1,money:2},r:'你把两块钱塞回口袋，转身去买了瓶水。'}
+]},
+{i:'y14',s:'youth',t:'投资人来了',d:'一个穿西装的人说看好你的项目，愿意投三百万，占股五成。',o:[
+ {t:'签，先把规模做起来',e:{money:600000,fame:6,courage:2,health:-8},fl:'创业',r:'你搬进了写字楼，团队从三个人变成三十个人。'},
+ {t:'谈，只让出两成',e:{money:300000,eq:3,fame:3},fl:'创业',r:'你来回了七轮，最后拿到一个体面的估值。'},
+ {t:'拒绝，自己慢慢做',e:{mood:3,iq:1},r:'你没被资本推着跑，也没跑起来。'}
+]},
+{i:'y15',s:'youth',t:'县城中学的招聘',d:'公告栏贴着教师招聘：本科可报，五险一金，寒暑假，工资四千二。',o:[
+ {t:'报名，站上讲台',e:{eq:2,charm:1,mood:5,money:6000},fl:'教师',r:'你第一次走进教室时手心出汗，二十年后你还记得第一排那个女生的名字。'},
+ {t:'看不上这点工资',e:{mood:-2,courage:1},r:'你转身走了，很多年后才知道那种安稳有多难得。'},
+ {t:'先去代课一年试试',e:{eq:1,iq:1,money:12000,mood:2},r:'一年后你留下的，也说不清是因为学生还是因为习惯。'}
+]},
+
+/* ---------------- 壮年 ---------------- */
+{i:'a1',cond:S=>S.age<=35,s:'adult',t:'第一套房',d:'首付差二十万，中介说这套房明天就没了。',o:[
+ {t:'借钱上车，背三十年贷款',e:{money:-200000,mood:6,health:-4},fl:'有房',r:'你签下合同那天手在抖，从此每个月十号都要心跳一次。'},
+ {t:'继续租，先攒钱',e:{money:50000,mood:-2},r:'你看着房价涨了一倍，也守住了自己的现金流。'},
+ {t:'回老家买，全款',e:{money:-300000,mood:4,health:2},fl:'有房',r:'你在县城买了套大房子，母亲天天去擦窗。'}
+]},
+{i:'a2',s:'adult',t:'结婚',d:'婚礼清单摆在桌上：酒席、三金、彩礼、房子加名。她说：这些我都想要，但更想要你。',cond:S=>S.age<=42&&S.flags.has('恋爱')&&!S.flags.has('结婚'),o:[
+ {t:'办一场体面的婚礼',e:{money:-250000,mood:12,eq:2,fame:2},fl:'结婚',r:'那天你喝多了，在台上说了一句"以后我养你"，全场都在笑。'},
+ {t:'领证，旅行结婚',e:{money:-30000,mood:10,health:2,charm:1},fl:'结婚',r:'你们在洱海边拍了张合影，只有两个人，笑得比谁都真。'},
+ {t:'再等等，先把事业做稳',e:{mood:-8,eq:-1,money:20000},r:'她说好，但眼神暗了一下。'}
+]},
+{i:'a3',s:'adult',t:'要不要孩子',d:'体检单上写着"建议尽早"，父母每周打电话都在问同一件事。',cond:S=>S.flags.has('结婚')&&!S.flags.has('生子'),o:[
+ {t:'要，生一个',e:{money:-80000,mood:10,health:-6,eq:2},fl:'生子',r:'孩子出生那天，你在走廊上哭了，第一次觉得时间不够用。'},
+ {t:'不要，做丁克',e:{money:50000,mood:4,courage:2,eq:-1},fl:'丁克',r:'你们买了房车，走遍了大半个中国，亲戚的眼光你们不在乎。'},
+ {t:'顺其自然',e:{mood:2,health:2},r:'你们没刻意计划，日子就这么过去了。'}
+]},
+{i:'a4',s:'adult',t:'升职机会',d:'总监的位置空出来了，同时盯着的还有那个总抢你功劳的同事。',o:[
+ {t:'正面竞聘，拿业绩说话',e:{fame:4,money:60000,health:-8,eq:2},fl:'管理层',r:'你在会上讲了二十分钟数据，老板当场点头。'},
+ {t:'走关系，先跟上级吃饭',e:{eq:3,money:-15000,fame:2},fl:'人脉',r:'你在酒桌上喝到吐，位置拿到了，胃也坏了。'},
+ {t:'让给他，我图清静',e:{mood:4,health:4,fame:-2},r:'你继续做技术，落得清闲，也断了一条路。'}
+]},
+{i:'a5',s:'adult',t:'扩张还是收缩',d:'公司现金流只够撑八个月，一个大单能翻倍，也可能把命搭进去。',cond:S=>S.flags.has('创业'),o:[
+ {t:'押上全部，赌这一单',e:{money:3000000,courage:3,health:-10,mood:-4},r:'你押了，成了。那年你在年会上说：运气也是实力。'},
+ {t:'稳着来，先保命',e:{money:80000,mood:2,iq:2},r:'你砍掉两条业务线，团队走了一半，公司活了下来。'},
+ {t:'把公司卖掉，落袋为安',e:{money:12000000,mood:6,health:4},fl:'上岸',r:'你签了股权转让协议，第一次睡到自然醒。'}
+]},
+{i:'a6',s:'adult',t:'婚姻的裂缝',d:'手机屏幕上跳出一条不该看到的消息，对方叫你爱人的名字，很亲昵。',cond:S=>S.age>=37&&S.flags.has('结婚'),o:[
+ {t:'摊牌，把话说清楚',e:{eq:3,mood:-10,courage:2},r:'你们吵了一夜，也哭了一夜，最后决定再试一次。'},
+ {t:'装作没看见',e:{mood:-14,health:-4},r:'你把那晚的消息截图存了起来，像存一颗定时炸弹。'},
+ {t:'离婚，各自过',e:{money:-200000,mood:-8,courage:3},fl:'离婚',r:'办完手续那天你们在民政局门口点了根烟，谁也没说话。'}
+]},
+{i:'a7',cond:S=>S.age>=37,s:'adult',t:'父母生病',d:'深夜的电话，父亲住院了，需要一笔手术费。',o:[
+ {t:'倾尽所有，用最好的方案',e:{money:-300000,health:-6,mood:-8,eq:2},fl:'尽孝',r:'你在病房陪了四十天，父亲出院时握着你的手没说话。'},
+ {t:'尽力而为，选保守治疗',e:{money:-80000,mood:-12},r:'你签同意书时手在抖，医生拍了拍你的肩。'},
+ {t:'让兄弟姐妹一起分担',e:{money:-100000,eq:2,mood:-6},r:'你们在病房外分摊了费用，也吵了一架。'}
+]},
+{i:'a8',s:'adult',t:'稳赚不赔的项目',d:'老同学说有个内部渠道，年化三十，只带熟人。',o:[
+ {t:'投一百万',e:{money:-1000000,mood:-20,luck:-1},fl:'被骗',r:'半年后群解散了，你才知道那是资金盘。'},
+ {t:'投十万试试',e:{money:20000,mood:-2},r:'你赚了三个月利息，第四个月连本金一起没了。'},
+ {t:'不投，还提醒了他',e:{iq:2,eq:2,mood:2},r:'他骂你不懂行，两年后他来跟你借钱。'}
+]},
+{i:'a9',s:'adult',t:'体检报告',d:'报告单上有三个向上的箭头，医生的建议是：少熬夜，多运动，戒烟酒。',o:[
+ {t:'立刻开始健身，戒掉酒局',e:{health:20,stamina:3,money:-10000,mood:2,eq:-1},r:'你瘦了十五斤，酒局少了，朋友也少了几个。'},
+ {t:'先记下，忙完这阵再说',e:{health:-12,money:20000},r:'你把报告塞进抽屉，再打开是三年后。'},
+ {t:'找最好的医院全面复查',e:{money:-30000,health:8,mood:-2},r:'幸好是早期，医生说你运气不错。'}
+]},
+{i:'a10',s:'adult',t:'学区房',d:'孩子要上小学了，那套老破小的学区房比去年又涨了三十万。',cond:S=>S.age<=41&&S.flags.has('生子'),o:[
+ {t:'砸锅卖铁买下来',e:{money:-600000,health:-6,mood:4},fl:'学区',r:'你们一家三口挤进四十平的老房子，孩子上了最好的小学。'},
+ {t:'就近上普通学校',e:{mood:2,money:50000},r:'孩子成绩普通，但每天能多睡一小时。'},
+ {t:'送去私立，交赞助费',e:{money:-150000,mood:-2,fame:2},r:'学费贵得离谱，但校门口的家长都开好车。'}
+]},
+{i:'a11',s:'adult',t:'同学聚会',d:'十年没见，酒过三巡，桌上开始比车、比房、比孩子。',o:[
+ {t:'实话实说，不装',e:{eq:2,mood:2,courage:1},r:'你说自己在做点小事，气氛反而松了下来。'},
+ {t:'吹一个，把场面撑住',e:{charm:2,fame:2,mood:-4},r:'你讲得天花乱坠，散场后一个人在车里坐了很久。'},
+ {t:'提前走，回家陪家人',e:{mood:6,eq:1},r:'你在门口跟他们挥手，回家路上买了两斤橘子。'}
+]},
+{i:'a12',cond:S=>S.age<=37,s:'adult',t:'三十五岁',d:'招聘软件上，年龄筛选的默认上限是三十五。你正好卡在那条线。',o:[
+ {t:'转行，从零开始学新东西',e:{iq:2,courage:3,money:-50000,mood:-4},fl:'转行',r:'你和二十岁的年轻人一起上课，笔记记得比谁都满。'},
+ {t:'做管理，靠经验吃饭',e:{eq:2,fame:2,money:40000},fl:'管理层',r:'你带的团队越来越大，也越来越少亲手写东西。'},
+ {t:'自己开个小店',e:{money:-120000,mood:4,eq:2},fl:'开店',r:'你在楼下开了家小店，第一个月赔钱，第三个月开始有人排队。'}
+]},
+
+/* ---------------- 中年 ---------------- */
+{i:'m1',s:'mid',t:'孩子高考',d:'志愿表摊在桌上，孩子想学艺术，你想让他学金融。',cond:S=>S.age<=48&&S.flags.has('生子'),o:[
+ {t:'尊重他的选择',e:{eq:3,mood:4,charm:1},fl:'开明',r:'他去了美院，四年后办了自己的第一个展。'},
+ {t:'坚持让他学金融',e:{money:50000,mood:-8,eq:-1},r:'他读了金融，毕业进了银行，跟你话越来越少。'},
+ {t:'让他自己填，你只出钱',e:{mood:2,eq:1,money:-60000},r:'他没让你失望，也没让你操心。'}
+]},
+{i:'m2',s:'mid',t:'被优化',d:'四十六岁，公司说组织架构调整，你的岗位被取消了。',o:[
+ {t:'拿钱走人，做点自己的事',e:{money:200000,courage:2,mood:4,health:-4},r:'你开了个工作室，接点小活，日子反而慢了下来。'},
+ {t:'降薪留岗，保住社保',e:{money:-100000,mood:-10,health:-4},r:'你留下来了，每天做着自己二十年前的工作。'},
+ {t:'回老家，靠父母的养老金过',e:{money:-30000,mood:-6,health:2},fl:'啃老',r:'你在老屋里住下，每天睡到中午，父母的背越来越弯。'}
+]},
+{i:'m3',s:'mid',t:'房子和股票',d:'房价见顶，股票套牢，账户缩水了四成，中介劝你赶紧出手。',o:[
+ {t:'割肉，全部换成现金',e:{money:-300000,mood:-8,health:-2},r:'你清仓那天手很稳，晚上却翻来覆去睡不着。'},
+ {t:'死扛，等下一轮',e:{money:-500000,mood:-12},r:'你删了行情软件，改成一年看一次。'},
+ {t:'加仓，摊薄成本',e:{money:-800000,luck:-2,mood:-10},fl:'赌',r:'你把最后的余钱也投了进去，赌一个不确定的明天。'}
+]},
+{i:'m4',cond:S=>S.age>=50,s:'mid',t:'父母走了',d:'凌晨三点，医院打来电话。你赶到时，人已经凉了。',o:[
+ {t:'安静地办完后事',e:{mood:-20,eq:2,health:-6},r:'你在灵堂守了一夜，天亮时才发现自己一直站着。'},
+ {t:'哭到崩溃',e:{mood:-14,health:-8,eq:1},r:'你哭得像个孩子，亲戚都说你孝顺。'},
+ {t:'把老屋留着，每年回去住几天',e:{money:-50000,mood:-6,charm:1},r:'你保留了那间屋子，也保留了一个能回去的地方。'}
+]},
+{i:'m5',s:'mid',t:'身体的警报',d:'一次普通的头晕，检查结果是需要手术的程度。',o:[
+ {t:'立刻手术，配合治疗',e:{money:-200000,health:16,mood:-6},r:'你在病床上躺了一个月，第一次认真看窗外的树。'},
+ {t:'保守治疗，先观察',e:{health:-16,money:-30000,mood:-8},r:'你吃药、复查、再复查，日子过得小心翼翼。'},
+ {t:'该吃吃该喝喝，不想折腾',e:{health:-24,mood:6},r:'你笑得比谁都开，家人却天天红着眼。'}
+]},
+{i:'m6',cond:S=>S.age>=54,s:'mid',t:'退休规划',d:'离退休还有几年，账户里的钱够不够，你算了很多遍。',o:[
+ {t:'买份商业养老保险',e:{money:-200000,mood:5,health:2},r:'你把后半辈子的底交给了合同，睡得更安稳了。'},
+ {t:'继续投资，把收益做高',e:{money:150000,luck:-1,mood:-2},r:'你赚了一笔，也天天盯着盘。'},
+ {t:'把钱留给孩子',e:{money:-300000,mood:6,eq:2},r:'你把存折交出去，孩子说不用，你还是塞了。'}
+]},
+{i:'m7',s:'mid',t:'老友合伙',d:'当年的兄弟说：一起干最后一票，赚够了就退休。',o:[
+ {t:'投钱入伙',e:{money:-400000,mood:4,courage:2},r:'项目不算成功，但你们又像年轻时一样熬了几个通宵。'},
+ {t:'只出主意，不出钱',e:{eq:2,fame:1,mood:2},r:'你没赔钱，也没赚钱，倒是落了个好人缘。'},
+ {t:'拒绝，图个安稳',e:{mood:-2,health:2,money:20000},r:'他在电话那头沉默了两秒，说：也好。'}
+]},
+{i:'m8',s:'mid',t:'想写点东西',d:'这些年经历的太多，你忽然想把它们写下来。',o:[
+ {t:'认真写，投稿出版',e:{iq:2,fame:5,mood:8,money:-20000},fl:'写作',r:'你的书印了五千册，签售那天来了三十个人，你签得很认真。'},
+ {t:'只写给自己看',e:{mood:6,iq:1},r:'你在本子上写了十几万字，没给任何人看。'},
+ {t:'算了，没那个才华',e:{mood:-3},r:'你把本子塞进柜子，偶尔想起来会有点遗憾。'}
+]},
+{i:'m9',cond:S=>S.age>=52,s:'mid',t:'一笔助学金',d:'母校联系你，说有个孩子成绩很好，但快读不下去了。',o:[
+ {t:'资助他到大学毕业',e:{money:-150000,fame:4,mood:8,eq:2},fl:'公益',r:'四年后他给你写了封信，说自己考上了研究生。'},
+ {t:'捐一小笔，聊表心意',e:{money:-20000,mood:3},r:'钱不多，但你每年都捐。'},
+ {t:'婉拒，自己也不宽裕',e:{money:10000,mood:-4},r:'你挂了电话，想起自己当年也是被人拉过一把的。'}
+]},
+{i:'m10',s:'mid',t:'开始锻炼',d:'小区里每天有人晨跑，你站在楼下看了很久。',o:[
+ {t:'跑起来，每天五公里',e:{stamina:4,health:18,mood:8},r:'半年后你跑完了人生第一个半马，朋友圈点赞破百。'},
+ {t:'打太极，慢慢来',e:{stamina:2,health:10,mood:4,eq:1},r:'你在树下跟一群人推手，日子像水一样慢下来。'},
+ {t:'还是算了，膝盖不行',e:{health:-4,mood:-2},r:'你继续在楼下看他们跑，然后回家坐下。'}
+]},
+
+/* ---------------- 晚年 ---------------- */
+{i:'e1',cond:S=>S.age<=66,s:'elder',t:'退休第一天',d:'工牌交了，闹钟没响，你六点还是醒了。',o:[
+ {t:'报个老年大学，学点新的',e:{iq:2,mood:8,charm:1},r:'你学了摄影和国画，作品挂在社区走廊里。'},
+ {t:'带孙辈，帮孩子一把',e:{mood:6,health:-4,eq:2},fl:'带娃',r:'你每天接送孙子，累得腰疼，笑得比谁都开心。'},
+ {t:'什么都不干，睡到自然醒',e:{health:6,mood:4},r:'你把日子过得很慢，也很好。'}
+]},
+{i:'e2',s:'elder',t:'孙辈问起从前',d:'小孩趴在你膝盖上问：爷爷，你这辈子最厉害的事是什么？',cond:S=>S.age>=66&&S.flags.has('生子'),o:[
+ {t:'讲一个最风光的时刻',e:{mood:10,fame:1},r:'你讲了很久，小孩眼睛发亮，说以后也要这样。'},
+ {t:'讲一个最后悔的决定',e:{mood:-4,eq:2,iq:1},r:'小孩听不懂，你却讲得眼眶发热。'},
+ {t:'笑着说：最厉害的是把你养大',e:{mood:12,eq:2},r:'小孩抱住你的脖子，你闻到他头上的奶味。'}
+]},
+{i:'e3',cond:S=>S.age>=70,s:'elder',t:'遗产',d:'律师问：财产怎么分？孩子们坐在对面，谁都没说话。',o:[
+ {t:'平均分，立好遗嘱',e:{mood:4,eq:2,fame:1},r:'你签完字，觉得心里一块石头落了地。'},
+ {t:'多分给最需要的那一个',e:{mood:-4,eq:1},r:'有人不服，饭桌上冷了场。'},
+ {t:'大部分捐出去',e:{money:-1000000,fame:8,mood:8},fl:'公益',r:'消息上了本地新闻，孩子们很久没来看你。'}
+]},
+{i:'e4',cond:S=>S.age>=70,s:'elder',t:'老友的葬礼',d:'这是今年第三个了。灵堂上放着他年轻时的照片。',o:[
+ {t:'去送最后一程',e:{mood:-8,eq:2},r:'你在灵前站了很久，回来的路上买了一瓶他爱喝的酒。'},
+ {t:'不去，受不了那个场面',e:{mood:-10,health:-2},r:'你在家里坐了一下午，把他的号码从通讯录删了又恢复。'},
+ {t:'替他照顾家人',e:{mood:2,eq:3,money:-20000},r:'你每月去看他老伴一次，一直到自己也走不动。'}
+]},
+{i:'e5',cond:S=>S.age<=76,s:'elder',t:'最后一次远行',d:'旅行社的广告上写着：趁还走得动。',o:[
+ {t:'一个人去看看海',e:{money:-30000,mood:12,health:-4,charm:1},fl:'旅行',r:'你在海边坐了一下午，浪一遍遍冲上来，你想起了很多人。'},
+ {t:'带着老伴一起',e:{money:-50000,mood:14,health:-3,eq:2},r:'你们补拍了一张婚纱照，她笑得像十八岁。'},
+ {t:'不去了，家里蹲着舒服',e:{health:4,mood:2},r:'你把电视调到旅游频道，看了整整一下午。'}
+]},
+{i:'e6',cond:S=>S.age<=76,s:'elder',t:'留下点什么',d:'你开始整理旧照片、旧日记，还有一堆没说完的话。',o:[
+ {t:'写成一本回忆录，留给后人',e:{iq:2,mood:10,fame:3,money:-20000},fl:'写作',r:'你写了三十万字，印了二十本，送给每一个还联系的亲戚。'},
+ {t:'录一段视频，说几句话',e:{mood:8,eq:2},r:'你对着镜头说了四十分钟，最后一句是"别难过"。'},
+ {t:'什么都不留，人走就干净',e:{mood:-2,courage:2},r:'你把东西一件件送人，最后只剩一张床。'}
+]},
+{i:'e7',cond:S=>S.age>=65,s:'elder',t:'保健品讲座',d:'免费鸡蛋、免费旅游，讲师握着你的手叫"叔叔"，说这个能延寿十年。',o:[
+ {t:'买，八万八一套',e:{money:-88000,health:-4,mood:2},r:'孩子知道后跟你大吵一架，你还替人家说话。'},
+ {t:'听听就好，不掏钱',e:{iq:2,mood:2,money:200},r:'你拎着免费鸡蛋回家，路上笑了一路。'},
+ {t:'当场揭穿他们',e:{courage:3,fame:3,mood:4},r:'你拿着检测报告把他们问得哑口无言，社区还给你发了张奖状。'}
+]},
+{i:'e8',cond:S=>S.age>=72,s:'elder',t:'病房的窗',d:'窗外的树绿了又黄，你已经在这里住了两个月。',o:[
+ {t:'配合治疗，还想多活几年',e:{money:-150000,health:8,mood:4},r:'你每天数着点滴，也数着窗外的鸟。'},
+ {t:'回家，不想在病房里走',e:{health:-8,mood:10,eq:2},r:'你回了老屋，躺在床上能听见院子里的鸡叫。'},
+ {t:'签下不抢救同意书',e:{mood:6,courage:4,health:-4},r:'你把字签得很工整，然后让护士把窗帘拉开。'}
+]}
+,
+{i:'c13',s:'child',t:'压岁钱',d:'过年你收了三千块红包，母亲说：先帮你存着，将来上学用。',o:[
+ {t:'自己存起来，买想要很久的东西',e:{money:1500,mood:6},r:'你把钱藏在铁盒里，每个月数一遍，那种感觉很踏实。'},
+ {t:'全交给母亲',e:{money:300,eq:1,mood:-4},r:'母亲收下时摸了摸你的头，你却在心里记了很久。'},
+ {t:'请全家吃一顿',e:{money:-800,charm:2,eq:2,mood:8},r:'那顿饭吃到很晚，父亲难得喝了酒，说了很多话。'}
+]},
+{i:'c14',s:'child',t:'要不要转学',d:'父母托关系要把你送进城里的小学，代价是离开从小一起长大的朋友。',o:[
+ {t:'去，看看更大的世界',e:{iq:2,eq:1,mood:-6},fl:'转学',r:'新学校的操场很大，你在角落里站了整整一学期。'},
+ {t:'留下，跟朋友一起',e:{mood:5,eq:2,iq:-1},r:'你们一起长大，后来走上了完全不同的路。'},
+ {t:'两边跑，周末回家',e:{stamina:1,health:-3,eq:1,mood:2},r:'你在两所学校之间来回，像有两副面孔。'}
+]},
+{i:'t13',s:'teen',t:'体育老师找上门',d:'体育老师说你有天赋，走特长生能低分上大学，代价是每天四小时训练。',o:[
+ {t:'走体育这条路',e:{stamina:3,health:8,iq:-1,mood:3},fl:'体育',r:'你在跑道上吐过，也在领奖台上站过。'},
+ {t:'拒绝，保住文化课',e:{iq:2,mood:-2},r:'你选了更稳的路，多年后看电视里的比赛会走神。'},
+ {t:'半练半读',e:{stamina:1,health:2,mood:-2,eq:1},r:'两边都没做到最好，但两边都没丢。'}
+]},
+{i:'t14',s:'teen',t:'日结三百的暑期工',d:'网上招暑期工，日结三百，但要先交八百块押金。同学说他已经报名了。',o:[
+ {t:'交押金，先干了再说',e:{money:-800,mood:-8,eq:1},r:'你等了三天没等到上班通知，群解散了。'},
+ {t:'先查一查，打电话核实',e:{iq:2,eq:1},r:'你查到那是个惯骗，还劝住了两个同学。'},
+ {t:'拉着朋友一起去',e:{money:-800,eq:-2,mood:-6},r:'钱没了，朋友也怨你很久。'}
+]},
+{i:'y16',s:'youth',t:'第一次直播',d:'室友在直播间里唱歌，你也开了个号，第一晚只有三个人在看。',o:[
+ {t:'坚持播下去',e:{fame:6,charm:1,mood:3,health:-4},fl:'直播',r:'你播了两百多场，第三个月终于有人在评论区喊你名字。'},
+ {t:'关掉，太丢人了',e:{mood:-2,eq:-1},r:'你注销了账号，回到人群里，安心做个观众。'},
+ {t:'研究算法，做内容规划',e:{iq:2,fame:4,money:-2000},fl:'直播',r:'你开始卡点发视频，播放量一点点涨，像养了一株慢植物。'}
+]},
+{i:'y17',s:'youth',t:'老家的拆迁通知',d:'村里贴出公告，整片要拆了，补偿按人头和宅基地算，你也有份。',o:[
+ {t:'拿钱，去大城市付首付',e:{money:600000,mood:6},fl:'拆迁',r:'你第一次在银行看到那么长的数字，手都在抖。'},
+ {t:'要房子，不要现金',e:{money:200000,mood:4},fl:'拆迁',r:'你分到两套安置房，从此有了退路。'},
+ {t:'让父母留着养老',e:{money:100000,eq:3,mood:3},fl:'拆迁',r:'父母把钱存了定期，说什么也不肯动。'}
+]},
+{i:'y18',s:'youth',t:'健身房年卡',d:'健身房搞活动，年卡六折，教练拍着胸脯说三个月练出腹肌。',o:[
+ {t:'办卡，每天去',e:{stamina:3,health:12,money:-3000,mood:6},fl:'健身',r:'三个月后你真的有了线条，也第一次觉得自己能控制点什么。'},
+ {t:'办卡，去了三次',e:{money:-3000,mood:-3},r:'卡在钱包里躺了一年，成了最贵的一张塑料片。'},
+ {t:'不办，去操场跑',e:{stamina:1,health:5,mood:2},r:'你绕着操场跑，风吹过来的时候觉得挺好。'}
+]},
+{i:'a13',s:'adult',t:'每月十号',d:'房贷扣款短信准时到，占了你工资的一半。孩子下个月的补习费还没交。',cond:S=>S.flags.has('有房'),o:[
+ {t:'拼命加班，先把贷还上',e:{money:-200000,health:-10,mood:-6},fl:'房贷',r:'你还了五年，终于在某个早晨发现剩下的利息比本金还多。'},
+ {t:'提前还一部分，减轻月供',e:{money:-400000,mood:6},fl:'房贷',r:'你卖掉了老家的车，月供降到能喘气的程度。'},
+ {t:'把房子租出去，自己合租',e:{money:60000,eq:2,mood:-4},fl:'房贷',r:'你搬进了十平米的隔断间，用租金差还贷。'}
+]},
+{i:'a14',cond:S=>S.age<=41,s:'adult',t:'三份副业',d:'白天上班，晚上写稿、剪视频、跑外卖，你一天只睡五个小时。',o:[
+ {t:'全干，趁还干得动',e:{money:180000,health:-16,mood:-4},fl:'斜杠',r:'你的账户余额涨了，头发也少了，体检单上的箭头多了三个。'},
+ {t:'只留一份，别把命搭进去',e:{money:60000,health:-2,mood:4},r:'你砍掉两份，晚上终于能看会儿电视。'},
+ {t:'都停了，好好睡觉',e:{health:12,mood:8,money:-20000},r:'你把所有副业群都退了，第一晚睡了十个小时。'}
+]},
+{i:'a15',cond:S=>S.age>=37,s:'adult',t:'北漂第十年',d:'在北京的第十年，房租又涨了，母亲在电话里说：回来吧，家里有房有饭。',o:[
+ {t:'留下来再赌一次',e:{courage:2,money:-30000,mood:-4},fl:'北漂',r:'你又续了一年租，把行李箱塞回床底。'},
+ {t:'回省城，离家近一点',e:{money:20000,mood:5,health:2},fl:'返乡',r:'你在省会买了套小房子，周末能开车回家吃饭。'},
+ {t:'彻底回老家',e:{money:10000,mood:8,health:4,eq:1},fl:'返乡',r:'你回到县城，在同学的公司上班，工资少一半，睡得着觉。'}
+]},
+{i:'m11',s:'mid',t:'再干一次',d:'四十多岁，手里有点积蓄，老同事说有个项目，问你敢不敢再下场。',o:[
+ {t:'全投进去，再赌一把',e:{money:-500000,courage:3,mood:4,health:-8},fl:'创业',r:'你把半辈子的积蓄推上桌，心跳得像二十岁。'},
+ {t:'只投一小部分，试试水',e:{money:-100000,eq:2,iq:1},fl:'创业',r:'你给自己留了退路，也留了一点不甘心。'},
+ {t:'不碰了，守着现在',e:{mood:-2,health:2,money:20000},r:'你说：我这个年纪，输不起了。'}
+]},
+{i:'m12',s:'mid',t:'直播间里的土特产',d:'你试着在直播间卖家乡的腊肉和笋干，第一场只卖出七单。',o:[
+ {t:'坚持播，攒老客',e:{money:220000,fame:8,health:-6},fl:'直播',r:'半年后你有了一批固定老客，评论区叫你"叔"，你应得很顺。'},
+ {t:'关掉，不是这块料',e:{mood:-3,money:-5000},r:'你收拾好补光灯，把它塞进了柜子最上层。'},
+ {t:'转做供应链，找别人播',e:{money:320000,iq:2,eq:2},fl:'生意',r:'你不露面，只供货，账反而算得更清楚。'}
+]},
+{i:'e9',cond:S=>S.age<=70,s:'elder',t:'老年大学的报名表',d:'老年大学开了三个班：书法、声乐、智能手机。名额有限，只能选一个。',o:[
+ {t:'学书法，静心',e:{iq:1,mood:8,charm:1},r:'你写了两年，字还是歪的，但落笔时心是静的。'},
+ {t:'学声乐，找回年轻时的嗓子',e:{mood:8,charm:2,health:2},fl:'音乐',r:'你在结业演出上唱了一首老歌，台下有人抹眼泪。'},
+ {t:'学智能手机，别被时代落下',e:{iq:2,mood:4},r:'你学会了扫码、打车、视频通话，第一次给孙女发了表情包。'}
+]},
+{i:'e10',cond:S=>S.age<=72,s:'elder',t:'广场舞领队',d:'小区广场舞队缺个领队，阿姨们围着你说：你年轻，你来。',o:[
+ {t:'当领队，把队伍带起来',e:{charm:2,mood:8,health:4,fame:3},r:'你把队伍从十二人带到四十人，还去区里比了赛。'},
+ {t:'只跳不领',e:{health:5,mood:4},r:'你站在第三排，跟着节拍晃，什么也不用操心。'},
+ {t:'嫌吵，绕道走',e:{mood:-2},r:'你每天晚饭后绕着小区走三圈，离音响远远的。'}
+]},
+{i:'e11',cond:S=>S.age>=68,s:'elder',t:'立一份遗嘱',d:'律师说，趁脑子清楚把话说清楚，是给后人最后的体面。',o:[
+ {t:'去公证处，立正式遗嘱',e:{money:-5000,mood:5,eq:1},r:'你在文件上签名，笔画很稳，签完反而轻松了。'},
+ {t:'手写一封，压在抽屉里',e:{mood:6,eq:2},r:'你写了三页纸，写到最后一句时手有点抖。'},
+ {t:'不谈这个，不吉利',e:{mood:-4},r:'你把律师送出门，转身把这事忘在了脑后。'}
+]},
+{i:'e12',cond:S=>S.age>=75,s:'elder',t:'旧相册',d:'夜里睡不着，你从柜子最底下翻出那本旧相册。塑料膜已经发黄，照片上的人有些还年轻，有些已经不在了。',o:[
+ {t:'给二十岁的自己写一封信',e:{mood:10,eq:1},r:'你写到天亮，感谢那个什么都不懂却敢往前走的自己。信没有寄出去，你把它夹回了相册。'},
+ {t:'一张张扫进电脑，发给孩子们',e:{mood:6,eq:2,fame:2},r:'孩子们在群里刷了一整晚的"这是谁"。你一条条回，笑得停不下来。'},
+ {t:'合上相册，关灯睡觉',e:{mood:3,courage:2},r:'你把相册放回原处，觉得该看的都看过了，该放下的也放下了。'}
+]}
+,
+
+/* ==================================================================
+   属性专属事件：某一维够高，才会真的遇上这种事
+   ak = 关联属性（用于优先抽取）
+   ================================================================== */
+{i:'p1',s:'teen',ak:'charm',t:'课桌里的纸条',d:'早自习前，你从课本里抖出一张折成心形的纸条，落款是隔壁班那个总在走廊上多看你的女生。字很好看，你的心跳了一下。',cond:S=>S.attrs.charm>=10,o:[
+ {t:'下课去走廊尽头等她',chk:{k:'charm',n:15},e:{mood:9,charm:2,fame:2},fl:'恋爱',e2:{mood:-4,fame:-1},r:'她比纸条上写的还好看。你们绕着操场走了三圈，谁都没舍得先回教室。第二天起，早自习有人给你带豆浆。',r2:'她身边站着两个同学，笑着说"开玩笑的呀"。你也笑，回教室的路上耳朵一直发烫。'},
+ {t:'把纸条夹进词典，继续念书',e:{iq:2,mood:-3},r:'你把它夹在词典第五百一十二页。多年后翻到，纸已经发黄，字迹还是很好看。'},
+ {t:'拿给全班看，逗大家一笑',e:{fame:4,eq:-2,mood:-2},r:'教室里笑成一片。她在门口站了两秒，转身走了。你后来再没收到过纸条。'}
+]},
+{i:'p2',s:'teen',ak:'stamina',t:'没人报的八百米',d:'运动会报名表在班里传了一圈，八百米那栏还空着。体育委员把表推到你面前：就你了。',cond:S=>S.attrs.stamina>=10,o:[
+ {t:'报了，就跑到底',chk:{k:'stamina',n:15},e:{stamina:2,fame:5,mood:4,health:-3},e2:{health:-9,mood:-4},r:'最后一百米你和第一名只差半步。全班站起来喊你的名字，那一刻你觉得自己能跑赢所有事。',r2:'第二圈你岔了气，扶着栏杆走完最后两百米。没人笑你，可你记住了那种喘不上气的滋味。'},
+ {t:'推给同桌',e:{eq:-1,mood:-1},r:'同桌跑完在跑道边吐了，你递过去一瓶水，没敢看他的眼睛。'},
+ {t:'直接弃权',e:{mood:-3},r:'你坐在看台上看完了整场，风很大，你把手插在口袋里。'}
+]},
+{i:'p3',s:'teen',ak:'iq',t:'竞赛班的名单',d:'数学老师说，市里的竞赛班只收五个人，名单上有你的名字，但要每周多上六个小时课。',cond:S=>S.attrs.iq>=10,o:[
+ {t:'去，我想试试',chk:{k:'iq',n:15},e:{iq:3,fame:2,mood:-2},fl:'学霸',e2:{iq:1,mood:-5},r:'你在竞赛班待了两年，第一次知道原来题目可以难到让人兴奋。',r2:'第一节课你就听懵了，坐在最后一排抄了一整本笔记，回去一道题也没做出来。'},
+ {t:'不去，把时间留给别的事',e:{mood:2,courage:1},r:'你选了另一条路，后来偶尔会想，如果去了会怎样。'},
+ {t:'去，但只挂名不听课',e:{fame:1,eq:1,iq:-1},fl:'小聪明',r:'名单上有你，教室里没有你。老师点过两次名，就不再点了。'}
+]},
+{i:'p4',s:'teen',ak:'courage',t:'后巷里的三个人',d:'放学路上，你看见三个高年级的把一个瘦小的同学堵在后巷，书包被扔在地上。',cond:S=>S.attrs.courage>=10,o:[
+ {t:'走过去，站在那个同学前面',chk:{k:'courage',n:15},e:{courage:3,fame:4,health:-5},fl:'仗义',e2:{health:-9,mood:-3},r:'你被推了一把，撞在墙上，但那三个人走了。那个同学后来跟了你三年，喊你哥。',r2:'你冲过去就被按住了。那个同学哭着跑了，你在地上躺了一会儿才爬起来。'},
+ {t:'去叫老师',e:{eq:2,fame:1},r:'老师赶到时人已经散了，但那个孩子记住了你跑去办公室的背影。'},
+ {t:'绕开走',e:{mood:-5,courage:-1},r:'你走得很快，巷子很长。那天之后你再没走过那条路。'}
+]},
+{i:'p5',s:'youth',ak:'eq',t:'宿舍里的两派人',d:'大二，宿舍分成两派，为了一个保研名额吵到翻脸。两边都想让你站队，因为你说的话他们都听。',cond:S=>S.attrs.eq>=10,o:[
+ {t:'把两边约到食堂，把话摊开说',chk:{k:'eq',n:16},e:{eq:3,fame:3,mood:2},fl:'人脉',e2:{mood:-5,eq:1},r:'你在食堂坐了两小时，最后两边各退一步。毕业很多年，他们有事还是先问你。',r2:'话没说两句就吵起来了。你成了两边都防着的那个人。'},
+ {t:'谁给的好处多就帮谁',e:{money:30000,eq:-2,mood:-2},r:'你拿到了一点好处，也丢掉了一点别的东西。'},
+ {t:'谁都不帮，装病',e:{mood:-2,iq:1},r:'你在床上躺了一周，回来时风波已经过去，两派都不再找你。'}
+]},
+{i:'p6',s:'youth',ak:'luck',t:'便利店的那张票',d:'凌晨两点，你在便利店买水，店员说抽奖还差一个人，随手塞给你一张。',cond:S=>S.attrs.luck>=10,o:[
+ {t:'当场刮开',chk:{k:'luck',n:11},e:{money:80000,mood:10,fame:2},e2:{money:200,mood:3},r:'一等奖。你捏着那张纸在店门口站了五分钟，店员比你还激动。',r2:'"谢谢参与"四个字。你笑了笑，把纸折起来丢进垃圾桶。'},
+ {t:'带回去，留着以后刮',e:{mood:2},r:'那张票在你抽屉里放了八年，搬家时丢了。'},
+ {t:'送给门口的流浪汉',e:{mood:6,eq:1},fl:'公益',r:'他刮开看了看，笑着说了句谢谢，把票还给你当书签。'}
+]},
+{i:'p7',s:'youth',ak:'charm',t:'走廊上被拦住',d:'公司年会散场，你等电梯时，隔壁部门那个一直很显眼的姑娘走过来，说：加个微信吧。',cond:S=>S.attrs.charm>=10,o:[
+ {t:'加了，第二天就约她吃饭',chk:{k:'charm',n:17},e:{mood:10,fame:3,charm:1},fl:'恋爱',e2:{mood:-5},r:'饭吃到打烊，服务员来收了三次盘子。你们后来在一起了很多年。',r2:'她说最近忙，微信一直没通过。你在通讯录里对着那条申请看了半年。'},
+ {t:'加了，但一直没说话',e:{mood:1},r:'她的朋友圈你每条都看，点赞一个也没有。'},
+ {t:'婉拒，说不太合适',e:{mood:-2,eq:1},r:'你说不太合适。她愣了一下，笑着说好。'}
+]},
+{i:'p8',s:'adult',ak:'iq',t:'只有你看懂的合同',d:'一份合作方案摆在桌上，所有人都在看利润表，只有你注意到附件第七页那行小字，风险全在对方那边。',cond:S=>S.attrs.iq>=10,o:[
+ {t:'当场把那一页翻出来',chk:{k:'iq',n:17},e:{money:300000,fame:6,eq:1},fl:'管理层',e2:{fame:-2,mood:-3},r:'会议室安静了三秒。老板把笔放下，说这单你来跟。你从此进了核心。',r2:'你讲了半天，没人听懂，老板摆摆手说先这样。散会后你一个人把附件又读了一遍。'},
+ {t:'会后单独提醒老板',e:{money:80000,eq:2},r:'老板拍了拍你的肩，说：你这个人，我记住了。'},
+ {t:'不说，签了再说',e:{money:150000,mood:-6},r:'单子签成了，半年后爆雷。没人知道你看过那行字。'}
+]},
+{i:'p9',s:'adult',ak:'courage',t:'那封辞职信',d:'三十三岁，你在一个不上不下的位置上待了六年。有个朋友叫你一起干，成败各半，明天要给答复。',cond:S=>S.age<=35&&S.attrs.courage>=10,o:[
+ {t:'辞，明天就去',chk:{k:'courage',n:17},e:{money:-100000,courage:3,mood:8,fame:4},fl:'创业',e2:{money:-200000,mood:-8,health:-4},r:'你交辞职信那天，手没抖。三年后你有了自己的办公室，虽然只有六个人。',r2:'项目半年就散了，你赔了积蓄，重新投简历时把年龄那栏改了又改。'},
+ {t:'留，但开始做副业',e:{money:60000,mood:2,health:-3},fl:'斜杠',r:'你白天上班，晚上写方案，一年后副业收入超过了工资。'},
+ {t:'留，什么都不变',e:{mood:-4},r:'你把那封没发出去的辞职信存在草稿箱里，标题一直没改。'}
+]},
+{i:'p10',s:'adult',ak:'eq',t:'最难谈的一次',d:'合作方临时加价，会议室里气氛僵住。两边老板都不说话，所有人的目光都在你身上。',cond:S=>S.attrs.eq>=10,o:[
+ {t:'先不谈钱，聊他们真正怕的事',chk:{k:'eq',n:17},e:{money:500000,fame:8,eq:2},fl:'管理层',e2:{money:-200000,fame:-3},r:'你说了二十分钟，对方老板忽然笑了，说：行，按你说的来。这单成了你职业生涯的转折。',r2:'你说得太多，露了底。对方顺势又压了两个点，老板脸色很难看。'},
+ {t:'硬顶，一分不让',e:{money:100000,fame:2,health:-3},r:'僵了两小时，各退一步。合同签了，关系也凉了。'},
+ {t:'当场请示老板，把球踢回去',e:{eq:1,mood:-2},r:'老板接了话，你从主角变成了递水的人。'}
+]},
+{i:'p11',s:'adult',ak:'stamina',t:'体检报告上的箭头',d:'四十岁，体检单上多了三个向上的箭头。医生说：不算病，但再这样下去就是病了。',cond:S=>S.attrs.stamina>=10,o:[
+ {t:'从明天起，每天跑五公里',chk:{k:'stamina',n:17},e:{health:14,stamina:3,mood:6,fame:2},fl:'健身',e2:{health:5,mood:-3},r:'你跑了三年，体脂降了八个百分点。公司的年轻人都问你秘诀。',r2:'你跑了三周就停了，膝盖先受不了。但至少那三周你睡得很好。'},
+ {t:'办张健身卡，去了两次',e:{money:-6000,mood:1},r:'卡在钱包里躺到过期。'},
+ {t:'先不管，忙完这阵再说',e:{health:-8,money:80000},r:'你忙完了这一阵，还有下一阵。'}
+]},
+{i:'p12',s:'adult',ak:'luck',t:'最后一张票',d:'公司年会抽奖，一等奖是一辆车。主持人念号码时，你发现手里的票和台上那个数字只差一位。',cond:S=>S.attrs.luck>=10,o:[
+ {t:'举手，说我看错了',chk:{k:'luck',n:13},e:{money:150000,mood:8,fame:3},e2:{fame:-2,mood:-2},r:'主持人重新核对，居然真的念错了——中奖的是你。全场起立鼓掌，你自己都不敢信。',r2:'主持人核对后说没错，你坐下时听见后排有人笑了一声。'},
+ {t:'算了，不争',e:{mood:-2,eq:1},r:'你把票折好放回口袋，第二天照常上班。'},
+ {t:'把票给旁边的实习生',e:{mood:5,fame:2},fl:'公益',r:'实习生中了三等奖，请全组喝了奶茶，一直叫你姐/哥。'}
+]},
+{i:'p13',s:'youth',ak:'charm',t:'饭局上被推上去',d:'公司聚餐，领导点名让你代表部门敬一圈。桌上十几个人，杯子已经摆好，所有人都在看你。',cond:S=>S.attrs.charm>=10,o:[
+ {t:'一圈敬到底，一个都不落',chk:{k:'charm',n:16},e:{fame:6,eq:2,health:-4},fl:'人脉',e2:{fame:-2,mood:-3},r:'你从主位敬到门口，每句话都接得住。散场时三个部门的人加了你微信，第二天就有人找你办事。',r2:'第三杯你就上脸了，说话开始打结。领导笑着替你解了围，那一桌人记住了你的样子。'},
+ {t:'只敬本桌，其余点头示意',e:{mood:1,eq:1},r:'你把本桌照顾得妥帖，别桌也不觉得被怠慢。不热闹，但很稳。'},
+ {t:'直接说自己不喝酒',e:{fame:-3,courage:2,mood:1},r:'有人说"这年头还有不喝的"。你笑了笑。后来没人再叫你这种局。'}
+]},
+{i:'p14',s:'mid',ak:'charm',t:'同学会的座次',d:'毕业十五年同学会，组织者把你安排在靠门那桌。主桌有人在朝你招手。',cond:S=>S.attrs.charm>=12,o:[
+ {t:'过去把主桌的场子接过来',chk:{k:'charm',n:18},e:{fame:5,money:100000,eq:2},fl:'人脉',e2:{fame:-2,mood:-2},r:'你端着杯子走过去，三句话把满桌人逗笑。散场时两个做生意的老同学约你下周详谈。',r2:'你过去敬了两杯，没人接话。站了一会儿，自己回了靠门那桌。'},
+ {t:'就在这桌坐下，跟老朋友慢慢聊',e:{mood:5,eq:1},r:'这桌都是当年一起翻墙的人。聊到十一点，比主桌那顿值。'},
+ {t:'敬一圈就走',e:{mood:-1,eq:1},r:'你在门口跟每个人点头，十一分钟就出了酒店。'}
+]},
+{i:'p15',s:'mid',ak:'stamina',t:'连续第七个通宵',d:'项目上线前一周，团队每天干到凌晨。你四十岁，是组里年纪最大的那个。',cond:S=>S.age<=52&&S.attrs.stamina>=12,o:[
+ {t:'再扛七个通宵，把版本保住',chk:{k:'stamina',n:16},e:{fame:5,money:150000,health:-6},fl:'骨干',e2:{health:-12,mood:-4},r:'上线那天你在工位上睡着了，醒来时老板发了全员邮件，第一个名字是你。',r2:'第五天你在会议室眼前一黑。项目保住了，你在医院躺了一周。'},
+ {t:'白天全力，夜里准点回家',e:{money:60000,health:2,eq:1},r:'你把自己的部分做到最扎实。有人说你不够拼，也有人说你活得明白。'},
+ {t:'请假一周，让年轻人上',e:{health:4,mood:3,fame:-3},r:'你睡了整整两天。项目上线了，庆功宴的合影里没有你。'}
+]},
+{i:'p16',s:'elder',ak:'stamina',t:'六楼没有电梯',d:'六十岁，你住的楼没电梯。今天买的米二十斤，走到三楼就喘得厉害。',cond:S=>S.attrs.stamina>=12,o:[
+ {t:'每天上下楼两趟，练出来',chk:{k:'stamina',n:15},e:{health:10,stamina:2,mood:4},e2:{health:1,mood:-3},r:'半年后你能一口气上六楼，楼下老张问你吃了什么药。你说没吃药，就是每天爬。',r2:'第三周膝盖开始疼，医生让你别再爬了。米还是得买，只是换成了小袋。'},
+ {t:'以后都买小包装，叫儿子送上来',e:{mood:2,health:1},r:'儿子每周来一次。你说不用，他说顺手。'},
+ {t:'搬去跟孩子住',e:{mood:3,money:-30000},r:'新房子有电梯，也有你不习惯的规矩。'}
+]},
+{i:'p17',s:'child',ak:'iq',t:'图书馆的最后一排',d:'十岁，图书馆管理员说，一次借满二十本的孩子可以多借一个月。你数了数手里的借书卡。',cond:S=>S.attrs.iq>=10,o:[
+ {t:'一口气借满，全背回去',chk:{k:'iq',n:12},e:{iq:3,mood:5,fame:2},fl:'学霸',e2:{mood:-2,iq:1},r:'你抱着二十本书走回家，一路上摔了两次。那个暑假你把它们全看完了，开学作文被贴在了走廊上。',r2:'你借了二十本，只翻完了三本。剩下的放在床底下，到期那天罚了钱。'},
+ {t:'挑五本最想看的',e:{iq:1,mood:3},r:'五本书你读了两遍。不多，但每一本都记住了。'},
+ {t:'借一摞漫画回去',e:{mood:4,iq:-1},r:'那个暑假你笑得很开心。开学摸底考，你掉出了前十。'}
+]},
+{i:'p18',s:'adult',ak:'iq',t:'没人愿意接的老系统',d:'公司有套十年前的老系统，没人看得懂，出了故障都绕着走。这天它崩了，只有你还留着当年的文档。',cond:S=>S.attrs.iq>=12,o:[
+ {t:'接下来，重写一遍',chk:{k:'iq',n:18},e:{money:250000,fame:7,iq:2},fl:'管理层',e2:{money:30000,health:-4,fame:-2},r:'你花了三个月把它拆开重装。上线那天，全公司的流程都快了一倍。',r2:'你改到一半发现牵一发动全身，最后只能回滚。加班三十天，落了一身埋怨。'},
+ {t:'修修补补，先撑过这次',e:{money:80000,health:-2},r:'系统重新跑起来了。所有人都松了口气，没人提是谁修的。'},
+ {t:'推荐给外包团队',e:{eq:1,mood:-1},r:'外包报价八十万，做了一年。你在旁边看着，什么也没说。'}
+]},
+{i:'p19',s:'youth',ak:'courage',t:'夜里的派出所',d:'朋友喝酒跟人起了冲突，被带进派出所。凌晨一点，他打电话给你，只说了三个字：你过来。',cond:S=>S.attrs.courage>=12,o:[
+ {t:'直接过去，替他说话',chk:{k:'courage',n:15},e:{fame:4,eq:2,courage:2,money:-20000},fl:'仗义',e2:{money:-30000,mood:-4},r:'你在派出所坐到天亮，把事情说清楚了。他出来时眼睛红着，说这辈子记你一次。',r2:'你话说得太急，反倒把事情说复杂了。赔的钱比预想多一倍。'},
+ {t:'打电话找律师过去',e:{money:-8000,eq:2},r:'律师半小时就到了。你朋友后来说，还是你想得周到。'},
+ {t:'说太远了，去不了',e:{mood:-4,eq:-1},r:'第二天他出来了，没给你发消息。你们后来还是朋友，只是不再那么近了。'}
+]},
+{i:'p20',s:'mid',ak:'courage',t:'医生办公室里的两个选择',d:'四十五岁，体检查出问题。医生给了两个方案：一次大手术，成功率高但恢复慢；保守治疗，看运气。',cond:S=>S.attrs.courage>=12,o:[
+ {t:'选手术，一次解决',chk:{k:'courage',n:16},e:{health:12,stamina:2,money:-80000},e2:{health:-6,money:-60000,mood:-3},r:'手术很顺。三个月后你重新开始跑步，医生说恢复得比年轻人还好。',r2:'术后并发症拖了半年。你在病床上想明白了很多事，也放弃了很多事。'},
+ {t:'保守治疗，先观察',e:{health:2,money:-10000,mood:-2},r:'你每三个月复查一次，指标一直在边缘上晃。'},
+ {t:'先不治，忙完这阵',e:{health:-10,mood:2},r:'你把报告塞进抽屉，回去继续开会。'}
+]},
+{i:'p21',s:'child',ak:'eq',t:'转学第一天',d:'十一岁转学，你走进教室时全班都在看你。老师指了个靠窗的位置，同桌低着头没说话。',cond:S=>S.attrs.eq>=10,o:[
+ {t:'坐下先问他叫什么',chk:{k:'eq',n:12},e:{eq:2,mood:4,fame:2},e2:{mood:-3,eq:1},r:'他愣了一下，报了自己的名字，然后把课本往你这边挪了挪。那天下午你们一起回的家。',r2:'他没理你。你一个人坐了一学期靠窗的位置。'},
+ {t:'一句话不说，先看课本',e:{iq:1,mood:-1},r:'你成绩很快上去了，名字却一直没被人叫过。'},
+ {t:'主动介绍自己，讲个笑话',e:{fame:3,eq:1,mood:2},r:'全班笑了，你也笑了。下课有三个人围过来问你以前在哪上学。'}
+]},
+{i:'p22',s:'elder',ak:'eq',t:'子女的那通电话',d:'七十岁，儿子三个月没打电话了。今天他突然打来，寒暄了两句，说想借一笔钱。',cond:S=>S.attrs.eq>=12,o:[
+ {t:'先问清缘由，再决定给多少',chk:{k:'eq',n:16},e:{money:-50000,mood:6,eq:2},e2:{money:-80000,mood:-6},r:'你听他讲了四十分钟，问清了每一个细节，最后给了一半。他说爸你想得比我周全。',r2:'你没听完就发了火。钱还是给了，只是那通电话之后，他又很久没打来。'},
+ {t:'二话不说，全给',e:{money:-60000,mood:3},r:'你当天就转了钱过去。他发来一条很长的语音，你听了两遍。'},
+ {t:'直接拒绝，让他自己想办法',e:{mood:-5},r:'你说你都这个年纪了。挂了电话，你在沙发上坐了很久。'}
+]},
+{i:'p23',s:'adult',ak:'luck',t:'末班车',d:'末班车已经关门，司机看见你跑过来，手停在开关上。',cond:S=>S.attrs.luck>=12,o:[
+ {t:'跑过去敲车门',chk:{k:'luck',n:11},e:{money:20000,mood:4},e2:{mood:-3,health:-2},r:'门开了。上车后你才发现座位底下有一个没人认领的公文包，交给司机后失主第二天送来两千块谢礼。',r2:'车开走了。你在站台等到十二点，走回去的路上淋了雨。'},
+ {t:'等下一班，或者走回去',e:{health:2,mood:-2},r:'你走了四十分钟。路灯很亮，街上没什么人。'},
+ {t:'打车',e:{money:-3000,mood:1},r:'司机一路没说话，你看着窗外的城市往后退。'}
+]},
+{i:'p24',s:'mid',ak:'luck',t:'跟着你的那只狗',d:'下班路上，一只脏兮兮的土狗跟了你三条街，到你楼下就坐下了，抬头看着你。',cond:S=>S.attrs.luck>=12,o:[
+ {t:'带回家',chk:{k:'luck',n:10},e:{mood:10,health:3,money:-5000},e2:{money:-8000,mood:-3},r:'它在你家住了十一年。你后来常说，那三条街是它替你选的。',r2:'它拆了沙发，咬坏了拖鞋，第三周跑掉了。你在小区贴了半个月的寻狗启事。'},
+ {t:'买根火腿肠，放在地上就走',e:{mood:3,money:-200},r:'它吃完了，还在原地坐了一会儿。你上楼时回头看了一眼。'},
+ {t:'加快脚步',e:{mood:-2},r:'你快步进了楼门。以后每次经过那个路口，你都会下意识看一眼。'}
+]},
+{i:'m1',s:'money',t:'三十九岁，账上那笔钱',d:'这些年攒下的钱加上理财，账上终于有了一笔像样的数目。中介、4S店、旅行社的电话都打过来了。',cond:S=>S.age<45,o:[
+ {t:'付掉首付，买一套自己的房',e:{money:-260000,mood:9,fame:4},fl:'有房',r:'钥匙拿到手那天，你在空房子里站了很久。墙是白的，地是灰的，你第一次觉得这城市有一块属于自己的地方。'},
+ {t:'换一辆好点的车',e:{money:-150000,fame:6,mood:5},r:'车开回小区时，保安主动帮你抬了杆。你摸着方向盘，忽然觉得这些年的加班有了个形状。'},
+ {t:'带全家出去玩一个月',e:{money:-70000,mood:11,health:4,eq:2},r:'你带父母去了他们念叨半辈子的地方。母亲在景区门口拍了三十多张照片，每一张都要发朋友圈。'},
+ {t:'一分不动，继续攒着',e:{mood:-3,iq:1},r:'你把钱又转进了定期。数字变大了，日子没什么变化。'}
+]},
+{i:'m2',s:'money',t:'四十九岁，父亲住院了',d:'父亲住院，手术费要二十万。医保报一半，剩下这一半，兄弟姐妹几个还没商量出结果。',cond:S=>S.age>=45&&S.age<55,o:[
+ {t:'我全出，不用他们分摊',e:{money:-200000,mood:7,eq:3,fame:2},fl:'孝子',r:'你在缴费窗口签字时手很稳。兄弟姐妹后来提起这件事，都说你这个人靠得住。'},
+ {t:'按份分，一家一半',e:{money:-100000,mood:1},r:'钱分清楚了，话也说得客气。手术很顺，出院那天一家人吃了顿饭，谁也没提钱的事。'},
+ {t:'让条件好的那个多出点',e:{money:-40000,mood:-4,eq:-2},r:'电话里争了半小时。钱是省下来了，年三十那顿饭，桌上少了一个人。'}
+]},
+{i:'m3',s:'money',t:'五十九岁，退休前最后一笔',d:'五十九岁，账上的钱够养老了。有人劝你买套海边的小房子，有人说趁腿脚还利索，出去走走。',cond:S=>S.age>=55&&S.age<62,o:[
+ {t:'买套小房子，冬天去住',e:{money:-450000,health:4,mood:9},fl:'有房',r:'南方的冬天有太阳。你在阳台上种了几盆花，邻居都是从各地搬来的同龄人。'},
+ {t:'出去玩一年，把没去的地方走一遍',e:{money:-180000,mood:13,health:5,fame:3},r:'你去了很多地方，拍了很多照片。回来后孙子问你最远到过哪，你说了一个他在地图上找了半天的名字。'},
+ {t:'留给孩子，自己省着花',e:{money:-300000,mood:2,eq:2},fl:'顾家',r:'你把钱转过去时只说了一句：别乱花。孩子回了个"好"，后面跟了三个感叹号。'},
+ {t:'一分不动，继续攒着',e:{mood:-4,health:-2},r:'账户里的数字又大了一点。你算过，这些钱够花到九十岁，如果不出意外的话。'}
+]},
+{i:'y19',s:'youth',t:'第一次心动',d:'某个夏天，你发现自己总是不自觉地看向同一个人。她抬头的时候你赶紧低头，假装在看手机。',cond:S=>!S.flags.has('恋爱')&&!S.flags.has('结婚'),o:[
+ {t:'找个借口，主动搭话',chk:{k:'charm',n:14},e:{mood:11,charm:1},fl:'恋爱',e2:{mood:-4,eq:1},r:'你借了一本书，还书的时候多聊了十分钟。后来你们几乎每天都说话，再后来，就不需要借口了。',r2:'话说到一半就接不下去了。她客气地笑了笑，你也笑了笑，各自走开。'},
+ {t:'先做朋友，慢慢来',e:{eq:2,mood:3},r:'你们一起吃了很多次饭，看了很多场电影。有一年冬天，她说：其实我早就等你说那句话。',fl:'恋爱'},
+ {t:'什么也不说，放在心里',e:{mood:-3,iq:1},r:'你把它当成一件只属于自己的事。很多年后你还记得那个夏天的光，只是不记得为什么没说。'}
+]},
+{i:'y20',s:'youth',t:'第一次见家长',d:'谈了一年，她说该带你去见见她父母。饭桌上，她父亲把话绕了两圈，最后落到房子和彩礼上。',cond:S=>S.flags.has('恋爱')&&!S.flags.has('结婚'),o:[
+ {t:'把家底摊开，认真谈',chk:{k:'eq',n:15},e:{money:-150000,mood:7,eq:2},fl:'订婚',e2:{money:-80000,mood:-6},r:'你说了自己的收入、计划和打算。她父亲沉默了一会儿，端起杯子说：那就按你们的意思办。',r2:'你话说得太满，她父亲笑着没接。回去的路上，她一句话都没说。'},
+ {t:'说再攒两年，先不定',e:{mood:-4,money:20000},r:'她父母没说什么，她说了。那顿饭之后，你们之间多了一层说不清的东西。'},
+ {t:'摊牌：这些我给不了',e:{mood:-9,courage:2},r:'你说得很坦白，她哭了。半年后她结婚了，新郎你没见过。'}
+]},
+{i:'a17',s:'adult',t:'孩子的事',d:'验孕棒上两道杠。她坐在床边看你，等你先开口。',cond:S=>S.flags.has('结婚')&&!S.flags.has('生子'),o:[
+ {t:'要，一起把他养大',e:{money:-50000,mood:10,eq:2},fl:'生子',r:'孩子出生那天，你在产房外面站了六个小时。护士抱出来的时候，你手抖得不敢接。'},
+ {t:'再等两年，先把日子过稳',e:{mood:-3,money:30000},r:'你们把这件事往后放了放。后来日子确实稳了，只是那道杠再没出现过。'},
+ {t:'不要，这不是现在该做的事',e:{mood:-7,eq:1},r:'手术那天你请了假，在走廊里坐了一下午。她出来时没看你。'}
+]},
+{i:'a17b',s:'mid',t:'孩子的事',d:'验孕棒上两道杠。她坐在床边看你，等你先开口。',cond:S=>S.flags.has('结婚')&&!S.flags.has('生子'),o:[
+ {t:'要，一起把他养大',e:{money:-50000,mood:10,eq:2},fl:'生子',r:'孩子出生那天，你在产房外面站了六个小时。护士抱出来的时候，你手抖得不敢接。'},
+ {t:'再等两年，先把日子过稳',e:{mood:-3,money:30000},r:'你们把这件事往后放了放。后来日子确实稳了，只是那道杠再没出现过。'},
+ {t:'不要，这不是现在该做的事',e:{mood:-7,eq:1},r:'手术那天你请了假，在走廊里坐了一下午。她出来时没看你。'}
+]},
+{i:'e13',s:'elder',t:'孩子要成家了',d:'孩子打电话来说要结婚，对方家里条件不错，酒席想在城里办。话说得很客气，最后问你：爸/妈，你看呢。',cond:S=>S.flags.has('生子'),o:[
+ {t:'钱我出，办得体面些',e:{money:-200000,mood:9,fame:3},r:'婚礼那天你坐在主桌，看着台上那对年轻人，忽然想起自己当年也是这么站着。'},
+ {t:'按规矩出人情，其余他们自己来',e:{money:-30000,mood:3,eq:2},r:'你把红包递过去，说了句日子是你们自己过的。孩子点点头，眼睛有点红。'},
+ {t:'一分不出，让他们自己扛',e:{mood:-5,eq:-1},r:'你说我当年什么都没有。电话那头安静了几秒，说知道了。'}
+]},
+{i:'a18',s:'adult',t:'奖池八千万',d:'下班路上经过彩票站，玻璃上贴着红纸：本期奖池累计八千三百万。里面坐着几个和你差不多年纪的人。',o:[
+ {t:'机选一注，试试手气',chk:{k:'luck',n:15},e:{money:2000000,luck:2,mood:14,fame:3},fl:'赌',e2:{money:-2,mood:-1},r:'你在开奖第二天才想起来对号。六个数全中，你坐在马桶上，手抖得点不着烟。',r2:'一个号都没中。你把票夹进钱包，说下次再说。'},
+ {t:'买一百块的，凑个热闹',chk:{k:'luck',n:11},e:{money:20000,mood:5},fl:'赌',e2:{money:-100,mood:-1},r:'小奖两万。你没声张，默默存进了另一张卡。',r2:'一百块换了五块。你把票撕了，从此不再路过那家店。'},
+ {t:'算了，走自己的路',e:{iq:1,mood:1},r:'你从门口走过去，心里想的是明天那份方案。'}
+]},
+{i:'m13',s:'mid',t:'商场门口的抽奖箱',d:'商场做活动，凭小票可以抽一次奖。前面的人抽到的都是纸巾，穿红马甲的小姑娘把箱子推到你面前。',o:[
+ {t:'伸手抽一张',chk:{k:'luck',n:10},e:{money:30000,mood:8,luck:1},e2:{money:500,mood:-1},r:'一等奖：一台手机。工作人员举着喇叭喊了三遍你的号，你老婆在旁边笑到直不起腰。',r2:'四等奖：五十块购物卡。你拿着它买了袋米。'},
+ {t:'让家里人抽',chk:{k:'luck',n:8},e:{money:20000,mood:6,eq:1},e2:{mood:2,eq:1},r:'她抽中了一台空气炸锅，回家路上一直在说自己的手气。',r2:'她抽到一包纸巾，笑着说也算不亏。'},
+ {t:'不抽，直接走',e:{mood:1},r:'你把小票塞进包里。后面的人在欢呼，跟你没关系。'}
+]}
+];
+
+/* ==================================================================
+   突发事件池（跨阶段，任何年龄都可能撞上）
+   ================================================================== */
+const WILDCARDS = [
+{i:'w1',s:'wild',t:'两个硬币',d:'便利店找零，老板把两个硬币推回来：要彩票吗？开奖就在今晚。',o:[
+ {t:'买一张试试手气',chk:{k:'luck',n:10},e:{money:80000,mood:8,luck:1},e2:{money:-2,mood:-2},r:'你刮开涂层，数字一个个对上——八万。你站在店门口愣了很久。',r2:'"谢谢参与"。你把票揉成一团，扔进了门口的垃圾桶。'},
+ {t:'买一整本，赌个大的',chk:{k:'luck',n:8},e:{money:-500,mood:-4,luck:1},e2:{money:-500,mood:-6},r:'一整本刮完，只回了六十块。老板说：这才是常态。',r2:'一整本刮完，一张没中。你把它撕了，手有点抖。'},
+ {t:'不买，钱揣兜里',e:{mood:1},r:'你把硬币塞进口袋，转身走进夜色里。'}
+]},
+{i:'w2',s:'wild',t:'地上的钱包',d:'人行道上躺着一个钱包，里面有身份证和厚厚一沓钱。四周没人。',o:[
+ {t:'交给警察',e:{eq:2,mood:4,fame:2},r:'失主后来找到你，非要塞给你两百块，你没要。'},
+ {t:'拿走现金，钱包扔掉',e:{money:6000,mood:-8,courage:1},r:'钱是热的，你花了一个月才花完，也记了一个月。'},
+ {t:'原地等失主',e:{eq:3,mood:6,health:-3},r:'你在风里站了一个半小时，等来一个满头大汗的中年人。'}
+]},
+{i:'w3',s:'wild',t:'半夜的绞痛',d:'凌晨三点，你被一阵绞痛惊醒，冷汗湿透了衣服，连翻身都疼。',o:[
+ {t:'立刻叫救护车',e:{money:-8000,health:8,mood:-2},r:'医生说再晚两小时就麻烦了。你在急诊室躺到天亮。'},
+ {t:'忍到天亮再说',e:{health:-12,money:-2000},r:'你咬着牙熬到早上，检查结果是急性炎症。'},
+ {t:'吃点药硬扛过去',e:{health:-6,money:-200},r:'你自己扛过去了，也在身体里埋了一颗钉子。'}
+]},
+{i:'w4',s:'wild',t:'久违的电话',d:'十年没联系的老同学突然打来，寒暄三句之后，说有个稳赚不赔的生意。',o:[
+ {t:'投钱进去',e:{money:-150000,mood:-10},r:'三个月后他的电话成了空号，你才想起问自己：凭什么轮到我。'},
+ {t:'只听不投，还查了查',e:{iq:2,eq:2},r:'你搜到三条立案信息，礼貌地把电话挂了。'},
+ {t:'直接挂断',e:{mood:-2,courage:1},r:'你拉黑了他，心里还是空了一下。'}
+]},
+{i:'w5',s:'wild',t:'被拍下的三秒钟',d:'路人随手拍的一段视频里出现了你，一夜之间播放量破了五百万。',o:[
+ {t:'开号，接住这波流量',e:{fame:12,money:60000,mood:4},fl:'网红',r:'你从路人变成"那个视频里的人"，广告报价一路涨。'},
+ {t:'躲起来，不露脸',e:{fame:4,mood:-2},r:'你换了发型，删了社交账号，热度一周就过去了。'},
+ {t:'联系拍摄者，要求删掉',e:{mood:-4,eq:1},r:'对方删了，也把"当事人回应"的截图发了出去。'}
+]},
+{i:'w6',s:'wild',t:'有人落水',d:'河边围了一圈人，水里有个孩子在挣扎，喊声越来越弱。',o:[
+ {t:'跳下去',e:{courage:3,health:-12,fame:8,mood:10},r:'你把孩子推上岸，自己在水里呛了好几口。后来他家人跪在你面前。'},
+ {t:'找绳子、喊人一起拉',e:{eq:3,fame:4},r:'三个人一起把孩子拉了上来，你连衣服都没湿。'},
+ {t:'打110，等救援',e:{eq:1,mood:-4},r:'救援来得很快，但你还是听见了那句"再早一点就好了"。'}
+]},
+{i:'w7',s:'wild',t:'十字路口',d:'一辆闯红灯的电动车朝你冲过来，速度很快，你只来得及看见骑车人的脸。',o:[
+ {t:'侧身躲开',e:{stamina:1,health:-3,mood:-2},r:'你摔在路沿上，膝盖擦破了皮，人没事。'},
+ {t:'被撞倒，住院半个月',e:{health:-16,money:30000,mood:-6},r:'对方赔了钱，你在病床上想了很多事。'},
+ {t:'一把推开旁边的孩子',e:{health:-12,fame:8,courage:2,mood:6},r:'孩子没事，你的手臂骨裂，孩子的母亲一直守到出院。'}
+]},
+{i:'w8',s:'wild',t:'电梯里的陌生人',d:'电梯里一位老人突然捂住胸口，扶着墙慢慢往下滑。',o:[
+ {t:'扶住他，送医院',e:{eq:2,mood:8,health:-2},r:'你在急诊陪了两个小时。他是某家公司的创始人，后来给了你一张名片。'},
+ {t:'按停电梯，喊人帮忙',e:{eq:3,fame:2},r:'一群人把老人抬了出去，你打了120。'},
+ {t:'按了楼层，快步走开',e:{mood:-6},r:'电梯门关上的时候，你还听见里面的喘息声。'}
+]},
+{i:'w9',s:'wild',t:'老家那套房',d:'县城房价突然涨了，中介打来电话，问你要不要卖。',o:[
+ {t:'卖掉，换成现金',e:{money:400000,mood:2},r:'你签完合同，才发现自己连钥匙都还没摸过几次。'},
+ {t:'留着，是个念想',e:{mood:5,eq:1},r:'你每年回去住两天，扫扫灰，睡一觉就走。'},
+ {t:'抵押出去做投资',e:{money:200000,luck:-2,mood:-4},fl:'投资',r:'你把房子押上，赌一个更大的未来。'}
+]},
+{i:'w10',s:'wild',t:'年会抽奖',d:'公司年会上，抽奖箱传到最后一排，只剩最后一张券在你手里。台上摆着最新款的手机。',o:[
+ {t:'自己抽',chk:{k:'luck',n:9},e:{money:20000,mood:9,luck:1},e2:{money:200,mood:1},r:'主持人念出号码，你举起手里的券，全场都在鼓掌。那台手机你用了四年。',r2:'你抽到一张超市卡，两百块。同事说也不错，你笑着点头。'},
+ {t:'让给旁边的新同事',chk:{k:'luck',n:8},e:{eq:2,charm:2,mood:4},e2:{eq:1,mood:-1},r:'他一抽就中了手机，抱着盒子蹦起来，从此逢人就说你是他贵人。',r2:'他抽到一张超市卡，还是谢谢你。'},
+ {t:'弃权，提前回家',e:{mood:4,health:2},r:'你走出酒店，街上很安静，你觉得比中奖舒服。'}
+]},
+{i:'w11',s:'wild',t:'凌晨的一碗面',d:'加班到凌晨，街角那家面馆还亮着灯，老板认得你，问：还是老样子？',o:[
+ {t:'吃一碗，跟老板聊会',e:{mood:10,money:-20},r:'你们聊到一点半，他说他年轻时也这样熬过。'},
+ {t:'打包回家吃',e:{mood:4,money:-20},r:'你在阳台上吃完，看见整座城市只剩零星几盏灯。'},
+ {t:'算了，回去睡',e:{health:3,mood:-3},r:'你躺下就睡着了，梦里还在改方案。'}
+]}
+];
+
+/* ==================================================================
+   结局库（45 种）
+   ================================================================== */
+const ENDINGS = [
+/* ----- 死亡 ----- */
+{id:'e_early',n:'出师未捷',rk:'普通',cond:S=>S.dead && S.age<70,
+ text:'命盘在最亮的时候断了线。你没能看到自己后来会变成什么样子，只留下一屋子还没来得及做的事。',
+ life:'享年 {age} 岁 · 身体先于命运离场'},
+
+
+/* ----- 传说 ----- */
+{id:'e_god',n:'大运之子',rk:'传说',cond:S=>S.fame>=55&&S.money>=8e6&&S.mood>=60,
+ text:'你这辈子踩过的每一个坑，事后看都是台阶。时代的风恰好从你背后吹来，而你也确实张开了帆。有人说你运气好，只有你知道，运气只肯落在还站着的人身上。',
+ life:'享年 {age} 岁 · 名利双全，命书上写不下的那种人'},
+{id:'e_tycoon',n:'资本巨鳄',rk:'传说',cond:S=>S.money>=1.5e7,
+ text:'你的名字出现在财经杂志的封面上，也出现在无数人的合同里。你早已不在乎钱，但还是每天七点起床看报表——那已经成了你唯一的安全感。',
+ life:'享年 {age} 岁 · 身家 {money}'},
+{id:'e_nobel',n:'人类群星闪耀时',rk:'传说',cond:S=>S.attrs.iq>=14&&S.fame>=35&&(S.flags.has('学术')||S.flags.has('科研')),
+ text:'你在实验室里度过了最好的二十年，写下过没人看得懂的公式，也被同行骂过疯子。很多年后，课本上出现了一行以你命名的话。',
+ life:'享年 {age} 岁 · 你把一生换成了一行公式'},
+{id:'e_star',n:'时代顶流',rk:'传说',cond:S=>S.attrs.charm>=24&&S.fame>=63,
+ text:'你的脸被印在广告牌上，被千万人认出来过。灯光熄灭后，你也曾在深夜的酒店里问自己：他们喜欢的到底是谁。',
+ life:'享年 {age} 岁 · 被时代记住，也被时代遗忘'},
+
+/* ----- 史诗 ----- */
+{id:'e_master',n:'一代宗师',rk:'史诗',cond:S=>S.attrs.stamina>=18&&S.fame>=52,
+ text:'你把身体练成了一件武器，也练成了一种信仰。后来的人提起这个行当，绕不开你的名字。',
+ life:'享年 {age} 岁 · 拳脚与名声一样硬'},
+{id:'e_hidden',n:'隐形巨富',rk:'史诗',cond:S=>S.money>=6e6&&S.fame<25,
+ text:'你从不接受采访，穿着旧夹克，开着十年的老车。只有银行的数字知道你做过什么。你把富有活成了一种隐私。',
+ life:'享年 {age} 岁 · 身家 {money}，无人知晓'},
+{id:'e_office',n:'庙堂之高',rk:'史诗',cond:S=>S.flags.has('考公')&&S.attrs.eq>=12&&S.fame>=32,
+ text:'你在体制里走了很远，签过的文件影响了很多人。你学会了在会议上不说话，也学会了在关键的时候说那一句。',
+ life:'享年 {age} 岁 · 一张办公桌，半生沉浮'},
+{id:'e_founder',n:'点石成金',rk:'史诗',cond:S=>S.flags.has('创业')&&S.money>=6e6,
+ text:'你从城中村的一间办公室开始，把钱、把人、把命都押上去过。如今公司有几千人，你在年会上还是会讲那个十平米的故事。',
+ life:'享年 {age} 岁 · 一家公司，几千人的饭碗'},
+{id:'e_lit',n:'文坛巨匠',rk:'史诗',cond:S=>S.flags.has('写作')&&S.attrs.iq>=14&&S.fame>=40,
+ text:'你写了很多字，关于故乡、关于那个没等到的人、关于你自己。有人在深夜读你的书，读到一半停下来发呆——那就是你最想要的回响。',
+ life:'享年 {age} 岁 · 字比人活得久'},
+{id:'e_teacher',n:'桃李满天下',rk:'史诗',cond:S=>S.flags.has('教师')&&S.attrs.eq>=15&&S.fame>=28&&S.mood>=70,
+ text:'你教了三十年书，学生里有医生、有老板、也有回来看你的人。教师节的短信每年都会响一整天，那是你人生最长的回音。',
+ life:'享年 {age} 岁 · 一屋子学生，半个江湖'},
+{id:'e_esport',n:'江湖传说',rk:'史诗',cond:S=>S.fame>=64&&(S.flags.has('网红')||S.flags.has('游戏')),
+ text:'你在一群人的注视下赢过，也在更多人的注视下输过。后来你不打了，但那个 ID 一直被新人提起。',
+ life:'享年 {age} 岁 · 一个 ID，一代人的青春'},
+
+/* ===== 新增：史诗 ===== */
+{id:'e_nouveau',n:'暴发户',rk:'史诗',cond:S=>S.money>=5e6&&S.attrs.iq<12,
+ text:'你的钱来得比见识快，比修养更快。你在酒桌上大声说话，在亲戚面前甩出红包，也在深夜里担心这一切哪天会没。',
+ life:'享年 {age} 岁 · 钱多，话也多'},
+{id:'e_streamer',n:'顶流主播',rk:'史诗',cond:S=>S.flags.has('直播')&&S.fame>=50,
+ text:'你在镜头前说了十几年的话，卖过腊肉、带过货、也陪人熬过夜。粉丝叫你"老师"，你其实只是个把日子讲得好看的人。',
+ life:'享年 {age} 岁 · 一个直播间，一群熟人'},
+
+/* ----- 稀有 ----- */
+{id:'e_rich',n:'小城首富',rk:'稀有',cond:S=>S.money>=5e6,
+ text:'在本地，你的名字几乎等于"有钱"。你修了桥、捐了楼，逢年过节有人排队来拜年。你知道这算不上什么传奇，但在这座小城，够了。',
+ life:'享年 {age} 岁 · 本地人口中的"那位老板"'},
+{id:'e_warm',n:'稳稳的幸福',rk:'稀有',cond:S=>S.money>=2.5e6&&S.flags.has('结婚')&&S.flags.has('生子')&&S.mood>=70,
+ text:'你没有成为别人眼里的成功者，但你有房、有饭、有人等你回家。这辈子最了不起的成就，是把日子过得不慌。',
+ life:'享年 {age} 岁 · 有灯，有饭，有人等'},
+{id:'e_wild',n:'自由的野马',rk:'稀有',cond:S=>(S.flags.has('旅行')||S.flags.has('自由'))&&S.mood>=88&&S.fame<40&&S.money>=8e5,
+ text:'你没攒下多少钱，但你去过很多地方。相册里有雪山、有海、有一张在陌生城市的天台上拍的自拍，笑得眼睛都没有了。',
+ life:'享年 {age} 岁 · 一张地图，一箱行李'},
+{id:'e_artist',n:'笔下有光',rk:'稀有',cond:S=>(S.flags.has('艺术')||S.flags.has('音乐'))&&S.fame>=36&&S.money>=1.5e6,
+ text:'你没能大红大紫，但你的画和歌被一些人认真收藏过。有人在你的作品前站了很久，那一刻你觉得这辈子值了。',
+ life:'享年 {age} 岁 · 作品比人先老去'},
+{id:'e_coder',n:'键盘上的江湖',rk:'稀有',cond:S=>S.flags.has('代码')&&S.attrs.iq>=10,
+ text:'你写了半辈子代码，重构过别人的烂摊子，也留下过自己的烂摊子。有人还在用你十年前写的东西，这比任何奖状都实在。',
+ life:'享年 {age} 岁 · 一行没删掉的注释'},
+{id:'e_civil',n:'铁饭碗',rk:'稀有',cond:S=>S.flags.has('考公'),
+ text:'一份稳定的工作，一间不大的办公室，三十年后你退休了。没什么惊天动地，但每个月的工资从没迟到。',
+ life:'享年 {age} 岁 · 一杯茶，三十个春秋'},
+{id:'e_craft',n:'大国工匠',rk:'稀有',cond:S=>S.flags.has('手艺')&&S.attrs.stamina>=10,
+ text:'你的手上有老茧，也有别人学不来的准头。你带过几个徒弟，其中一个是真正学进去的。手艺传下去了，你就不算走。',
+ life:'享年 {age} 岁 · 一双手，一门手艺'},
+{id:'e_soldier',n:'沙场归来',rk:'稀有',cond:S=>S.flags.has('当兵')&&S.attrs.courage>=10,
+ text:'你穿过军装，站过最冷的岗，也送走过战友。回到地方后你话不多，腰杆却一直是直的。',
+ life:'享年 {age} 岁 · 一身旧伤，一句"到"'},
+{id:'e_shop',n:'烟火人间',rk:'稀有',cond:S=>S.flags.has('开店')&&S.money>=1.2e6&&S.mood>=65,
+ text:'你的小店开了很多年，熟客进门不用点单。街坊说这条街少了谁都可以，少了你这店不行。',
+ life:'享年 {age} 岁 · 一盏灯，一锅热气'},
+{id:'e_home',n:'归园田居',rk:'稀有',cond:S=>(S.flags.has('返乡')||S.flags.has('归乡'))&&S.money<6e5&&S.mood>=70,
+ text:'你回到了出生的地方，种菜、养鸡、看天。城里的事像上辈子的梦，你现在只关心明天下不下雨。',
+ life:'享年 {age} 岁 · 三分地，一院风'},
+{id:'e_single',n:'单身贵族',rk:'稀有',cond:S=>!S.flags.has('结婚')&&!S.flags.has('恋爱')&&S.money>=3e6&&S.mood>=76,
+ text:'你没结婚，也没觉得遗憾。房子是自己的，钱是自己的，时间是自己的。有人说你孤独，你说那叫清静。',
+ life:'享年 {age} 岁 · 一个人，也过得很好'},
+{id:'e_phd',n:'科研民工',rk:'稀有',cond:S=>S.flags.has('学术')||S.flags.has('科研'),
+ text:'你发过几篇不错的论文，带过几个学生，评上了副高。年轻时以为能改变世界，后来发现能推动一个小领域，就已经很不容易。',
+ life:'享年 {age} 岁 · 一篇论文，十年光阴'},
+
+{id:'e_demolition',n:'拆迁户',rk:'稀有',cond:S=>S.flags.has('拆迁')&&S.money>=3.5e6&&S.mood>=55,
+ text:'一纸公告改了你家三代人的命。你并没有比别人更聪明，只是那块地恰好被划进了红线。有人羡慕你，你也确实过上了不用算账的日子。',
+ life:'享年 {age} 岁 · 命好，也是一种本事'},
+{id:'e_slash',n:'斜杠青年',rk:'稀有',cond:S=>S.flags.has('斜杠')&&S.money>=2.5e6,
+ text:'你的名片上印不下你的身份：上班的、写字的、拍片的、跑单的。你什么都干，什么都干得还行，也什么都没干到极致。',
+ life:'享年 {age} 岁 · 身份太多，名片太小'},
+{id:'e_coach',n:'健身教练',rk:'稀有',cond:S=>S.flags.has('健身')&&S.attrs.stamina>=13,
+ text:'你把身体练成了招牌。学生里有失恋的、有中年发福的、有想重新开始的。你教他们举铁，也顺便教他们别放弃自己。',
+ life:'享年 {age} 岁 · 一身腱子肉，一屋子学员'},
+{id:'e_late',n:'大器晚成',rk:'稀有',cond:S=>S.age>=75&&S.money>=3.5e6&&S.fame>=22,
+ text:'你的前半生平平无奇，四十岁还在被人看不起。可你一直没停，等到别人都退场了，你还在场上，于是场子就成了你的。',
+ life:'享年 {age} 岁 · 慢，但没停'},
+
+/* ----- 普通 ----- */
+{id:'e_mortgage',n:'房奴',rk:'普通',cond:S=>S.flags.has('房贷')&&S.mood<58,
+ text:'你这辈子最骄傲的东西是一套七十年的产权，最怕的东西是每月十号。你把最好的三十年押在一面墙上，墙没说话，你也习惯了。',
+ life:'享年 {age} 岁 · 一套房，三十年'},
+{id:'e_drift',n:'北漂归人',rk:'普通',cond:S=>S.flags.has('北漂')&&S.money<8e5&&S.mood<65,
+ text:'你在北京待过很多年，挤过地铁、搬过七次家、看过凌晨四点的写字楼。离开那天你没回头，可每次听到那首歌还是会愣一下。',
+ life:'享年 {age} 岁 · 来时年轻，走时沉默'},
+{id:'e_broke',n:'破产老板',rk:'普通',cond:S=>S.flags.has('创业')&&S.money<0,
+ text:'你签过很多份合同，也送走过很多人。最后清算的那天，办公室只剩一张桌子和一箱没发出去的货。你锁上门，把钥匙留在了前台。',
+ life:'享年 {age} 岁 · 风光过，也欠着'},
+{id:'e_hermit',n:'隐者',rk:'普通',cond:S=>S.mood>=82&&S.fame<22,
+ text:'你不发朋友圈，不参加聚会，也不解释自己。世界很吵，你把门关上，泡了一杯茶。',
+ life:'享年 {age} 岁 · 不响，是一种活法'},
+{id:'e_century',n:'长命百岁',rk:'普通',cond:S=>S.age>=80&&S.health>=76,
+ text:'你活到了很多人活不到的岁数。记者来采访长寿秘诀，你说：别生气，多走路，少管闲事。',
+ life:'享年 {age} 岁 · 送走了太多人，包括同龄的所有人'},
+{id:'e_boomerang',n:'啃老族',rk:'普通',cond:S=>S.flags.has('啃老'),
+ text:'你一直住在父母留下的房子里，靠一点积蓄和亲戚接济过日子。别人问你最近在忙什么，你说在等一个机会。',
+ life:'享年 {age} 岁 · 等一个不会来的机会'},
+{id:'e_debt',n:'债务缠身',rk:'普通',cond:S=>S.money<0,
+ text:'账单比日历还厚，电话一响你就心跳加速。你算过很多次怎么翻盘，每次算到最后都是同一个数字。',
+ life:'享年 {age} 岁 · 欠着，还没还完'},
+{id:'e_old',n:'寿终正寝',rk:'稀有',cond:S=>S.dead && S.age>=95,
+text:'你走完了一整条命盘。最后那几年，日子过得很慢，慢到能听清窗外的风。有人守在床边，握着你的手，说别怕。',life:'享年 {age} 岁 · 一生落幕',
+},
+];
+
+/* 稀有度排序用于图鉴 */
+const RANK_ORDER = {'传说':0,'史诗':1,'稀有':2,'普通':3};
+
+/* ==================================================================
+   千种结局：身份 × 境遇 组合，29 类人生 × 36 种收场
+   ================================================================== */
+const IDENTITIES = [
+  {id:'code', n:'代码人', rk:'史诗', cond:S=>S.flags.has('代码')||S.flags.has('大厂'),
+   line:'你的一生写进了无数行逻辑里，改过的 bug 比谈过的恋爱多，上线过的项目比回过的家多。'},
+  {id:'founder', n:'创业者', rk:'史诗', cond:S=>S.flags.has('创业'),
+   line:'你注册过公司、招过人、也送走过人。你信过很多次"再撑一个季度就好了"。'},
+  {id:'teacher', n:'教书人', rk:'史诗', cond:S=>S.flags.has('教师'),
+   line:'你在黑板前站了很多年，粉笔灰落满袖口。你教过的孩子里，有人后来比你走得远得多。'},
+  {id:'gov', n:'体制内的人', rk:'史诗', cond:S=>S.flags.has('考公')||S.flags.has('上岸'),
+   line:'你的名字出现在很多份文件上，被折叠、被存档、被遗忘。你守着一间办公室，也守着一份安稳。'},
+  {id:'soldier', n:'军人', rk:'史诗', cond:S=>S.flags.has('当兵'),
+   line:'你把最好的几年交给了队列、口令和边关的风。退伍那天，你站得比谁都直。'},
+  {id:'streamer', n:'主播', rk:'史诗', cond:S=>S.flags.has('直播')||S.flags.has('网红'),
+   line:'你的脸被无数陌生人看过，弹幕滚过你的青春。关掉直播那一刻，房间里安静得能听见自己。'},
+  {id:'writer', n:'写字的人', rk:'史诗', cond:S=>S.flags.has('写作'),
+   line:'你靠一支笔谋生，也靠它熬过很多难眠的夜。你写过别人的故事，最后把自己也写了进去。'},
+  {id:'musician', n:'音乐人', rk:'史诗', cond:S=>S.flags.has('音乐'),
+   line:'你一辈子在和弦里打转，写过没人听的歌，也在某个小酒馆里被几十个人认真鼓过掌。'},
+  {id:'athlete', n:'运动员', rk:'史诗', cond:S=>S.flags.has('体育')||S.flags.has('健身'),
+   line:'你的身体记住过极限的滋味。奖牌不多，但每一块都被你擦得很亮。'},
+  {id:'biz', n:'生意人', rk:'史诗', cond:S=>S.flags.has('生意')||S.flags.has('开店'),
+   line:'你会算账、会看人、会在酒桌上把话说到恰好。你一辈子在跟人性做生意。'},
+  {id:'artisan', n:'手艺人', rk:'史诗', cond:S=>S.flags.has('手艺'),
+   line:'你的手上全是老茧和细小伤口。你做出来的东西不快、不便宜，但经得住时间。'},
+  {id:'scholar', n:'读书人', rk:'史诗', cond:S=>S.flags.has('学术')||S.flags.has('学霸'),
+   line:'你读了一辈子书，写过没人引用的论文，也在某个深夜因为一个想通的问题高兴得睡不着。'},
+  {id:'investor', n:'投资人', rk:'史诗', cond:S=>S.flags.has('投资'),
+   line:'你在涨跌之间活了半辈子，看懂了周期，也看懂了自己其实一直在赌。'},
+  {id:'gambler', n:'赌徒', rk:'稀有', cond:S=>S.flags.has('赌'),
+   line:'你这辈子赢过几次大的，输过更多次小的。你总说下一把就收手。'},
+  {id:'neet', n:'啃老的人', rk:'稀有', cond:S=>S.flags.has('啃老'),
+   line:'你住在父母留下的房子里，日子过得去，也说不上好。你一直在等一个机会，等成了习惯。'},
+  {id:'drifter', n:'北漂', rk:'稀有', cond:S=>S.flags.has('北漂'),
+   line:'你在别人的城市里漂了很多年，搬过很多次家，始终没把"回去"两个字说出口。'},
+  {id:'homer', n:'返乡人', rk:'稀有', cond:S=>S.flags.has('返乡'),
+   line:'你从大城市退回了小地方，把野心换成了院子、菜地和一场好睡。'},
+  {id:'lawyer', n:'法律人', rk:'稀有', cond:S=>S.flags.has('文科')&&S.attrs.iq>=14,
+   line:'你替别人争过很多次公道，也见过很多次公道迟到。你学会在规则里找缝，也学会了闭嘴。'},
+  {id:'free', n:'自由职业者', rk:'稀有', cond:S=>S.flags.has('自由')||S.flags.has('斜杠'),
+   line:'你没有单位、没有工位、没有年终奖。你有的是自己的时间表，和每个月都要重新算一次的账。'},
+  {id:'traveler', n:'旅行者', rk:'稀有', cond:S=>S.flags.has('旅行'),
+   line:'你把钱换成了车票和机票，把青春换成了很多张照片。你走过的路比攒下的钱多。'},
+  {id:'giver', n:'公益人', rk:'稀有', cond:S=>S.flags.has('公益'),
+   line:'你一辈子在帮别人，帮过的人大多记不住你的名字。你说没关系，反正你也不图这个。'},
+  {id:'mover', n:'拆迁户', rk:'稀有', cond:S=>S.flags.has('拆迁'),
+   line:'一面红墙上的"拆"字改变了你的一生。你后来很多年都在想，那笔钱到底是运气还是命运。'},
+  {id:'mortgagor', n:'房奴', rk:'普通', cond:S=>S.flags.has('房贷'),
+   line:'你把最好的三十年押在一套房上，每个月十号是你最清醒的一天。'},
+  {id:'family', n:'顾家的人', rk:'普通', cond:S=>S.flags.has('结婚')&&S.flags.has('生子'),
+   line:'你这辈子最大的成就不是职位也不是存款，是一家人围在一张桌子上吃饭的那些晚上。'},
+  {id:'dink', n:'丁克', rk:'普通', cond:S=>S.flags.has('丁克'),
+   line:'你们两个人过了几十年，没要孩子。别人替你们可惜，你们自己觉得挺好。'},
+  {id:'singleparent', n:'一个人带娃的人', rk:'稀有', cond:S=>S.flags.has('离婚')&&S.flags.has('生子'),
+   line:'婚姻散场之后，你把剩下的力气全给了孩子。你从没说过苦，孩子却都看在眼里。'},
+  {id:'striver', n:'拼命的人', rk:'普通', cond:S=>S.flags.has('拼命')||S.flags.has('闯荡'),
+   line:'你这辈子没怎么休息过，别人下班你在加班，别人过年你在赶路。你说趁还年轻。'},
+  {id:'player', n:'会来事的人', rk:'普通', cond:S=>S.flags.has('人脉')||S.flags.has('仗义'),
+   line:'你朋友很多，饭局很多，电话一响就有人叫你去帮忙。你也确实帮过很多人。'},
+  {id:'ordinary', n:'普通人', rk:'普通', cond:null,
+   line:'你没有传记，没有奖杯，也没有谁在史书上写下你的名字。可你确实活过一整遍。'}
+];
+const WEALTH_TIERS = [
+  {n:'一身债', cond:S=>S.money<0, shift:1, txt:'账本最后一页是负数，催收电话成了你的背景音。', life:'账没还完'},
+  {n:'勉强温饱', cond:S=>S.money<5e5, shift:0, txt:'你精打细算地过了一辈子，买菜要比三家。', life:'日子紧巴但没断'},
+  {n:'小有积蓄', cond:S=>S.money<2e6, shift:0, txt:'你算不上有钱，但遇事拿得出钱，这已经赢过很多人。', life:'不富裕，也不慌'},
+  {n:'衣食无忧', cond:S=>S.money<6e6, shift:0, txt:'你活得体面，房贷还清了，孩子上学不愁。', life:'稳稳当当'},
+  {n:'富甲一方', cond:S=>S.money<2e7, shift:-1, txt:'你的名字出现在本地报纸和几份合同上，饭局上有人抢着买单。', life:'一方人物'},
+  {n:'富可敌国', cond:S=>true, shift:-1, txt:'你的钱多到自己都算不清，身后跟着律师、司机和一堆叫你"总"的人。', life:'数字大过人生'}
+];
+const LOVE_TIERS = [
+  {n:'孤身一人', cond:S=>!S.flags.has('结婚')&&!S.flags.has('恋爱')&&!S.flags.has('生子')&&!S.flags.has('丁克'),
+   txt:'你一个人住了一辈子，屋子干净，冰箱很小，钥匙只有一把。', life:'一个人的房间'},
+  {n:'有人相伴', cond:S=>!S.flags.has('生子'), txt:'你身边一直有个人，吵过、也一起熬过，最后谁也没走。', life:'两个人走到最后'},
+  {n:'儿孙绕膝', cond:S=>true, txt:'过年的时候屋里坐不下，孩子们在客厅跑，你负责笑和发红包。', life:'一屋子人'}
+];
+const MOOD_TIERS = [
+  {n:'心安', cond:S=>S.mood>=65, shift:0, txt:'临终前你没什么遗憾，觉得这辈子该做的都做了。', life:'走得安心'},
+  {n:'心有不甘', cond:S=>true, shift:1, txt:'你到最后一刻还在想"如果当初"，只是已经没人能回答你了。', life:'还差一点'}
+];
+const RANK_NAMES = ['传说','史诗','稀有','普通'];
+
+function buildCombo(i,w,l,m){
+  const id = IDENTITIES[i], we = WEALTH_TIERS[w], lo = LOVE_TIERS[l], mo = MOOD_TIERS[m];
+  const rkIdx = clamp(RANK_ORDER[id.rk] + we.shift + mo.shift, 0, 3);
+  return {
+    id: 'c' + i + '-' + w + l + m,
+    n: we.n + '的' + id.n + ' · ' + lo.n + ' · ' + mo.n,
+    rk: RANK_NAMES[rkIdx],
+    text: [id.line, we.txt, lo.txt, mo.txt].join('\n'),
+    life: '享年 {age} 岁 · ' + id.n + '，' + we.life + '，' + lo.life
+  };
+}
+function pickCombo(){
+  const i = Math.max(0, IDENTITIES.findIndex(x => !x.cond || x.cond(S)));
+  const w = Math.max(0, WEALTH_TIERS.findIndex(x => x.cond(S)));
+  const l = Math.max(0, LOVE_TIERS.findIndex(x => x.cond(S)));
+  const m = Math.max(0, MOOD_TIERS.findIndex(x => x.cond(S)));
+  return buildCombo(i, w, l, m);
+}
+/* 图鉴用的完整组合清单 */
+const COMBO_ALL = (()=>{
+  const out = [];
+  IDENTITIES.forEach((id,i)=>{
+    WEALTH_TIERS.forEach((we,w)=>{
+      LOVE_TIERS.forEach((lo,l)=>{
+        MOOD_TIERS.forEach((mo,m)=>{
+          const rkIdx = Math.max(0, Math.min(3, RANK_ORDER[id.rk] + we.shift + mo.shift));
+          out.push({id:'c'+i+'-'+w+l+m, n: we.n+'的'+id.n+' · '+lo.n+' · '+mo.n, rk: RANK_NAMES[rkIdx], combo:true});
+        });
+      });
+    });
+  });
+  return out;
+})();
+const TOTAL_ENDINGS = ENDINGS.length + COMBO_ALL.length;
+
+/* ==================================================================
+   状态与工具
+   ================================================================== */
+let S = null;
+let alloc = {stamina:0,iq:0,charm:0,courage:0,eq:0,luck:0};
+let origin = null;
+
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+
+function fmtMoney(m){
+  const neg = m < 0, a = Math.abs(m);
+  let s;
+  if(a >= 1e8) s = (a/1e8).toFixed(a>=1e9?1:2) + '亿';
+  else if(a >= 1e4) s = (a/1e4).toFixed(a>=1e6?0:1) + '万';
+  else s = Math.round(a) + '';
+  return (neg?'-':'') + s + '元';
+}
+function pickWeighted(arr){
+  const total = arr.reduce((s,x)=>s+x.w,0);
+  let r = Math.random()*total;
+  for(const x of arr){ r -= x.w; if(r<=0) return x; }
+  return arr[arr.length-1];
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+/* ---------- 本地存档（图鉴） ---------- */
+function loadUnlocked(){
+  try{
+    const raw = localStorage.getItem(SAVE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+function saveUnlocked(list){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify(list)); }catch(e){}
+}
+
+/* ==================================================================
+   加点页
+   ================================================================== */
+function renderOrigin(){
+  $('#originBox').innerHTML =
+    '<span class="tag">'+origin.n+'</span>'+
+    '<span class="txt">'+origin.d+'</span>'+
+    '<span class="money">起始资产 '+fmtMoney(origin.m)+'</span>'+
+    '<button class="reroll" id="rerollBtn">换 一 个 出 身</button>';
+  $('#originBox').querySelector('#rerollBtn').onclick = ()=>{ origin = pickWeighted(ORIGINS); renderOrigin(); };
+}
+
+function totalPoints(){ return TOTAL_POINTS + loadLegacy(); }
+
+function renderAlloc(){
+  const cap = totalPoints();
+  const spent = ATTR_KEYS.reduce((a,k)=>a+alloc[k],0);
+  const remain = cap - spent;
+  $('#remain').textContent = remain;
+  $('#remainMax').textContent = cap;
+
+  const legacy = loadLegacy();
+  $('#legacyTip').innerHTML = legacy > 0
+    ? '<span class="legacy-on">转世传承 · 本世额外获得 <b>'+legacy+'</b> 点天赋</span>'
+    : '<span>人生评分达到 <b>90</b> 分，下一世自动多 5 点天赋（最多累积 25 点）</span>';
+
+  $('#attrList').innerHTML = ATTR_KEYS.map(k=>{
+    const m = ATTR_META[k];
+    return '<div class="attr-row">'+
+      '<span class="attr-ico">'+m.ico+'</span>'+
+      '<div class="attr-main">'+
+        '<div class="attr-name">'+m.name+'<em>'+m.desc+'</em></div>'+
+        '<div class="attr-desc">'+m.desc+'</div>'+
+      '</div>'+
+      '<div class="ctrl">'+
+        '<button data-k="'+k+'" data-d="-1" '+(alloc[k]<=0?'disabled':'')+'>−</button>'+
+        '<span class="val">'+alloc[k]+'</span>'+
+        '<button data-k="'+k+'" data-d="1" '+(alloc[k]>=cap||remain<=0?'disabled':'')+'>+</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  $('#startBtn').disabled = remain !== 0;
+  $('#allocHint').textContent = remain === 0 ? '天赋已定，命盘开始转动' : '还剩 '+remain+' 点没分配';
+}
+
+function bindAlloc(){
+  $('#attrList').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-k]');
+    if(!b) return;
+    const k = b.dataset.k, d = +b.dataset.d;
+    const cap = totalPoints();
+    const spent = ATTR_KEYS.reduce((a,x)=>a+alloc[x],0);
+    if(d>0 && (alloc[k]>=cap || spent>=cap)) return;
+    if(d<0 && alloc[k]<=0) return;
+    alloc[k] += d;
+    renderAlloc();
+  });
+  document.querySelectorAll('[data-preset]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const p = btn.dataset.preset;
+      const cap = totalPoints();
+      ATTR_KEYS.forEach(k=>alloc[k]=0);
+      if(p==='clear'){}
+      else if(p==='even'){
+        let left = cap;
+        ATTR_KEYS.forEach(k=>{ alloc[k]=Math.floor(cap/6); left-=alloc[k]; });
+        while(left>0){ for(const k of ATTR_KEYS){ if(left<=0) break; if(alloc[k]<cap){alloc[k]++;left--;} } }
+      }else if(p==='lucky'){
+        alloc.luck = Math.min(cap, 15);
+        let left = cap - alloc.luck;
+        while(left>0){
+          const k = ATTR_KEYS[Math.floor(Math.random()*6)];
+          if(alloc[k]<cap){ alloc[k]++; left--; }
+        }
+      }else{
+        let left = cap;
+        while(left>0){
+          const k = ATTR_KEYS[Math.floor(Math.random()*6)];
+          if(alloc[k]<cap){ alloc[k]++; left--; }
+        }
+      }
+      renderAlloc();
+    };
+  });
+  $('#startBtn').onclick = beginLife;
+}
+
+/* ==================================================================
+   人生流程
+   ================================================================== */
+function beginLife(){
+  const namePool = ['林知远','陈见山','苏晚','周野','许长安','沈拾','赵一鸣','顾南舟','何渡','江照'];
+  S = {
+    name: namePool[Math.floor(Math.random()*namePool.length)],
+    origin: origin,
+    age: 6,
+    attrs: Object.assign({}, alloc),
+    money: origin.m,
+    health: clamp(57 + alloc.stamina*3 + Math.floor(Math.random()*8), 30, 100),
+    mood: clamp(42 + alloc.eq*2 + Math.floor(Math.random()*10), 20, 100),
+    fame: Math.floor(alloc.charm*0.5),
+    flags: new Set(),
+    log: [],
+    used: new Set(),
+    usedWild: new Set(),
+    lastWild: false,
+    idx: 0,
+    cur: null,
+    dead: false,
+    endNote: ''
+  };
+  S.legacy = loadLegacy();
+  show('screen-life');
+  nextTurn();
+}
+
+function renderHUD(){
+  $('#hudName').textContent = S.name + ' · ' + S.origin.n;
+  $('#hudAge').textContent = S.age + ' 岁';
+  $('#hudMoney').textContent = fmtMoney(S.money);
+  $('#hudMoney').className = S.money < 0 ? 'neg' : '';
+  $('#valHealth').textContent = Math.round(S.health);
+  $('#valMood').textContent = Math.round(S.mood);
+  $('#valFame').textContent = Math.round(S.fame);
+  $('#hudAttrs').innerHTML = ATTR_KEYS.map(k=>
+    '<div class="hud-attr">'+ATTR_META[k].name+'<b>'+S.attrs[k]+'</b></div>'
+  ).join('');
+  $('#barHealth').style.width = clamp(S.health,0,100)+'%';
+  $('#barMood').style.width = clamp(S.mood,0,100)+'%';
+  $('#barFame').style.width = clamp(S.fame,0,100)+'%';
+}
+
+function nextTurn(){
+  if(S.idx >= SCHEDULE.length){ endLife(); return; }
+  const step = SCHEDULE[S.idx];
+  S.age = step.a;
+  // 年龄带来的自然损耗：越老掉得越快
+  const tough = Math.floor(S.attrs.stamina / 10);
+  if(S.age >= 90) S.health = clamp(S.health - Math.max(4, 9 - tough), 0, 100);
+  else if(S.age >= 80) S.health = clamp(S.health - Math.max(3, 6 - tough), 0, 100);
+  else if(S.age >= 70) S.health = clamp(S.health - Math.max(2, 3 - tough), 0, 100);
+  else if(S.age >= 40) S.health = clamp(S.health - 1, 0, 100);
+
+  // 七十岁以后：健康撑不住才会走，撑得住就一直活
+  if(S.age >= 70){
+    if(S.health <= 0){ S.dead = true; S.endNote = '寿数到了'; endLife(); return; }
+    let risk = 0;
+    if(S.health < 15) risk = 0.75;
+    else if(S.health < 26) risk = 0.6;
+    else if(S.health < 38) risk = 0.45;
+    else if(S.health < 50) risk = 0.25;
+    if(risk && Math.random() < risk){ S.dead = true; S.endNote = '寿数到了'; endLife(); return; }
+  }
+
+  let ev = null;
+  // 28% 概率撞上突发事件（跨阶段随机池）
+  if(step.s !== 'money' && Math.random() < 0.28 && !S.lastWild){
+    const left = WILDCARDS.filter(x => !S.usedWild.has(x.i));
+    ev = (left.length ? left : WILDCARDS)[Math.floor(Math.random() * (left.length || WILDCARDS.length))];
+    S.usedWild.add(ev.i);
+    S.lastWild = true;
+  } else {
+    let pool = EVENTS.filter(e => e.s === step.s && (!e.cond || e.cond(S)));
+    // 属性专属事件：该维度够高时更容易撞上
+    const aff = pool.filter(e => e.ak && !S.used.has(e.i));
+    if(aff.length && Math.random() < 0.7){
+      const ev2 = aff[Math.floor(Math.random()*aff.length)];
+      S.used.add(ev2.i); S.lastWild = false; S.cur = ev2;
+      renderHUD(); renderEvent(ev2); return;
+    }
+    // 婚恋人生线：心动→见家长→结婚→生子→孩子成家，优先推进
+    const CHAIN = ['y19','y20','a2','a17','a17b','e13'];
+    const chainPool = pool.filter(e => CHAIN.indexOf(e.i) >= 0 && !S.used.has(e.i));
+    if(chainPool.length && Math.random() < 0.85){
+      const ev3 = chainPool[0];
+      S.used.add(ev3.i); S.lastWild = false; S.cur = ev3;
+      renderHUD(); renderEvent(ev3); return;
+    }
+
+    let fresh = pool.filter(e => !S.used.has(e.i));
+    if(fresh.length === 0) fresh = pool;
+    if(fresh.length === 0){ S.idx++; nextTurn(); return; }
+    ev = fresh[Math.floor(Math.random()*fresh.length)];
+    S.used.add(ev.i);
+    S.lastWild = false;
+  }
+  S.cur = ev;
+  renderHUD();
+  renderEvent(ev);
+}
+
+function reqOK(req){
+  if(!req) return true;
+  return Object.keys(req).every(k => (S.attrs[k]||0) >= req[k]);
+}
+
+function renderEvent(ev){
+  const card = $('#lifeCard');
+  // 选项顺序每次打乱，同一个事件也不是同样的排列
+  const order = ev.o.map((_, i) => i);
+  for(let i = order.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  const tag = ev.s === 'wild' ? '突 发 · ' + S.age + ' 岁' : STAGE_NAME[ev.s] + ' · ' + S.age + ' 岁';
+
+  card.innerHTML =
+    '<div class="stage-tag'+(ev.s==='wild'?' wild':'')+'">'+tag+'</div>'+
+    '<h2>'+ev.t+'</h2>'+
+    '<p class="desc">'+ev.d+'</p>'+
+    '<div class="opts">'+
+      order.map((idx, pos)=>{
+        const o = ev.o[idx];
+        const ok = reqOK(o.req);
+        const lockTxt = ok ? '' : '<span class="lock">需 '+Object.keys(o.req).map(k=>ATTR_META[k].name+o.req[k]).join(' ')+'</span>';
+        let chkTag = '';
+        if(o.chk){
+          const cur = S.attrs[o.chk.k] || 0;
+          const rate = clamp((cur + 6 - o.chk.n) / 6, 0, 1);
+          chkTag = '<span class="chk-tag '+(rate>=0.5?'good':'bad')+'">'+ATTR_META[o.chk.k].name+'判定 '+o.chk.n+(rate>=0.99?' · 稳过':(rate<=0.01?' · 希望渺茫':' · '+Math.round(rate*100)+'%'))+'</span>';
+        }
+        return '<button class="opt" data-i="'+idx+'" '+(ok?'':'disabled')+'>'+
+          '<span class="idx">'+'ABCDEFG'[pos]+'</span><span>'+o.t+chkTag+'</span>'+lockTxt+'</button>';
+      }).join('')+
+    '</div>';
+
+  card.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = ()=> chooseOption(ev, +btn.dataset.i);
+  });
+}
+
+function applyEffects(e){
+  const chips = [];
+  if(!e) return chips;
+  const a = S.attrs;
+  const sway = 0.8 + Math.random()*0.4 + (a.luck - 8) * 0.006;   // 运气高，结果偏向好的一侧
+  // 属性共鸣：加点真的会改变同一选择的结果
+  const gainMood = 1 + Math.min(0.35, a.charm*0.015 + a.eq*0.008);
+  const gainFame = 1 + Math.min(0.35, a.charm*0.02);
+  const gainMoney = 1 + Math.min(0.35, a.iq*0.015);
+  const gainHealth = 1 + Math.min(0.3, a.stamina*0.012);
+  const soften = Math.max(0.6, 1 - a.courage*0.008 - a.stamina*0.003);
+  let best = 1, bestName = '';
+  const take = (f, n) => { if(f > best){ best = f; bestName = n; } };
+  for(const k in e){
+    if(ATTR_KEYS.includes(k)){
+      const before = S.attrs[k];
+      S.attrs[k] = clamp(before + e[k], 0, MAX_ATTR);
+      const d = S.attrs[k] - before;
+      if(d) chips.push({txt: ATTR_META[k].name+' '+(d>0?'+':'')+d, up: d>0});
+    }else if(k === 'money'){
+      const v = Math.round(e.money * sway * (e.money > 0 ? gainMoney : soften));
+      if(v > 0) take(gainMoney, '智力');
+      S.money += v;
+      if(v) chips.push({txt:'财富 '+(v>0?'+':'-')+fmtMoney(Math.abs(v)).replace('元',''), up: v>0});
+    }else if(k === 'health'){
+      const before = S.health;
+      const f = e.health > 0 ? gainHealth : soften;
+      if(e.health > 0) take(gainHealth, '体力');
+      S.health = clamp(before + Math.round(e.health * sway * f), 0, 100);
+      const d = Math.round(S.health - before);
+      if(d) chips.push({txt:'健康 '+(d>0?'+':'')+d, up: d>0});
+    }else if(k === 'mood'){
+      const before = S.mood;
+      const f = e.mood > 0 ? gainMood : soften;
+      if(e.mood > 0) take(gainMood, '魅力');
+      S.mood = clamp(before + Math.round(e.mood * sway * f), 0, 100);
+      const d = Math.round(S.mood - before);
+      if(d) chips.push({txt:'心情 '+(d>0?'+':'')+d, up: d>0});
+    }else if(k === 'fame'){
+      const before = S.fame;
+      const f = e.fame > 0 ? gainFame : soften;
+      if(e.fame > 0) take(gainFame, '魅力');
+      S.fame = clamp(before + Math.round(e.fame*2*sway*f), 0, 100);
+      const d = Math.round(S.fame - before);
+      if(d) chips.push({txt:'声望 '+(d>0?'+':'')+d, up: d>0});
+    }
+  }
+  if(best > 1.08) chips.push({txt:(bestName||'属性')+'加成 ×'+best.toFixed(2), up:true});
+  return chips;
+}
+
+/* 每回合的收入结算：这一世靠什么吃饭 */
+function annualIncome(){
+  if(S.age < 19) return 0;
+  const a = S.attrs;
+  let base = 6000 + a.iq*1800 + a.eq*1200 + a.courage*800 + a.charm*240 + a.luck*120 + S.fame*350;
+  let f = 1;
+  if(S.flags.has('大厂')) f *= 1.55;
+  if(S.flags.has('管理层')) f *= 1.35;
+  if(S.flags.has('创业')) f *= 1.30;
+  if(S.flags.has('网红')) f *= 1.45;
+  if(S.flags.has('考公') || S.flags.has('教师')) f *= 1.0;
+  if(S.flags.has('学术') || S.flags.has('科研')) f *= 1.10;
+  if(S.flags.has('开店') || S.flags.has('生意')) f *= 1.12;
+  if(S.flags.has('手艺')) f *= 1.05;
+  if(S.flags.has('投资')) f *= 1.08;
+  if(S.flags.has('啃老')) f *= 0.25;
+  if(S.age >= 60) f *= 0.34;
+  else if(S.age >= 55) f *= 0.72;
+
+  let cost = 9000 + (S.flags.has('有房') ? 12000 : 6000)
+           + (S.flags.has('生子') ? 8000 : 0)
+           + (S.flags.has('结婚') ? 5000 : 0)
+           + (S.flags.has('赌') ? 6000 : 0);
+
+  const years = 2.4;
+  return Math.round((base * f - cost) * years);
+}
+
+function chooseOption(ev, i){
+  const ch = ev.o[i];
+  // 属性判定：属性不够，选同样的路也会翻车
+  let check = null, gain = ch.e, resTxt = ch.r, choiceTxt = ch.t;
+  if(ch.chk){
+    const k = ch.chk.k, need = ch.chk.n;
+    const roll = (S.attrs[k] || 0) + Math.floor(Math.random()*7);
+    const ok = roll >= need;
+    check = {ok:ok, k:k, need:need, roll:roll};
+    if(!ok){
+      gain = ch.e2 || ch.e;
+      resTxt = ch.r2 || ch.r;
+      choiceTxt = ch.t + '（判定失败）';
+    }
+  }
+  const chips = applyEffects(gain);
+  if(ch.fl && (!check || check.ok)){ S.flags.add(ch.fl); chips.push({txt:'获得：'+ch.fl, up:true}); }
+
+  // 这一段的营生结算
+  const inc = annualIncome();
+  if(inc !== 0){
+    S.money += inc;
+    chips.push({txt:(inc>0?'营生结余 +':'年度赤字 -')+fmtMoney(Math.abs(inc)).replace('元',''), up: inc>0});
+  }
+
+  S.log.push({age:S.age, title:ev.t, choice:choiceTxt});
+  renderHUD();
+
+  const card = $('#lifeCard');
+  card.innerHTML =
+    '<div class="stage-tag'+(ev.s==='wild'?' wild':'')+'">'+(STAGE_NAME[ev.s]||'')+' · '+S.age+' 岁</div>'+
+    '<h2>'+ev.t+'</h2>'+
+    (check ? '<div class="chk-res '+(check.ok?'ok':'bad')+'">'+ATTR_META[check.k].name+'判定　'+check.roll+' / 需 '+check.need+'　'+(check.ok?'成功':'失败')+'</div>' : '')+
+    '<p class="res">'+resTxt+'</p>'+
+    '<div class="chips">'+
+      (chips.length ? chips.map(c=>'<span class="chip '+(c.up?'up':'down')+'">'+c.txt+'</span>').join('')
+                    : '<span class="chip">风平浪静</span>')+
+    '</div>'+
+    '<button class="btn btn-main" id="nextBtn">继 续 人 生 →</button>';
+  $('#nextBtn').onclick = ()=>{
+    S.idx++;
+    if(S.health <= 0){ S.dead = true; S.endNote = '身体先垮了'; endLife(); return; }
+    if(S.idx >= SCHEDULE.length){ endLife(); return; }
+    nextTurn();
+  };
+}
+
+/* ==================================================================
+   结局
+   ================================================================== */
+function calcScore(){
+  let v = 0;
+  ATTR_KEYS.forEach(k => v += S.attrs[k]*4);
+  v += S.fame*0.9 + S.mood*0.55 + S.health*0.55;
+  v += Math.log10(Math.max(1, Math.abs(S.money)))*4;
+  if(S.money < 0) v -= 30;
+  return Math.round(v);
+}
+/* 百分制：90 分以上算「惊天改命」，下一世多 5 点天赋 */
+function gradeOf(){
+  return clamp(Math.round(calcScore()*0.505 - 124), 0, 100);
+}
+
+function getEnding(){
+  for(const end of ENDINGS){
+    if(end.cond(S)) return end;
+  }
+  return pickCombo();
+}
+
+function endLife(){
+  if(S.health <= 0) S.dead = true;
+  const end = getEnding();
+  S.ending = end;
+
+  const unlocked = loadUnlocked();
+  if(!unlocked.includes(end.id)){ unlocked.push(end.id); saveUnlocked(unlocked); }
+
+  // 转世传承
+  const g = gradeOf();
+  let gained = 0;
+  if(g >= 90){
+    const before = loadLegacy();
+    const after = Math.min(LEGACY_CAP, before + LEGACY_STEP);
+    gained = after - before;
+    if(gained > 0) saveLegacy(after);
+  }
+  S.grade = g;
+  S.gained = gained;
+
+  renderEnding(end);
+  show('screen-end');
+}
+
+function loadLegacy(){
+  try{
+    const v = parseInt(localStorage.getItem(LEGACY_KEY) || '0', 10);
+    return isNaN(v) ? 0 : clamp(v, 0, LEGACY_CAP);
+  }catch(e){ return 0; }
+}
+function saveLegacy(v){
+  try{ localStorage.setItem(LEGACY_KEY, String(v)); }catch(e){}
+}
+
+function rankClass(rk){
+  return {'传说':'rank-legend','史诗':'rank-epic','稀有':'rank-rare','普通':'rank-common'}[rk] || 'rank-common';
+}
+
+function renderEnding(end){
+  const score = calcScore();
+  const grade = S.grade != null ? S.grade : gradeOf();
+  $('#endRank').className = 'end-rank ' + rankClass(end.rk);
+  $('#endRank').textContent = end.rk + ' 结 局';
+  $('#endName').textContent = end.n;
+  const fill = t => String(t).replace('{age}', S.age).replace('{money}', fmtMoney(S.money));
+  $('#endLife').textContent = fill(end.life);
+  $('#endText').innerHTML = fill(end.text).split('\n').map(t=>'<span class="para">'+t+'</span>').join('');
+
+  $('#endGrade').innerHTML = '人生评分 <b>' + grade + '</b> / 100 ' +
+    (grade >= 90
+      ? '<span class="grade-up">惊天改命 · 下一世天赋 +' + (S.gained || 0) + ' 点</span>'
+      : (grade >= 75 ? '<span class="grade-mid">还不错，但离改命还差一口气</span>'
+                     : '<span class="grade-low">这一世就这样了</span>'));
+
+  const stats = [
+    ['人生评分', grade + ' 分'],
+    ['终年财富', fmtMoney(S.money)],
+    ['身体健康', Math.round(S.health)],
+    ['内心状态', Math.round(S.mood)],
+    ['社会声望', Math.round(S.fame)]
+  ];
+  ATTR_KEYS.slice(0,4).forEach(k => stats.push([ATTR_META[k].name, S.attrs[k]]));
+  $('#endStats').innerHTML = stats.map(([k,v])=>
+    '<div class="stat-box"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'
+  ).join('');
+
+  $('#endTimeline').innerHTML = S.log.map(l=>
+    '<div class="tl-item"><div class="tl-age">'+l.age+' 岁 · '+l.title+'</div><div class="tl-txt">→ '+l.choice+'</div></div>'
+  ).join('') || '<div class="tl-item"><div class="tl-txt">这一世短得来不及记事。</div></div>';
+}
+
+/* ==================================================================
+   图鉴
+   ================================================================== */
+function renderGallery(){
+  const unlocked = loadUnlocked();
+  const all = ENDINGS.concat(COMBO_ALL).sort((a,b)=>RANK_ORDER[a.rk]-RANK_ORDER[b.rk]);
+  const total = all.length;
+  const have = all.filter(e=>unlocked.includes(e.id)).length;
+
+  $('#galSub').textContent = '已解锁 ' + have + ' / ' + total + '　·　' + ENDINGS.length + ' 种特殊命格 + ' + COMBO_ALL.length + ' 种身份际遇组合';
+  $('#galBar').style.width = (have/total*100).toFixed(1) + '%';
+
+  $('#galGrid').innerHTML = all.map(e=>{
+    const got = unlocked.includes(e.id);
+    return '<div class="gal-item '+(e.combo?'combo ':'')+(got?'':'locked')+'">'+
+      '<div class="nm">'+(got?e.n:'？？？')+'</div>'+
+      '<div class="rk" style="color:'+
+        ({'传说':'#ffd166','史诗':'#c084fc','稀有':'#60a5fa','普通':'#9ca3af'}[e.rk])+
+      '">'+e.rk+'</div></div>';
+  }).join('');
+
+  show('screen-gallery');
+}
+
+/* ==================================================================
+   事件绑定
+   ================================================================== */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-act]');
+  if(!t) return;
+  const act = t.dataset.act;
+  if(act === 'to-alloc'){
+    origin = pickWeighted(ORIGINS);
+    ATTR_KEYS.forEach(k=>alloc[k]=0);
+    renderOrigin(); renderAlloc(); show('screen-alloc');
+  }
+  if(act === 'to-gallery') renderGallery();
+  if(act === 'to-title') show('screen-title');
+  if(act === 'restart'){
+    origin = pickWeighted(ORIGINS);
+    ATTR_KEYS.forEach(k=>alloc[k]=0);
+    renderOrigin(); renderAlloc(); show('screen-alloc');
+  }
+});
+
+$('#resetGal').onclick = ()=>{
+  if(confirm('确定清空所有已解锁结局？')){ saveUnlocked([]); renderGallery(); }
+};
+
+/* 启动 */
+$('#titleEndCount').textContent = TOTAL_ENDINGS;
+$('#titleEvCount').textContent = EVENTS.length;
+origin = pickWeighted(ORIGINS);
+renderOrigin();
+renderAlloc();
+bindAlloc();
+</script>
+</body>
+</html>
